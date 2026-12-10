@@ -89,8 +89,8 @@ export function CoverActions({ className }: { className?: string }) {
     <div className={className ?? 'hero-actions'}>
       <a
         className="is-resume"
-        href="/resume/samavedam-govinda-resume.pdf"
-        download="Samavedam-Govinda-resume.pdf"
+        href="/resume/samavedam-govinda-resume.docx"
+        download="UX Product Designer Resume — Samavedam Govinda.docx"
         aria-label="Download Resume"
         title="Download Resume"
         data-tip="Download Resume"

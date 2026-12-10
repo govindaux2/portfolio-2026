@@ -733,6 +733,11 @@
   border-radius: 22px;
 }
 
+.fph-panel.is-desk .fph-visual-link {
+  cursor: default;
+  pointer-events: none;
+}
+
 .fph-info h3 {
   margin: 0 0 16px;
   white-space: pre-line;

@@ -485,21 +485,29 @@ export function CasesHomePage() {
               onPointerLeave={resetTilt}
             >
               <div ref={reelRef} className="fph-reel" style={{ ['--slide' as string]: active }}>
-                {cases.map((item, index) => (
+                {cases.map((item, index) => {
+                  const deskOnly = phone && item.id === 'ndla';
+                  return (
                   <article
                     key={item.id}
-                    className="fph-panel"
+                    className={['fph-panel', deskOnly && 'is-desk'].filter(Boolean).join(' ')}
                     inert={index === active ? undefined : true}
                     aria-hidden={index !== active}
                   >
-                    <Link
-                      className="fph-visual-link"
-                      to={item.to}
-                      viewTransition
-                      aria-label={`Explore ${item.name}`}
-                    >
-                      <SlideCover project={item} live={warmed.has(item.id)} />
-                    </Link>
+                    {deskOnly ? (
+                      <div className="fph-visual-link">
+                        <SlideCover project={item} live={warmed.has(item.id)} />
+                      </div>
+                    ) : (
+                      <Link
+                        className="fph-visual-link"
+                        to={item.to}
+                        viewTransition
+                        aria-label={`Explore ${item.name}`}
+                      >
+                        <SlideCover project={item} live={warmed.has(item.id)} />
+                      </Link>
+                    )}
                     <div className="fph-info">
                       <p className="fph-meta">
                         <span>{item.category}</span>
@@ -507,9 +515,13 @@ export function CasesHomePage() {
                         <span>{item.year}</span>
                       </p>
                       <h3>
-                        <Link to={item.to} viewTransition>
-                          {item.title}
-                        </Link>
+                        {deskOnly ? (
+                          item.title
+                        ) : (
+                          <Link to={item.to} viewTransition>
+                            {item.title}
+                          </Link>
+                        )}
                       </h3>
                       <p className="fph-summary">{item.summary}</p>
                       <ul className="fph-services" aria-label="What this chapter covers">
@@ -533,7 +545,8 @@ export function CasesHomePage() {
                       )}
                     </div>
                   </article>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>
