@@ -14,7 +14,3 @@
 /flow               /       302
 /flow/*             /       302
 /prototypes/*       /       302
-/mi/sep/*                     /mi/sep/index.html                 200
-/preview/qad/sepv4/*          /preview/qad/sepv4/index.html      200
-/preview/qad/app/*            /preview/qad/app/index.html        200
-/*                            /index.html                        200
