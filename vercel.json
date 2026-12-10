@@ -12,7 +12,6 @@
     { "source": "/banking", "destination": "/", "permanent": false },
     { "source": "/mountfinder", "destination": "/", "permanent": false },
     { "source": "/illumine", "destination": "/", "permanent": false },
-    { "source": "/work/:path*", "destination": "/", "permanent": false },
     { "source": "/lab/:path*", "destination": "/", "permanent": false },
     { "source": "/flow", "destination": "/", "permanent": false },
     { "source": "/flow/:path*", "destination": "/", "permanent": false },
