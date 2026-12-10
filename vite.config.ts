@@ -4,10 +4,11 @@ import react from '@vitejs/plugin-react'
 import { studioLayoutPlugin } from './vite-studio-plugin.ts'
 import { flowSyncPlugin } from './vite-flow-sync-plugin.ts'
 import { livePreviewPlugin } from './vite-live-plugin.ts'
+import { cloudflare } from '@cloudflare/vite-plugin'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), studioLayoutPlugin(), flowSyncPlugin(), livePreviewPlugin()],
+  plugins: [react(), studioLayoutPlugin(), flowSyncPlugin(), livePreviewPlugin(), cloudflare()],
   resolve: {
     alias: {
       framer: fileURLToPath(new URL('./src/framer/shim/framer.ts', import.meta.url)),

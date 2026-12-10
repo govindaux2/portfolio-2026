@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 .cache/
+.wrangler/
+.dev.vars
 src/flow/sync/workflows.json
 
 # Editor directories and files
