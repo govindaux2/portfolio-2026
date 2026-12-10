@@ -1,0 +1,27 @@
+/* Home featured thumbs load /kc|/ndla|/mi?thumb=1 — cover only, no case chrome. */
+html:has(.mfg-v2.is-home-thumb),
+html:has(.mfg-v2.is-home-thumb) body,
+html:has(.mfg-v2.is-home-thumb) #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.mfg-v2.is-home-thumb {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.mfg-v2.is-home-thumb > :not(.kc-cover):not(.ndla-cover):not(.hero) {
+  display: none;
+}
+
+/* The top bar already names the slide. The left marker repeats it. */
+.mfg-v2 .marker { display: none; }
+.mfg-v2 .chapter { grid-template-columns: minmax(0, 1fr); }
+.mfg-v2 h2 + .shot,
+.mfg-v2 .h2 + .shot,
+.mfg-v2 .lead + .shot,
+.mfg-v2 h2 + figure,
+.mfg-v2 .lead + figure {
+  margin-top: clamp(40px, 6vh, 72px);
+}

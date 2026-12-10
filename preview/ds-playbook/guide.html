@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system guide</title>
+  <style>
+    body { font-size: 17px; line-height: 1.55; }
+    h1 { font-size: 48px; line-height: 1.08; }
+    h2 { font-size: 36px; line-height: 1.15; }
+    h3 { font-size: 26px; line-height: 1.25; }
+  </style>
+  <link rel="stylesheet" href="playbook.css">
+</head>
+<body>
+  <header class="playbook-top">
+    <a class="playbook-icon" href="interview.html" aria-label="Back" title="Back" data-tip="Back">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Playbook<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Design system guide</span>
+    </nav>
+    <div class="nav">
+      <nav class="nav-dock" aria-label="Playbook">
+        <a class="nav-home" href="index.html" aria-label="Home" title="Home" data-tip="Home">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.8 7.1 8 2.8l5.2 4.3V13a.7.7 0 0 1-.7.7H9.4V9.2H6.6v4.5H3.5a.7.7 0 0 1-.7-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-menu">
+          <button type="button" class="nav-burger is-here" aria-label="Menu" title="Menu" data-tip="Menu" aria-expanded="false" aria-haspopup="true" aria-current="page">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 4.8h9.6M3.2 8h9.6M3.2 11.2h9.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="nav-pop" role="group" aria-label="Sections">
+            <a class="nav-pop-link" href="interview.html">Interview prep</a>
+            <a class="nav-pop-link is-here" href="guide.html" aria-current="page">Design system guide</a>
+            <a class="nav-pop-link" href="handoff.html">Dev handoff</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <h1>Make the Figma file the place a decision lives once.</h1>
+    <p class="lede">QAD Design System V3 already holds color, type, spacing, icons, and the component pages. This is how those decisions stay trustworthy when a second product wants them.</p>
+    <ul class="jump">
+      <li><a class="text-link" href="#tokens">Tokens<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a></li>
+      <li><a class="text-link" href="#figma">Figma that lasts<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a></li>
+      <li><a class="text-link" href="#products">Many products<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a></li>
+    </ul>
+
+    <h2 id="tokens">A token is a decision with a name. A hex is just an option.</h2>
+    <p>Nathan Curtis put it cleanly years ago. Options tell you what you have. Decisions tell you what to pick. A design token is that decision, stored so design and code can both use it.</p>
+    <figure class="fig">
+      <div class="stack" aria-hidden="true">
+        <div class="c"><small>Component token, used by one part</small><b>button.bg</b> → color.bg.action</div>
+        <div class="s"><small>Semantic token, the job</small><b>color.bg.action</b> → blue.600</div>
+        <div class="p"><small>Primitive, the raw option</small><b>blue.600</b> → #1F6B4A</div>
+      </div>
+      <figcaption>Diagram. Three layers. Screens bind to the top or the middle. They do not bind to the hex.</figcaption>
+    </figure>
+    <ul class="fold">
+      <li><strong>Primitive.</strong> A raw value with a scale name. blue.600, space.3, font.size.2. It does not say where it goes. Hide these from people who are designing a screen.</li>
+      <li><strong>Semantic token.</strong> The job. color.bg.action, color.fg.danger, space.inset.field. This is what a designer applies, and what a component reads.</li>
+      <li><strong>Alias.</strong> A token whose value is another token. Change blue.600 once. Every action background that points at it moves.</li>
+      <li><strong>Mode.</strong> A second column of values for the same name. Light and dark. A denser touch target. A second brand. Add a mode when the second value is real.</li>
+    </ul>
+    <p>In Figma, a style is a saved value. A variable can alias another variable and change by mode. A token is that decision as data, so code can hold the same name. You can have variables before you have a token file. You should not have three names for one green.</p>
+    <p>In the Mumbai week, a short list of shared colors was the right cutoff. The failure comes later, when those colors are copied into React, then Angular, then a second product. The name has to exist before the third copy. The code steps are in <a class="text-link" href="handoff.html">Dev handoff<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>.</p>
+
+    <h2 id="figma">Figma that lasts</h2>
+    <figure class="fig">
+      <div class="panel">
+        <header><span>Variables, semantic</span><span class="hide">Primitives, hidden from publish</span></header>
+        <table>
+          <thead><tr><th>Name</th><th>Light</th><th>Dark</th></tr></thead>
+          <tbody>
+            <tr><td>color.bg.canvas</td><td>{neutral.0}</td><td>{neutral.900}</td></tr>
+            <tr><td>color.bg.action</td><td>{blue.600}</td><td>{blue.400}</td></tr>
+            <tr><td>color.fg.default</td><td>{neutral.900}</td><td>{neutral.0}</td></tr>
+            <tr><td>space.inset.field</td><td>{space.3}</td><td>{space.3}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Diagram of a variables panel. Semantic names alias primitives. The raw collection is hidden so a screen cannot be painted with blue.600.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>
+        <h2>Write the job in one sentence</h2>
+        <p>For this work: one visual language for the supply-delay case, so Mumbai, Bangalore, Chicago, and Munich are looking at the same decisions.</p>
+        <p class="done"><strong>Done when.</strong> You can refuse a new component with that sentence. If the supply-delay screens do not use it, it waits.</p>
+      </li>
+      <li>
+        <h2>Inventory what is already in use</h2>
+        <p>Walk the frames that shipped toward the demo. List the colors, type sizes, spaces, and radii that repeat. Do not invent a twelve-step ramp because a poster said ramps have twelve steps.</p>
+        <p class="done"><strong>Done when.</strong> Every repeating value is on one list, and one-off experiments are marked as experiments.</p>
+      </li>
+      <li>
+        <h2>Build primitives, then hide them</h2>
+        <p>Create a collection named Primitives. In the variable settings, hide it from publishing. A person designing a screen should not see blue.600.</p>
+        <p class="done"><strong>Done when.</strong> A screen cannot apply a primitive. The owner of the file still can open the collection.</p>
+      </li>
+      <li>
+        <h2>Build semantic tokens as aliases</h2>
+        <p>Every value in the semantic collection references a primitive. Name the job: color.bg.action, color.fg.danger, space.inset.field, font.size.body.</p>
+        <p class="done"><strong>Done when.</strong> You can recolor an action by changing one primitive, and you can say the semantic name in a critique.</p>
+      </li>
+      <li>
+        <h2>Add a mode only for a real second value</h2>
+        <p>Light and dark, if both will be maintained. A denser touch size, if the floor needs it. An empty “brand 2” column is debt.</p>
+        <p class="done"><strong>Done when.</strong> Each mode has an owner and a screen where you can see it.</p>
+      </li>
+      <li>
+        <h2>Bind components to semantic names</h2>
+        <p>Button fill is color.bg.action. Field padding is space.inset.field. Detach is a sketch, not a way to ship.</p>
+        <p class="done"><strong>Done when.</strong> The main components show variable chips on fill, text, gap, and radius.</p>
+      </li>
+      <li>
+        <h2>Publish one library</h2>
+        <p>Products enable the library. They do not copy the button into their file. QAD Design System V3 stays the source.</p>
+        <p class="done"><strong>Done when.</strong> A second file can insert the button, and updating the library moves it.</p>
+      </li>
+      <li>
+        <h2>Audit while the file is young</h2>
+        <p>Hard-coded fills. Detached instances. A second component with the same job. A semantic variable whose value is a raw hex.</p>
+        <p class="done"><strong>Done when.</strong> Those four lists are empty, or each leftover has a name and a date.</p>
+      </li>
+      <li>
+        <h2>One owner for primitives</h2>
+        <p>Anyone may propose a change. One person edits primitives. A primitive change lists the screens it will move before it is published.</p>
+        <p class="done"><strong>Done when.</strong> The team knows who to ask, and a color does not change in the room without that person.</p>
+      </li>
+    </ol>
+    <p>Name with group, role, then emphasis. color.bg.action. space.stack.3. Ban primary-2, blueish, and final-final.</p>
+
+    <h2 id="products">Share the boring parts. Leave the plant in the product.</h2>
+    <figure class="fig">
+      <div class="map">
+        <article class="core">
+          <p class="map-name">Core library</p>
+          <ul>
+            <li>Color, type, space, radius</li>
+            <li>Icon</li>
+            <li>Button, link, field</li>
+            <li>Banner</li>
+          </ul>
+        </article>
+        <article>
+          <p class="map-name">Manufacturing</p>
+          <ul>
+            <li>Delay row</li>
+            <li>PO line</li>
+            <li>Dock status</li>
+            <li>Uses core. Does not restyle it.</li>
+          </ul>
+        </article>
+        <article>
+          <p class="map-name">Next product</p>
+          <ul>
+            <li>Its own flows</li>
+            <li>Same button</li>
+            <li>Brand swaps primitives</li>
+            <li>Asks before it takes a domain part</li>
+          </ul>
+        </article>
+      </div>
+      <figcaption>Diagram. Core is shared. Domain parts stay in the product until a second product asks.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>
+        <h2>Split core from product on purpose</h2>
+        <p>Core is what every surface in this effort should share. Product is the supply-delay case: a row, a status, a handoff between buyer and dock.</p>
+        <p class="done"><strong>Done when.</strong> The Figma file has a Core page and a product page, and the code folders match.</p>
+      </li>
+      <li>
+        <h2>Keep core boring</h2>
+        <p>Color, type, space, radius, elevation, icon, button, text field, link, banner. If a piece needs a PO number to make sense, it is not core.</p>
+        <p class="done"><strong>Done when.</strong> A designer who does not know the plant can use core without a tour of the dock.</p>
+      </li>
+      <li>
+        <h2>Onboard the next product through aliases</h2>
+        <p>The new product enables the library. If its brand color differs, change primitives or add a mode. Do not clone the button.</p>
+        <p class="done"><strong>Done when.</strong> The new product’s button is the library button.</p>
+      </li>
+      <li>
+        <h2>Promote only when a second product asks</h2>
+        <p>A dock status used once stays in manufacturing. When another product needs the same status, move the shared part and leave the noun behind.</p>
+        <p class="done"><strong>Done when.</strong> The note says which two products use it, and what stayed behind.</p>
+      </li>
+    </ol>
+
+    <h2>Watch and read</h2>
+    <div class="shelf">
+      <button class="watch" type="button" data-yt="1ONxxlJnvdM" data-title="Figma tutorial: Intro to variables">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/1ONxxlJnvdM/hqdefault.jpg" alt="Thumbnail for Figma’s intro to variables"><span class="play">Play</span></span>
+        <span class="watch-body"><h3>Intro to variables</h3><p class="meta">Figma. Primitives, semantic names, modes.</p></span>
+      </button>
+      <button class="watch" type="button" data-yt="M0NU5QFLCl4" data-title="Config 2023 variables deep dive">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/M0NU5QFLCl4/hqdefault.jpg" alt="Thumbnail for the Config 2023 variables talk"><span class="play">Play</span></span>
+        <span class="watch-body"><h3>Variables at scale</h3><p class="meta">Figma Config 2023. Luis Ouriach and Jacob Miller.</p></span>
+      </button>
+      <a class="card" href="https://nathanacurtis.substack.com/p/naming-tokens-in-design-systems-9e86c7444676" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://cdn-images-1.medium.com/max/800/1*s41MELn-hTQxA3DTcZtNHg.png" alt="Cover of Naming Tokens in Design Systems"></span>
+        <span class="card-body"><h3>Naming tokens</h3><p class="meta">Nathan Curtis. The levels in a name, and which ones to skip.</p></span>
+      </a>
+      <a class="card" href="https://www.figma.com/blog/the-future-of-design-systems-is-semantic/" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://cdn.sanity.io/images/599r6htc/regionalized/10e55cde1be89fb32aa3d7414fa3cd83b0859a51-3264x1836.jpg?w=800&q=70&fit=max" alt="Figma blog image about semantic design systems"></span>
+        <span class="card-body"><h3>Semantic systems</h3><p class="meta">Figma blog. The name should say the job, not the hex.</p></span>
+      </a>
+    </div>
+    <p class="note">The greens and the variables table are teaching diagrams, not an export from QAD Design System V3. “Next product” is a slot in the method.</p>
+  </div>
+  <script src="playbook.js"></script>
+</body>
+</html>

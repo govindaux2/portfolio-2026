@@ -1,0 +1,63 @@
+---
+description: Fun + narrative-dashing tone for portfolio case heroes, phases, and body copy — first-time-reader clear, lightly sharp, never corporate AI.
+alwaysApply: true
+---
+
+# Case narrative tone (fun + dashing)
+
+Default voice for **every case study** in this portfolio: heroes, phase timelines, rail copy, case body. Do not drop into clipped labels or punchy negations on one case and a fuller voice on the next.  
+Plant/playbook bay rails still use `plain-story-tone.mdc` (dock, PO, floor friction).
+
+## Voice
+
+Combo of **fun** and **narrative-dashing**:
+- First-time reader can follow without knowing the project.
+- Confident, a little sharp — not cute, not brochure.
+- Concrete nouns and real dates (include **year** on phase labels).
+- One beat per phase: what we did → why it mattered → what locked.
+
+## Do
+
+- Open with what was at stake, then who you were on it.
+- Phase labels: `Phase N · mid-June 2026` (month + year, not “after the events” alone).
+- Headings that pull: a line you’d say out loud, not a status tag.
+- Body: 2–4 short sentences. Workshops, cases, cities, handoffs — named.
+- Light wit only when it clarifies (“No pixels until we knew the dock”).
+- **Let the narration breathe.** Full sentences. One idea settles before the next starts. Prefer a short second sentence over a pile-up after an em dash.
+- **UX and product, in the same beat.** A hiring manager should see both.
+  - UX, used for real: discovery, synthesis, primary job / JTBD, mental model, information architecture, prototype fidelity, critique, usability, design system, handoff, validation, MVP scope
+  - Product, beside it: product managers, feasibility with engineering, the decision product owns
+  - Still name the plant (dock, PO, buyer) so it doesn’t float as abstract UX theater.
+
+## Don’t
+
+- Pill dumps or equal marketing cards for story.
+- Vague polish: seamless, holistic, unlock, empower, leverage, journey, cutting-edge for its own sake.
+- Timeline spoilers in the lede when phases sit right below.
+- Invent metrics, years, or event outcomes.
+- UX jargon with no object (“we aligned stakeholders on synergies”).
+- **Rushed list-after-dash.** Do not slam examples onto the end of a claim with `—` or stacked commas.
+  - Bad: `Buyers asked for everyday flows first — updating POs, closing the loop with suppliers and the people in between.`
+  - Good: `Buyers and planners asked for the everyday flows first. They wanted a clearer way to update purchase orders, and to close the loop with suppliers and the other people in the chain.`
+- **Telegraph copy.** Avoid clipped stacks (`X first, Y next. That reframe is still in flight.`) when a calmer two-sentence beat reads clearer.
+- **Punchy negation and status tags.** Do not write `It was never one push` or a timeline label like `Phases and scope`. A beat is a line you would say, then a full sentence.
+- **Bare months.** Never write “February”, “mid-July”, or “September” alone. A first-time reader has no year and no why.
+  - Bad: `the agentic track we knew February would ask for`
+  - Good: `the agentic track planned for February 2027 (why / root cause)`
+  - Bad: `live demo by September`
+  - Good: `live demo by September 2026`
+
+## Phase pattern
+
+1. **When** — Phase · month range · year  
+2. **Pull line** — what this phase was for  
+3. **What happened** — concrete steps  
+4. **What locked** — decision, demo, or re-cut
+
+## Narrate fold (genesis / problem sections)
+
+For opening problem sections, prefer **narrate** over pastel card rails:
+1. Pull heading  
+2. Two breathing paragraphs that set the scene  
+3. Optional `.fold` list of 2–3 beats (title + one calm sentence each)  
+Do not dump four equal marketing cards when continuous story reads clearer.

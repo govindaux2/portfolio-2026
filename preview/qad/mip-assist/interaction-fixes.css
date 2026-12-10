@@ -1,0 +1,216 @@
+/* MIP Assist interaction correction layer — v3
+   Applies the design-system interaction grammar consistently to showcase HTMLs. */
+
+:root {
+  --mip-assist-interactive-hover: color-mix(in srgb, var(--mip-action-focus-ring, #f82408) 5%, var(--mip-surface-raised, #fff));
+  --mip-assist-interactive-open: color-mix(in srgb, var(--mip-action-focus-ring, #f82408) 8%, var(--mip-surface-raised, #fff));
+  --mip-assist-interactive-pressed: color-mix(in srgb, var(--mip-action-focus-ring, #f82408) 11%, var(--mip-surface-raised, #fff));
+}
+
+[data-mip-theme="dark"], html[data-theme="dark"] {
+  --mip-assist-interactive-hover: color-mix(in srgb, var(--mip-action-focus-ring, #d36f52) 6%, var(--mip-surface-raised, #0f1318));
+  --mip-assist-interactive-open: color-mix(in srgb, var(--mip-action-focus-ring, #d36f52) 9%, var(--mip-surface-raised, #0f1318));
+  --mip-assist-interactive-pressed: color-mix(in srgb, var(--mip-action-focus-ring, #d36f52) 12%, var(--mip-surface-raised, #0f1318));
+}
+
+/* Explicitly interactive surfaces */
+button,
+a[href],
+[role="button"],
+[onclick],
+.toolhead,
+.disclosure > button,
+.answer-table-expand,
+.qbank-item,
+.pinned-unpin,
+.entity-span,
+.followup-chip,
+.kpi-info-btn,
+.ep-action,
+.commandmenu button,
+.coverage-card {
+  cursor: pointer;
+}
+
+/* Disclosure / tool operation row */
+.toolhead,
+.disclosure > button {
+  min-height: 40px;
+  padding: 10px 10px;
+  border-radius: var(--mip-radius-component, 4px);
+  transition:
+    background-color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    box-shadow var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1));
+}
+
+.toolhead:hover,
+.disclosure > button:hover {
+  background: var(--mip-assist-interactive-hover);
+}
+
+.tool.open > .toolhead,
+.disclosure.open > button,
+.toolhead[aria-expanded="true"],
+.disclosure > button[aria-expanded="true"] {
+  background: var(--mip-assist-interactive-open);
+}
+
+.toolhead:active,
+.disclosure > button:active {
+  background: var(--mip-assist-interactive-pressed);
+}
+
+.toolhead:focus-visible,
+.disclosure > button:focus-visible {
+  outline: var(--mip-control-stroke-focus, 2px) solid var(--mip-action-focus-ring, #f82408);
+  outline-offset: 2px;
+}
+
+/* Phosphor-style caret-down: local 24px / 1.5px asset, rendered at 16px. */
+.chev,
+.mip-disclosure-chevron {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  display: inline-block;
+  margin-left: auto;
+  color: var(--mip-icon-primary, currentColor);
+  background: currentColor;
+  -webkit-mask: url("icons/caret-down.svg") center / 16px 16px no-repeat;
+  mask: url("icons/caret-down.svg") center / 16px 16px no-repeat;
+  font-size: 0 !important;
+  line-height: 0;
+  transform: rotate(0deg);
+  transform-origin: 50% 50%;
+  transition: transform var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1));
+}
+
+.tool.open .chev,
+.toolhead[aria-expanded="true"] .chev,
+.disclosure.open .mip-disclosure-chevron,
+.disclosure > button[aria-expanded="true"] .mip-disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+/* Keep tool body connected to its trigger and avoid visual jumps. */
+.toolbody,
+.disclosure-panel {
+  transition: grid-template-rows var(--mip-motion-standard, 240ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1));
+}
+
+.tool.open .toolbody > div,
+.disclosure.open .disclosure-panel > * {
+  padding-top: 4px;
+}
+
+/* Button/command hover states that were visually silent. */
+.btn,
+.theme button,
+.chips button,
+.send,
+.commandmenu button,
+.ep-action,
+.followup-chip,
+.sidebar-close,
+.pinned-unpin,
+.kpi-info-btn {
+  transition:
+    background-color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    border-color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    transform var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1));
+}
+
+.btn:hover,
+.theme button:hover,
+.chips button:hover,
+.commandmenu button:hover,
+.ep-action:hover,
+.followup-chip:hover,
+.sidebar-close:hover,
+.pinned-unpin:hover,
+.kpi-info-btn:hover {
+  background-color: var(--mip-assist-interactive-hover);
+}
+
+.btn:active,
+.theme button:active,
+.chips button:active,
+.send:active,
+.commandmenu button:active,
+.ep-action:active,
+.followup-chip:active {
+  transform: translateY(1px);
+}
+
+/* Send action uses a local Phosphor-style arrow-up icon instead of a text glyph. */
+.send {
+  position: relative;
+  font-size: 0 !important;
+}
+.send::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: url("icons/arrow-up.svg") center / 18px 18px no-repeat;
+  mask: url("icons/arrow-up.svg") center / 18px 18px no-repeat;
+}
+
+/* Minimum typography floor requested for the component showcase. */
+small,
+.spec-head em,
+.section-title p,
+.approval > small,
+.swatch-name,
+.swatch-value,
+.trend-badge,
+.trend-foot-label,
+.donut-center-sub,
+.answer-table-expand,
+.answer-table th,
+.composer-usage,
+.qbank-section-title,
+.pinned-meta,
+.tag,
+.evidence-ts,
+.confidence-label,
+.confidence-pct {
+  font-size: 12px;
+}
+
+/* Better click-target affordance for links rendered as cards/labels. */
+.answer-table-expand,
+.entity-span,
+.qbank-item,
+.coverage-card {
+  transition:
+    background-color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    border-color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1)),
+    color var(--mip-motion-fast, 160ms) var(--mip-motion-ease, cubic-bezier(.18,.82,.2,1));
+}
+
+.answer-table-expand:hover,
+.entity-span:hover,
+.qbank-item:hover {
+  background-color: var(--mip-assist-interactive-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolhead,
+  .disclosure > button,
+  .chev,
+  .mip-disclosure-chevron,
+  .toolbody,
+  .disclosure-panel,
+  .btn,
+  .theme button,
+  .chips button,
+  .send,
+  .commandmenu button {
+    transition: none !important;
+  }
+}

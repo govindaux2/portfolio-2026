@@ -1,1 +1,35 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "redirects": [
+    { "source": "/illuminev2", "destination": "/kc", "permanent": false },
+    { "source": "/illuminev2/:path*", "destination": "/kc", "permanent": false },
+    { "source": "/ndlav2", "destination": "/ndla", "permanent": false },
+    { "source": "/ndlav2/:path*", "destination": "/ndla", "permanent": false },
+    { "source": "/manufacturingv2", "destination": "/mi", "permanent": false },
+    { "source": "/manufacturingv2/:path*", "destination": "/mi", "permanent": false },
+    { "source": "/archive", "destination": "/", "permanent": false },
+    { "source": "/archive/:path*", "destination": "/", "permanent": false },
+    { "source": "/manufacturing", "destination": "/", "permanent": false },
+    { "source": "/banking", "destination": "/", "permanent": false },
+    { "source": "/mountfinder", "destination": "/", "permanent": false },
+    { "source": "/illumine", "destination": "/", "permanent": false },
+    { "source": "/work/:path*", "destination": "/", "permanent": false },
+    { "source": "/lab/:path*", "destination": "/", "permanent": false },
+    { "source": "/flow", "destination": "/", "permanent": false },
+    { "source": "/flow/:path*", "destination": "/", "permanent": false },
+    { "source": "/prototypes/:path*", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/mi/sep/:path*", "destination": "/mi/sep/index.html" },
+    { "source": "/preview/qad/sepv4/:path*", "destination": "/preview/qad/sepv4/index.html" },
+    { "source": "/preview/qad/app/:path*", "destination": "/preview/qad/app/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

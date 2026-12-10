@@ -1,0 +1,25 @@
+---
+description: Never import a case page’s CSS or cover into home or another route
+alwaysApply: true
+---
+
+# Never leak case CSS
+
+A case study page owns its cover, its CSS, and its shaders. Home (or any other route) must not import those files. Doing that changes cascade order, restyles `.hero` / `.kc-wash` / canvases on the real case, and is how KynderConnect and NDLA covers got broken.
+
+## Never
+
+- `import './illumine-v2.css'`, `kc-cover.css`, `ndla-v2.css`, `manufacturing-v2.css`, or `manufacturing-v2-type.css` from home or a shared shell
+- Import `KcCover`, `CoverThermal`, `NdlaCover`, or a manufacturing cover into home so you can “reuse” the layout
+- Extract a cover into a shared component used by both the case page and home
+- Add `zoom`, `transform: scale()`, or `canvas { width: 100% !important }` on selectors the case page also uses (`.kc-wash`, `.kc-cover`, `.ndla-cover`, `.hero`, `canvas`)
+- Change the case page cover to make a thumbnail look right
+
+## Do
+
+- Leave `/kc`, `/ndla`, `/mi` as the source of truth
+- On home, show that route in an **isolated frame** at a desktop width (about 1680px), then scale/pan the frame
+- Or use a still image
+- If you must copy styles, duplicate them under a home-only prefix (`.fph-world …`). Do not load the case CSS file
+
+The case page is allowed to look wrong in a tiny card. The case page is not allowed to change so the card looks right.

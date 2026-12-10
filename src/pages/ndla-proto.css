@@ -1,0 +1,2283 @@
+.mfg-v2.is-ndla .ndla-proto-beside {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) auto;
+  justify-content: center;
+  align-items: center;
+  gap: 28px 40px;
+  width: 100%;
+}
+
+.mfg-v2.is-ndla .ndla-proto-beside h2 {
+  margin: 0;
+}
+
+.ndla-proto {
+  --ndla-fit: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+}
+
+.mfg-v2.is-ndla .ndla-proto-beside > .ndla-proto {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.ndla-proto-fit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 393px;
+  max-width: 100%;
+}
+
+.ndla-jump {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  width: auto;
+  height: auto;
+  transform: translateY(calc(-100% - 14px));
+}
+
+.ndla-jump-toggle,
+.ndla-jump-list button,
+.ndla-phone button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ndla-phone button.ndla-p-copy {
+  border: 1px solid #e7e7e7;
+  background: #fff;
+  color: #4451ff;
+}
+
+.ndla-phone button.ndla-p-copy:active {
+  transform: none;
+}
+
+.ndla-phone button.ndla-field {
+  border: 2px solid #c8c8c8;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ndla-phone button.ndla-field.is-filled {
+  border-color: #6a6a6a;
+}
+
+.ndla-phone button.ndla-field.is-focus,
+.ndla-phone button.ndla-field:focus-visible {
+  border-width: 3px;
+  border-color: #6a6a6a;
+}
+
+.ndla-jump-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px 0 22px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+  font: 600 18px/1 var(--display), sans-serif;
+}
+
+.ndla-jump-toggle i {
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.ndla-jump.is-open .ndla-jump-toggle i {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.ndla-jump-panel {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 168px;
+}
+
+.ndla-jump.is-open .ndla-jump-panel {
+  grid-template-rows: 1fr;
+}
+
+.ndla-jump-panel > div {
+  overflow: hidden;
+}
+
+.ndla-jump-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 72%, #000);
+}
+
+.ndla-jump-list button {
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 8px;
+  text-align: left;
+  font: 400 13px/1.2 var(--display), sans-serif;
+}
+
+.ndla-jump-list button[aria-current='true'] {
+  background: rgba(154, 24, 32, 0.12);
+}
+
+.ndla-jump-list .ndla-reset {
+  color: #9a1820;
+}
+
+.ndla-phone-slot {
+  width: 393px;
+  height: 852px;
+}
+
+.ndla-phone {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  padding: 11px;
+  overflow: hidden;
+  border-radius: 50px;
+  background: #0a0a0c;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  mask-image: linear-gradient(#000 0 0);
+}
+
+.ndla-phone-screen {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: -1px;
+  overflow: auto;
+  border-radius: 40px;
+  background: #fff;
+  color: #252525;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", sans-serif;
+  scrollbar-width: none;
+}
+
+.ndla-phone-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.ndla-proto .kc-status {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 14px 22px 0;
+  background: #fff;
+  color: #1c1c1e;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ndla-proto .kc-sig {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ndla-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 14px 22px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ndla-status-bits {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ndla-status-bits i,
+.ndla-status-bits b {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  background: #111;
+}
+
+.ndla-status-bits i:first-child { width: 15px; }
+.ndla-status-bits i:nth-child(2) { width: 14px; }
+.ndla-status-bits b { width: 22px; height: 11px; border-radius: 3px; }
+
+.ndla-offer-bar,
+.ndla-personal-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 63px;
+  padding: 0 24px;
+  background: #fff;
+}
+
+.ndla-offer-bar {
+  position: sticky;
+  top: 54px;
+  z-index: 3;
+  box-shadow: 0 20px 8px rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid #f9f9f9;
+  background: #fff;
+}
+
+.ndla-brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  color: #111;
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+}
+
+.ndla-lock {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.ndla-lock img:last-child {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.ndla-hero {
+  position: relative;
+  height: 250px;
+  margin: 18px 24px 0;
+  overflow: hidden;
+}
+
+.ndla-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 172px;
+  color: #585858;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.ndla-hero-copy b {
+  color: red;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.ndla-code,
+.ndla-ends {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.22;
+}
+
+.ndla-code {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 140px;
+}
+
+.ndla-code b,
+.ndla-ends {
+  font-size: 14px;
+  font-style: italic;
+}
+
+.ndla-hero-photo {
+  position: absolute;
+  top: -8px;
+  right: -36px;
+  width: 250px;
+  height: 280px;
+  object-fit: cover;
+  mask-image: url('/work/ndla-v2/proto/hero-mask.svg');
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-position: center;
+}
+
+.ndla-hero-notch {
+  position: absolute;
+  left: 108px;
+  top: 78px;
+  width: 46px;
+  height: 32px;
+}
+
+.ndla-need {
+  margin: 8px 24px 0;
+  padding: 0 24px 24px;
+  border: 1px solid #f5f5f5;
+  border-radius: 24px;
+  background: #fbfbfb;
+  box-shadow: 0 -2px 48px rgba(0, 0, 0, 0.08);
+}
+
+.mfg-v2.is-ndla .ndla-proto .ndla-need h3 {
+  margin: 0;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid #efefef;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ndla-need p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  color: #3a3a3a;
+  font-size: 13px;
+}
+
+.ndla-need .is-strong {
+  color: #111;
+}
+
+.ndla-need .is-strong span {
+  display: flex;
+  gap: 4px;
+}
+
+.ndla-know {
+  color: #6400f0 !important;
+  font-size: 12px !important;
+}
+
+.ndla-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 24px 0;
+}
+
+.ndla-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ndla-proto .ndla-btn img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  max-width: none;
+}
+
+.ndla-btn .is-forward {
+  transform: rotate(-90deg);
+}
+
+.ndla-btn.is-primary,
+.ndla-btn.is-primary:hover,
+.ndla-btn.is-primary:focus-visible {
+  border: 0;
+  background: red;
+  color: #fff;
+  font-weight: 600;
+}
+
+.ndla-btn.is-primary img {
+  filter: brightness(0) invert(1);
+}
+
+.ndla-btn.is-secondary {
+  border: 2px solid #c8c8c8;
+  background: #fff;
+  color: #4a4a4a;
+}
+
+.ndla-btn.is-secondary:focus-visible {
+  border-width: 3px;
+  border-color: #2f2f2f;
+}
+
+.ndla-btn.is-tertiary,
+.ndla-btn.is-tertiary:hover,
+.ndla-btn.is-tertiary:focus-visible {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #252525;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.ndla-phone button.ndla-btn {
+  font-size: 18px;
+}
+
+.ndla-phone button.ndla-btn.is-secondary {
+  border: 2px solid #c8c8c8;
+}
+
+.ndla-actions .ndla-btn {
+  height: 48px;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.ndla-actions .ndla-btn.is-secondary {
+  flex: 0 0 auto;
+  padding: 0 20px;
+}
+
+.ndla-actions .ndla-btn.is-primary {
+  flex: 1;
+}
+
+.ndla-legal {
+  margin: 24px 24px 0;
+  color: #5c5c5c;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.ndla-legal.is-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.ndla-offer-more {
+  margin: 16px 24px 0;
+}
+
+.ndla-offer-more .ndla-btn:disabled {
+  opacity: 1;
+  color: #252525;
+  cursor: default;
+}
+
+.ndla-personal-bar {
+  position: sticky;
+  top: 54px;
+  z-index: 3;
+  min-height: 48px;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #eee;
+  background: color-mix(in srgb, #fff 72%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ndla-personal-bar h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ndla-personal-bar h3 img {
+  width: 24px;
+  height: 24px;
+}
+
+.ndla-unfreeze {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #fff;
+  color: #1c1c1c;
+}
+
+.ndla-unfreeze-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 24px 24px;
+}
+
+.ndla-unfreeze h3 {
+  margin: 0 0 6px;
+  color: #1c1c1c;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ndla-unfreeze-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ndla-unfreeze-step img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+}
+
+.ndla-unfreeze-step p,
+.ndla-unfreeze-ref,
+.ndla-unfreeze-copy {
+  margin: 0;
+  color: #1c1c1c;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.ndla-unfreeze a {
+  color: #4451ff;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.ndla-unfreeze-ref strong {
+  font-weight: 600;
+}
+
+.ndla-unfreeze-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ndla-unfreeze-copy img {
+  width: 16px;
+  height: 16px;
+}
+
+.ndla-unfreeze-copy small {
+  flex-basis: 100%;
+  color: #6f6f6f;
+  font-size: 12px;
+}
+
+.ndla-personal {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.ndla-personal-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 44px;
+  padding: 16px 24px 24px;
+}
+
+.ndla-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(230, 230, 230, 0.5), rgba(201, 201, 201, 0.5));
+}
+
+.ndla-banner p {
+  flex: 1;
+  margin: 0;
+  color: #1f1f1f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.ndla-banner a {
+  color: #4451ff;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.ndla-banner button {
+  padding: 0;
+  background: transparent;
+}
+
+.ndla-personal section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ndla-personal h4 {
+  margin: 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.ndla-field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  padding: 0 11px;
+  border: 2px solid #c8c8c8;
+  border-radius: 20px;
+  appearance: none;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 300;
+  text-align: left;
+  cursor: text;
+}
+
+.ndla-field.is-filled {
+  border-color: #6a6a6a;
+}
+
+.ndla-field:focus-within,
+.ndla-field.is-focus {
+  border-width: 3px;
+  border-color: #6a6a6a;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.ndla-field.is-error,
+.ndla-field.is-error:focus-within {
+  border-color: #d0121a;
+}
+
+.ndla-field.is-locked,
+.ndla-field.is-locked input {
+  cursor: default;
+}
+
+.ndla-field.is-locked input {
+  pointer-events: none;
+}
+
+.ndla-field-lock {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  color: #6f6f6f;
+}
+
+.ndla-field-lock svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.ndla-name-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ndla-name-pills button {
+  border: 1px solid #d4d4d4;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: #1c1c1c;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ndla-name-pills button.is-on {
+  position: relative;
+  overflow: hidden;
+  border-color: #3a3a3a;
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.ndla-field.is-disabled {
+  border-color: #d4d4d4;
+  background: #f4f4f4;
+  color: #a3a3a3;
+  pointer-events: none;
+}
+
+.ndla-field-copy {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+
+.ndla-field-ghost {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: #838383;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 18px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.ndla-field-label {
+  color: #838383;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.ndla-req,
+.ndla-field.is-error .ndla-req,
+.ndla-own .ndla-req {
+  margin-left: 3px;
+  color: #838383;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ndla-field-label .ndla-req {
+  font-size: 16px;
+}
+
+.ndla-field input {
+  width: 100%;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3a3a3a;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  outline: none;
+  caret-color: #3a3a3a;
+}
+
+.ndla-field input:-webkit-autofill,
+.ndla-field input:-webkit-autofill:hover,
+.ndla-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #3a3a3a;
+  caret-color: #3a3a3a;
+  box-shadow: 0 0 0 1000px #fff inset;
+  transition: background-color 99999s ease-out;
+}
+
+.ndla-field input::placeholder {
+  color: #838383;
+  font-weight: 300;
+  opacity: 1;
+}
+
+.ndla-field.is-filled input::placeholder {
+  color: transparent;
+}
+
+.ndla-field.has-icon {
+  justify-content: space-between;
+}
+
+.ndla-field.has-lead {
+  gap: 10px;
+}
+
+.ndla-field.is-select {
+  cursor: pointer;
+}
+
+.ndla-field-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: #c8c8c8;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.ndla-field.is-filled .ndla-field-icon,
+.ndla-field:focus-within .ndla-field-icon,
+.ndla-field.is-focus .ndla-field-icon {
+  background-color: #6a6a6a;
+}
+
+.ndla-field.is-error .ndla-field-icon {
+  background-color: #d0121a;
+}
+
+.ndla-field.is-disabled .ndla-field-icon {
+  background-color: #d4d4d4;
+}
+
+.ndla-field-value {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  color: #3a3a3a;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ndla-field:not(.is-filled) .ndla-field-value {
+  color: #838383;
+  font-weight: 300;
+}
+
+.ndla-field.is-disabled .ndla-field-value {
+  color: #a3a3a3;
+}
+
+.ndla-caret {
+  flex: none;
+  width: 1px;
+  min-width: 1px;
+  height: 18px;
+  background: #3a3a3a;
+}
+
+.ndla-field-note {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  color: #333;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.ndla-field-note.is-error {
+  color: #d0121a;
+}
+
+.ndla-field-note.is-hint {
+  color: #838383;
+}
+
+.ndla-note-link,
+.ndla-phone button.ndla-note-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4451ff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ndla-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ndla-spec > span {
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ndla-see-pair {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ndla-see {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ndla-see .ndla-btn img {
+  transition: transform 160ms ease;
+}
+
+.ndla-see.is-open .ndla-btn img {
+  transform: rotate(180deg);
+}
+
+.ndla-menu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #838383;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ndla-see .ndla-menu {
+  width: 100%;
+}
+
+.ndla-menu span {
+  padding: 12px 16px;
+  color: #111;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ndla-menu span + span,
+.ndla-menu button + button {
+  border-top: 1px solid #eee;
+}
+
+.ndla-menu button,
+.ndla-phone .ndla-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  color: #111;
+  font-size: 15px;
+  font-weight: 300;
+  text-align: left;
+}
+
+.ndla-own {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ndla-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #111;
+  font-size: 15px;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.ndla-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ndla-choice i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid #585858;
+  border-radius: 50%;
+}
+
+.ndla-choice.is-on i {
+  border-color: #3a3a3a;
+  background: radial-gradient(circle, #3a3a3a 0 5px, transparent 5.5px);
+}
+
+.ndla-choice.is-disabled {
+  color: #a3a3a3;
+  cursor: default;
+}
+
+.ndla-choice.is-disabled i {
+  border-color: #d4d4d4;
+}
+
+.ndla-choice.is-disabled.is-on i {
+  background: radial-gradient(circle, #d4d4d4 0 5px, transparent 5.5px);
+}
+
+.ndla-choice.is-stack {
+  align-items: flex-start;
+}
+
+.ndla-choice.is-stack span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ndla-choice.is-stack b {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.22;
+}
+
+.ndla-choice.is-stack small {
+  max-width: 264px;
+  color: #6f6f6f;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.22;
+  white-space: normal;
+}
+
+.ndla-radios {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ndla-radios span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ndla-access {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid #c8c8c8;
+  border-radius: 16px;
+}
+
+.ndla-access .ndla-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ndla-access .ndla-field-note {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ndla-access-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ndla-access img {
+  width: 52px;
+  height: 29px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.ndla-access strong {
+  display: block;
+  color: #1c1c1c;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ndla-access p {
+  margin: 2px 0 0;
+  color: #5c5c5c;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.ndla-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ndla-ask.is-info .ndla-own {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ndla-ask.is-info .ndla-own span {
+  flex: 1;
+}
+
+.ndla-info {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+}
+
+.ndla-info img {
+  width: 24px;
+  height: 24px;
+}
+
+.ndla-ask.is-stack .ndla-radios {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ndla-personal-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 24px 16px;
+  background: #fff;
+  box-shadow: 0 -4px 9px rgba(0, 0, 0, 0.05);
+}
+
+.ndla-personal-foot p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ndla-personal-foot div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ndla-personal-foot .ndla-btn {
+  flex: 1;
+}
+
+.ndla-personal-foot div.is-save {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.ndla-personal-foot div.is-save .ndla-btn {
+  flex: 0 0 110px;
+}
+
+.ndla-personal-foot div.is-save .ndla-btn.is-secondary {
+  margin-left: auto;
+}
+
+.ndla-save,
+.ndla-phone button.ndla-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.ndla-save img {
+  width: 16px;
+  height: 16px;
+}
+
+.ndla-phone button.ndla-btn:disabled.is-secondary {
+  border-color: #d4d4d4;
+  background: #fff;
+  color: #d4d4d4;
+  cursor: default;
+}
+
+.ndla-phone button.ndla-btn:disabled.is-primary {
+  background: #d4d4d4;
+  color: #fff;
+  cursor: default;
+}
+
+.ndla-proto button.ndla-btn:disabled:active {
+  transform: none;
+}
+
+.ndla-personal-body.is-tight {
+  gap: 24px;
+}
+
+.ndla-limit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ndla-limit > p {
+  margin: 0;
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.ndla-namecard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.07);
+}
+
+.ndla-namecard-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ndla-namecard-head img {
+  width: 58px;
+  height: 34px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.ndla-namecard-head strong {
+  display: block;
+  color: #000;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.ndla-namecard-head sup {
+  font-size: 10px;
+}
+
+.ndla-namecard-head p {
+  margin: 3px 0 0;
+  color: #585858;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.22;
+}
+
+.ndla-namecard-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ndla-namecard-pick > p {
+  margin: 0;
+  color: #000;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.ndla-card-art {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 13px;
+  box-shadow: -1px 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ndla-card-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ndla-proto .ndla-card-name,
+.ndla-cover-card .ndla-card-name {
+  position: absolute;
+  left: 4%;
+  top: 62%;
+  display: flex;
+  align-items: center;
+  width: 86%;
+  height: 16%;
+  overflow: visible;
+}
+
+.ndla-proto .ndla-card-name b,
+.ndla-cover-card .ndla-card-name b {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-fill-color: #fff;
+}
+
+.ndla-proto .ndla-card-name span,
+.ndla-cover-card .ndla-card-name span {
+  position: relative;
+  display: inline-block;
+}
+
+.ndla-proto .ndla-card-name span b,
+.ndla-cover-card .ndla-card-name span b {
+  display: block;
+}
+
+.ndla-proto .ndla-card-name span b:last-child,
+.ndla-cover-card .ndla-card-name span b:last-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+
+.ndla-proto .ndla-card-name span.is-live b:first-child,
+.ndla-cover-card .ndla-card-name span.is-live b:first-child {
+  opacity: 1;
+  animation: ndla-card-bright 4.6s ease-in-out infinite;
+}
+
+.ndla-proto .ndla-card-name span.is-live b:last-child,
+.ndla-cover-card .ndla-card-name span.is-live b:last-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 38%,
+    #fff 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ndla-card-pass 4.6s linear infinite;
+  pointer-events: none;
+}
+
+.ndla-proto .ndla-card-name i,
+.ndla-cover-card .ndla-card-name i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 62%;
+  height: 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 43px;
+  background: linear-gradient(90deg, #f7da1b 0%, #ffde49 32%, #f79e1b 65%, #ffe84f 76%, #f79e1b 89%, #f7da1b 100%);
+  box-shadow: none;
+  filter: none;
+}
+
+.ndla-proto .ndla-card-name i::after,
+.ndla-cover-card .ndla-card-name i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(105deg, transparent 0% 38%, rgba(255, 255, 255, 0.8) 50%, transparent 62% 100%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: ndla-card-sheen 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ndla-card-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes ndla-card-bright {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  42%,
+  50% {
+    opacity: 0.32;
+  }
+  66%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ndla-card-pass {
+  0%,
+  40% {
+    opacity: 0;
+    background-position: 120% 0;
+  }
+  42% {
+    opacity: 1;
+    background-position: 120% 0;
+  }
+  58% {
+    opacity: 1;
+    background-position: -20% 0;
+  }
+  64%,
+  100% {
+    opacity: 0;
+    background-position: 120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndla-proto .ndla-card-name b,
+  .ndla-cover-card .ndla-card-name b,
+  .ndla-proto .ndla-card-name b::after,
+  .ndla-cover-card .ndla-card-name b::after,
+  .ndla-proto .ndla-card-name i::after,
+  .ndla-cover-card .ndla-card-name i::after {
+    animation: none;
+  }
+}
+
+.ndla-personal-foot.is-plain p {
+  font-weight: 300;
+  line-height: 1.48;
+}
+
+.ndla-personal-foot.is-plain strong {
+  font-weight: 700;
+}
+
+.ndla-personal-foot.is-agree .ndla-btn.is-secondary {
+  flex: 0 0 110px;
+}
+
+.ndla-personal-foot.is-agree .ndla-btn.is-primary {
+  white-space: nowrap;
+}
+
+.ndla-terms-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.ndla-terms-lead img {
+  width: 40px;
+  height: 54px;
+}
+
+.ndla-terms-lead p {
+  width: 204px;
+  margin: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.ndla-terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ndla-terms-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ndla-terms-list img {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.ndla-terms-list p {
+  margin: 0;
+  color: #000;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.22;
+}
+
+.ndla-term-link,
+.ndla-phone button.ndla-term-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4451ff;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ndla-done {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+}
+
+.ndla-done .kc-status {
+  position: relative;
+  z-index: 6;
+  align-self: stretch;
+  width: 100%;
+  background: #fff;
+}
+
+.ndla-done-glow {
+  position: absolute;
+  left: 50%;
+  top: -250px;
+  width: 479px;
+  height: 479px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ndla-done-glow.is-b {
+  top: -280px;
+  margin-left: 4px;
+}
+
+.ndla-done-cannon {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ndla-done-hero {
+  position: relative;
+  z-index: 4;
+  width: 123px;
+  height: 123px;
+  margin-top: 64px;
+  opacity: 0;
+  transform: scale(0.62);
+}
+
+.ndla-done-hero.is-play {
+  animation: ndla-badge-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ndla-done-mark {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 123px;
+  height: 123px;
+  overflow: visible;
+}
+
+.ndla-done-ring,
+.ndla-done-tick {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ndla-done-ring {
+  stroke-width: 8;
+  stroke-dasharray: 245;
+  stroke-dashoffset: 245;
+}
+
+.ndla-done-tick {
+  stroke-width: 8.5;
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+}
+
+.ndla-done-hero.is-play .ndla-done-ring {
+  animation: ndla-draw 0.46s cubic-bezier(0.45, 0.05, 0.2, 1) 0.12s forwards;
+}
+
+.ndla-done-hero.is-play .ndla-done-tick {
+  animation: ndla-draw 0.36s cubic-bezier(0.45, 0.02, 0.15, 1) 0.44s forwards;
+}
+
+.ndla-done-ripple {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 123px;
+  height: 123px;
+  border: 2px solid rgb(0 235 98 / 55%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.ndla-done-hero.is-play .ndla-done-ripple {
+  animation: ndla-ripple 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+@keyframes ndla-badge-in {
+  0% { transform: scale(0.62); opacity: 0; }
+  68% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ndla-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ndla-ripple {
+  0% { transform: translate(-50%, -50%) scale(0.86); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+
+.ndla-walk-stage.is-booting .ndla-done-hero.is-play,
+.ndla-walk-stage.is-booting .ndla-done-hero.is-play .ndla-done-ring,
+.ndla-walk-stage.is-booting .ndla-done-hero.is-play .ndla-done-tick,
+.ndla-walk-stage.is-booting .ndla-done-hero.is-play .ndla-done-ripple {
+  animation-play-state: paused;
+}
+
+.ndla-done h2 {
+  position: relative;
+  z-index: 5;
+  margin: 28px 0 0;
+  color: #000;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.ndla-done p {
+  position: relative;
+  z-index: 5;
+  width: 231px;
+  margin: 31px 0 0;
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.ndla-done .ndla-term-link {
+  position: relative;
+  z-index: 5;
+  margin-top: 48px;
+  font-size: 18px;
+}
+
+.ndla-done .ndla-btn {
+  position: relative;
+  z-index: 5;
+  width: auto;
+  margin-top: 29px;
+  padding: 0 24px;
+}
+
+.ndla-doc {
+  padding: 18px 24px 24px;
+}
+
+.ndla-doc h3 {
+  margin: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.ndla-doc p {
+  margin: 20px 0 0;
+  color: #000;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+
+@media (max-width: 860px) {
+  .ndla-proto {
+    --ndla-fit: min(0.72, calc((100vw - 48px) / 450px));
+  }
+}
+
+/* The case reset zeroes margin and padding. These copies win. */
+.mfg-v2 .ndla-proto .ndla-jump {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  right: 0;
+  height: auto;
+  transform: translateY(calc(-100% - 14px));
+}
+.mfg-v2 .ndla-proto .ndla-jump-toggle {
+  height: 48px;
+  padding: 0 18px 0 22px;
+  background: color-mix(in srgb, var(--paper) 88%, #000);
+  color: var(--ink);
+  font-size: 18px;
+}
+.mfg-v2 .ndla-proto .ndla-jump-list {
+  margin-top: 8px;
+  padding: 6px;
+}
+.mfg-v2 .ndla-proto .ndla-jump-list button {
+  padding: 7px 8px;
+}
+.mfg-v2 .ndla-proto .ndla-phone {
+  padding: 11px;
+}
+.mfg-v2 .ndla-proto .kc-status {
+  padding: 14px 22px 0;
+}
+.mfg-v2 .ndla-proto .ndla-status {
+  padding: 14px 22px 0;
+}
+.mfg-v2 .ndla-proto .ndla-offer-bar,
+.mfg-v2 .ndla-proto .ndla-personal-bar {
+  padding: 0 24px;
+}
+.mfg-v2 .ndla-proto .ndla-brand img {
+  flex: none;
+  width: 29px;
+  height: 30px;
+}
+.mfg-v2 .ndla-proto .ndla-lock {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+.mfg-v2 .ndla-proto .ndla-lock img:first-child {
+  width: 40px;
+  height: 40px;
+}
+.mfg-v2 .ndla-proto .ndla-lock img:last-child {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+}
+.mfg-v2 .ndla-proto .kc-status {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #fff;
+}
+.mfg-v2 .ndla-proto .ndla-offer-bar {
+  position: sticky;
+  top: 54px;
+  z-index: 3;
+  background: #fff;
+}
+.mfg-v2 .ndla-proto .ndla-hero-shot {
+  display: block;
+  width: calc(100% - 48px);
+  height: auto;
+  margin: -40px 24px 0;
+}
+.mfg-v2 .ndla-proto .ndla-hero {
+  margin: 18px 24px 0;
+}
+.mfg-v2 .ndla-proto .ndla-code,
+.mfg-v2 .ndla-proto .ndla-ends {
+  margin: 10px 0 0;
+}
+.mfg-v2 .ndla-proto .ndla-need {
+  position: relative;
+  z-index: 1;
+  margin: calc(-0.192 * (100% - 48px)) 24px 0;
+  padding: 0 24px 24px;
+}
+.mfg-v2 .ndla-proto .ndla-need p {
+  margin: 18px 0 0;
+}
+.mfg-v2 .ndla-proto .ndla-actions {
+  margin: 28px 24px 0;
+}
+.mfg-v2 .ndla-proto .ndla-btn {
+  padding: 0 16px;
+}
+.mfg-v2 .ndla-proto .ndla-btn.is-tertiary {
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+.mfg-v2 .ndla-proto .ndla-personal-foot button {
+  padding: 0 16px;
+}
+.mfg-v2 .ndla-proto .ndla-legal,
+.mfg-v2 .ndla-proto .ndla-offer-more {
+  margin: 24px 24px 0;
+  line-height: 1.55;
+}
+.mfg-v2 .ndla-proto .ndla-phone-screen,
+.mfg-v2 .ndla-proto .ndla-phone-screen h2,
+.mfg-v2 .ndla-proto .ndla-phone-screen h3,
+.mfg-v2 .ndla-proto .ndla-phone-screen h4,
+.mfg-v2 .ndla-proto .ndla-phone-screen p,
+.mfg-v2 .ndla-proto .ndla-phone-screen span,
+.mfg-v2 .ndla-proto .ndla-phone-screen a,
+.mfg-v2 .ndla-proto .ndla-phone-screen button,
+.mfg-v2 .ndla-proto .ndla-phone-screen input,
+.mfg-v2 .ndla-proto .ndla-phone-screen label {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", sans-serif;
+}
+.mfg-v2 .ndla-proto .ndla-personal-bar h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #1c1c1c;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.mfg-v2 .ndla-proto .ndla-personal-bar h3 img,
+.mfg-v2 .ndla-proto .ndla-info img {
+  width: 24px;
+  height: 24px;
+}
+.mfg-v2 .ndla-proto .ndla-personal-body {
+  padding: 16px 24px 24px;
+}
+.mfg-v2 .ndla-proto .ndla-personal-body.is-tight {
+  gap: 24px;
+}
+.mfg-v2 .ndla-proto .ndla-limit,
+.mfg-v2 .ndla-proto .ndla-namecard-pick {
+  gap: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-choice.is-stack span {
+  gap: 4px;
+}
+.mfg-v2 .ndla-proto .ndla-namecard {
+  gap: 24px;
+  padding: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-namecard-head {
+  gap: 10px;
+}
+.mfg-v2 .ndla-proto .ndla-limit > p,
+.mfg-v2 .ndla-proto .ndla-namecard-head p,
+.mfg-v2 .ndla-proto .ndla-namecard-pick > p {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-namecard-head img {
+  width: 58px;
+  height: 34px;
+}
+.mfg-v2 .ndla-proto .ndla-card-art {
+  height: auto;
+}
+.mfg-v2 .ndla-proto .ndla-card-art > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.mfg-v2.is-ndla .ndla-proto .ndla-card-name,
+.mfg-v2.is-ndla .ndla-cover-card .ndla-card-name {
+  left: 4%;
+  top: 62%;
+  width: 86%;
+  height: 16%;
+  overflow: hidden;
+}
+.mfg-v2 .ndla-proto .ndla-card-name b,
+.mfg-v2 .ndla-cover-card .ndla-card-name b {
+  font-family: var(--display);
+  font-size: 18px;
+}
+.mfg-v2 .ndla-proto .ndla-card-name span.is-live b:last-child,
+.mfg-v2 .ndla-cover-card .ndla-card-name span.is-live b:last-child {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.mfg-v2 .ndla-proto .ndla-save img {
+  width: 16px;
+  height: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-banner {
+  padding: 12px;
+}
+.mfg-v2 .ndla-proto .ndla-banner p {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-banner button {
+  padding: 0;
+}
+.mfg-v2 .ndla-proto .ndla-personal h4 {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-field,
+.mfg-v2 .ndla-proto .ndla-field:hover,
+.mfg-v2 .ndla-proto .ndla-field.is-filled,
+.mfg-v2 .ndla-proto .ndla-field.is-error,
+.mfg-v2 .ndla-proto .ndla-field.is-disabled {
+  border-width: 2px;
+  padding: 0 11px;
+}
+.mfg-v2 .ndla-proto .ndla-field:focus-within,
+.mfg-v2 .ndla-proto .ndla-field.is-focus,
+.mfg-v2 .ndla-proto button.ndla-field.is-focus,
+.mfg-v2 .ndla-proto button.ndla-field:focus-visible {
+  border-width: 3px;
+  border-color: #6a6a6a;
+  padding: 0 10px;
+}
+
+.mfg-v2 .ndla-proto button.ndla-field.is-filled {
+  border-color: #6a6a6a;
+}
+.mfg-v2 .ndla-proto .ndla-field.is-error,
+.mfg-v2 .ndla-proto .ndla-field.is-error:hover,
+.mfg-v2 .ndla-proto .ndla-field.is-error:focus-within,
+.mfg-v2 .ndla-proto .ndla-field.is-error.is-focus {
+  border-color: #d0121a;
+}
+.mfg-v2 .ndla-proto .ndla-field input {
+  padding: 0;
+}
+.mfg-v2 .ndla-proto .ndla-field-note {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.mfg-v2 .ndla-proto .ndla-note-link {
+  padding: 0;
+}
+.mfg-v2 .ndla-proto .ndla-access {
+  gap: 16px;
+  padding: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-access .ndla-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mfg-v2 .ndla-proto .ndla-access .ndla-field-note {
+  margin: 0;
+  padding-left: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-access img {
+  width: 52px;
+  height: 29px;
+}
+.mfg-v2 .ndla-proto .ndla-access p {
+  margin: 2px 0 0;
+}
+.mfg-v2 .ndla-proto .ndla-ask {
+  gap: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-info {
+  padding: 0;
+}
+.mfg-v2 .ndla-proto .ndla-menu span,
+.mfg-v2 .ndla-proto .ndla-menu button {
+  padding: 12px 16px;
+}
+.mfg-v2 .ndla-proto .ndla-own {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-personal-foot {
+  padding: 12px 24px 16px;
+}
+.mfg-v2 .ndla-proto .ndla-personal-foot p {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-terms-lead {
+  gap: 8px;
+  margin-top: 8px;
+}
+.mfg-v2 .ndla-proto .ndla-terms-lead p,
+.mfg-v2 .ndla-proto .ndla-terms-list,
+.mfg-v2 .ndla-proto .ndla-terms-list p,
+.mfg-v2 .ndla-proto .ndla-done h2,
+.mfg-v2 .ndla-proto .ndla-done p,
+.mfg-v2 .ndla-proto .ndla-doc,
+.mfg-v2 .ndla-proto .ndla-doc h3,
+.mfg-v2 .ndla-proto .ndla-doc p {
+  margin: 0;
+}
+.mfg-v2 .ndla-proto .ndla-terms-list {
+  gap: 20px;
+  margin-top: 24px;
+}
+.mfg-v2 .ndla-proto .ndla-terms-list li {
+  gap: 16px;
+}
+.mfg-v2 .ndla-proto .ndla-done h2 {
+  margin-top: 28px;
+  color: #000;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.mfg-v2 .ndla-proto .ndla-done p {
+  margin-top: 31px;
+}
+.mfg-v2 .ndla-proto .ndla-done .ndla-term-link {
+  margin-top: 48px;
+}
+.mfg-v2 .ndla-proto .ndla-done .ndla-btn {
+  margin-top: 29px;
+}
+.mfg-v2 .ndla-proto .ndla-doc {
+  padding: 18px 24px 24px;
+}
+.mfg-v2 .ndla-proto .ndla-doc h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+.mfg-v2 .ndla-proto .ndla-doc p {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+}
+.mfg-v2 .ndla-proto .ndla-terms-lead img {
+  width: 40px;
+  height: 54px;
+}
+.mfg-v2 .ndla-proto .ndla-terms-list img {
+  width: 24px;
+  height: 24px;
+}
+.mfg-v2 .ndla-proto .ndla-done-glow {
+  width: 479px;
+  height: 479px;
+}
+.mfg-v2 .ndla-proto .ndla-done-mark {
+  width: 123px;
+  height: 123px;
+}
+.mfg-v2 .ndla-proto .ndla-done-hero {
+  margin-top: 64px;
+}
+.mfg-v2 .ndla-proto .ndla-done h2 {
+  margin-top: 28px;
+}
+
+.ndla-date-modal {
+  position: absolute;
+  z-index: 9;
+  inset: 11px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 46px;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.ndla-date-modal.is-closing {
+  opacity: 0;
+}
+
+.ndla-date-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(17, 17, 17, 0.4);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ndla-proto .ndla-date-scrim,
+.ndla-proto .ndla-date-scrim:active,
+.mfg-v2 .ndla-proto .ndla-date-scrim:active {
+  transform: none;
+}
+
+.mfg-v2 .ndla-proto .is-next {
+  box-shadow: none;
+}
+
+.ndla-date-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 16px 16px 12px;
+  border-radius: 20px 20px 28px 28px;
+  background: #fff;
+  color: #1c1c1c;
+}
+
+.ndla-date-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ndla-date-head strong {
+  color: #1c1c1c;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ndla-date-head button,
+.ndla-date-grid button,
+.ndla-date-done {
+  outline: none;
+}
+
+.ndla-date-head button:focus,
+.ndla-date-head button:focus-visible,
+.ndla-date-grid button:focus,
+.ndla-date-grid button:focus-visible,
+.ndla-date-done:focus,
+.ndla-date-done:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.ndla-date-head button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+}
+
+.ndla-date-head .ndla-date-prev {
+  transform: rotate(90deg);
+}
+
+.ndla-date-head .ndla-date-next {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndla-date-modal {
+    transition: none;
+  }
+}
+
+.ndla-date-week,
+.ndla-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.ndla-date-week span {
+  padding: 6px 0;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ndla-date-grid button {
+  height: 36px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #111;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ndla-date-done {
+  display: block;
+  margin: 4px 4px 0 auto;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: #1c1c1c;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mfg-v2 .ndla-proto .ndla-date-done {
+  margin: 4px 4px 0 auto;
+  padding: 8px 4px;
+}
+
+.mfg-v2 .ndla-proto .ndla-date-card {
+  padding: 16px 16px 12px;
+}
+.mfg-v2 .ndla-proto .ndla-date-head {
+  margin-bottom: 12px;
+}
+.mfg-v2 .ndla-proto .ndla-date-week span,
+.mfg-v2 .ndla-proto .ndla-date-grid button {
+  padding: 6px 0;
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "MIP Design Tokens",
+    "version": "42.0.0",
+    "font": "IBM Plex Sans",
+    "radius": 4,
+    "theme": "blue-glass-light"
+  },
+  "color": {
+    "brand": {
+      "primary": "#1457D9",
+      "hover": "#104FC8",
+      "pressed": "#0D45B4",
+      "electric": "#2F73FF",
+      "light": "#6B9CFF",
+      "soft": "#E8F1FF",
+      "deep": "#0F2346"
+    },
+    "neutral": {
+      "ink": "#0F172A",
+      "graphite": "#1E293B",
+      "slate": "#475569",
+      "muted": "#5F6F85",
+      "steel": "#94A3B8",
+      "silver": "#C7D5E8",
+      "line": "#D3DEEC",
+      "mist": "#F2F7FD",
+      "paper": "#FFFFFF"
+    },
+    "semantic": {
+      "success": "#148567",
+      "danger": "#D92D20",
+      "warning": "#A76600",
+      "info": "#1457D9"
+    },
+    "chart": {
+      "blue": "#2563EB",
+      "sky": "#60A5FA",
+      "blueLight": "#93C5FD",
+      "violet": "#8B5CF6",
+      "cyan": "#22D3EE",
+      "mint": "#34D399",
+      "rose": "#FB7185",
+      "gray": "#CBD5E1"
+    }
+  },
+  "typography": {
+    "family": "IBM Plex Sans",
+    "weights": [
+      400,
+      500
+    ],
+    "sizes": {
+      "support": 12,
+      "body": 14,
+      "bodyLarge": 16,
+      "heading": 24,
+      "display": 32
+    },
+    "minimumUserFacingSize": 14,
+    "rules": [
+      "12px is reserved for validation/help text only",
+      "Do not use font weights above 500"
+    ]
+  },
+  "radius": {
+    "none": 0,
+    "default": 4,
+    "circle": 999
+  },
+  "spacing": {
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "32": 32,
+    "40": 40,
+    "48": 48,
+    "64": 64
+  },
+  "layout": {
+    "pageDesktop": 32,
+    "pageTablet": 24,
+    "pageMobile": 16,
+    "sectionGap": 32,
+    "gridGap": 24,
+    "cardPadding": 24
+  },
+  "motion": {
+    "fast": 160,
+    "standard": 240,
+    "slow": 520,
+    "ease": "cubic-bezier(.18,.82,.2,1)"
+  },
+  "breakpoint": {
+    "mobile": 680,
+    "tablet": 1060,
+    "desktop": 1440
+  },
+  "version": "42.0.0"
+}

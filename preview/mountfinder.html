@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trelleborg · MountFinder Pro</title>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("../public/fonts/dm-sans-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Rethink Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("../public/fonts/rethink-sans-latin.woff2") format("woff2");
+    }
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --line: #232326;
+      --text: #f0f0ec;
+      --muted: #96968f;
+      --accent: #c6f24e;
+      --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+      --font-display: "Rethink Sans", "Segoe UI", system-ui, sans-serif;
+      --type: 18px;
+      --h-size: 68px;
+      --sub-size: 20px;
+    }
+    html[data-theme="light"] {
+      --bg: #f3eee6;
+      --surface: #fffaf4;
+      --line: #e3d9cc;
+      --text: #2c2824;
+      --muted: #6b6560;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); color-scheme: dark; }
+    html, body {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+    body { font-family: var(--font-sans); font-size: var(--type); line-height: 1.55; }
+    ::selection { background: var(--accent); color: #14160c; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 560; letter-spacing: -0.03em; margin: 0; }
+    h1 { font-size: var(--h-size); line-height: 1.02; max-width: 16ch; }
+    h2 { font-size: calc(var(--h-size) * 0.52); line-height: 1.08; max-width: 22ch; }
+    h3 { font-size: calc(var(--h-size) * 0.32); line-height: 1.15; }
+    p { margin: 0; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 28px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    html[data-embed="1"] header.top { display: none; }
+    html[data-embed="1"] .wrap { width: min(1120px, calc(100% - 40px)); }
+    html[data-embed="1"] .hero { padding-top: 40px; }
+    .kicker { color: var(--accent); font-size: calc(var(--sub-size) * 0.75); }
+    .lede { max-width: 40rem; font-size: var(--sub-size); line-height: 1.45; }
+    section { padding: 96px 0 24px; }
+    .hero { padding: 72px 0 24px; }
+    .hero-body { display: grid; gap: 22px; max-width: 42rem; margin-top: 22px; }
+    .hero-team { margin: 0; max-width: 40rem; font-size: calc(var(--sub-size) * 0.92); line-height: 1.55; }
+    .narrate { display: grid; gap: 18px; max-width: 42rem; margin-top: 28px; }
+    .shot { margin: 36px 0 0; }
+    .shot figure {
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #101010;
+      line-height: 0;
+      border: 1px solid var(--line);
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption {
+      margin: 14px 0 0;
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: calc(var(--sub-size) * 0.82);
+      line-height: 1.5;
+    }
+    .fold { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 0; }
+    .fold li { display: grid; gap: 8px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .fold strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 560; letter-spacing: -0.03em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 560;
+      letter-spacing: -0.03em;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card p + p { margin-top: 10px; }
+    .persona { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; margin-top: 28px; align-items: start; }
+    .facts { display: grid; gap: 16px; margin: 18px 0 0; }
+    .facts div { display: grid; gap: 4px; }
+    .facts b { font-weight: 560; }
+    .brands { margin-top: 16px; color: var(--muted); }
+    .scroll { overflow-x: auto; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 720px; }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th { color: var(--accent); font-weight: 560; font-size: 0.92rem; }
+    td:first-child, th:first-child { font-weight: 560; }
+    .steps { list-style: none; margin: 28px 0 0; padding: 0; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps b { font-family: var(--font-display); color: var(--accent); font-weight: 560; }
+    .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; align-items: start; }
+    .plate {
+      margin: 28px 0 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f6f3ec;
+      border: 1px solid #e3d9cc;
+    }
+    .plate img { display: block; width: 100%; height: auto; }
+    .plate figcaption, .screen-caption {
+      margin: 12px 0 0;
+      color: #3c3832;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .plate.is-narrow { max-width: 28rem; }
+    .screen-carousel { display: grid; gap: 14px; margin-top: 28px; }
+    .screen-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .screen-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .screen-tabs button, .screen-arrows button {
+      appearance: none;
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font: 500 13px / 1.3 var(--font-sans);
+    }
+    .screen-tabs button {
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .screen-tabs button[aria-selected="true"] {
+      color: #14160c;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .screen-tabs button:focus-visible, .screen-arrows button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .screen-arrows { display: inline-flex; gap: 8px; }
+    .screen-arrows button {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border-radius: 999px;
+      color: var(--text);
+    }
+    .screen-arrows button:hover, .screen-arrows button:focus-visible {
+      color: #14160c;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .screen-arrows svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .screen-stage {
+      position: relative;
+      min-height: 280px;
+      border-radius: 18px;
+      background: #101012;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 28px 20px 18px;
+    }
+    .screen-stage figure { margin: 0; display: none; width: min(100%, 720px); }
+    .screen-stage figure.is-on { display: grid; justify-items: center; gap: 12px; }
+    .proto { display: grid; justify-items: center; gap: 14px; margin-top: 28px; }
+    .proto-phone button, .proto-phone input, .proto-phone textarea { font-family: var(--font-sans); }
+    .proto-phone :focus-visible { outline: 2px solid #c6a15a; outline-offset: 2px; }
+    .proto-phone ::selection { background: #e7d3a4; color: #1c1c1c; }
+    .proto-note { margin: 0; max-width: 40rem; color: var(--muted); font-size: 0.95rem; text-align: center; }
+    .proto-phone {
+      position: relative;
+      width: min(320px, 100%);
+      height: 640px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fff;
+      color: #1c1c1c;
+      border: 8px solid #1c1c1e;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      font-variant-numeric: tabular-nums;
+    }
+    .proto-view { display: none; flex: 1; min-height: 0; flex-direction: column; background: #fff; padding: 0; }
+    .proto-view.is-on { display: flex; }
+    .proto-splash {
+      background: #2a2a2a;
+      color: #f4f1ea;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      text-align: center;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      padding: 24px;
+    }
+    .proto-mark {
+      width: 176px;
+      padding: 16px 12px 14px;
+      background: #1a1a1a;
+      border: 1px solid #3d3d3d;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .proto-mark svg { width: 54px; height: 22px; }
+    .proto-mark b { color: #d4b15a; letter-spacing: 0.16em; font-size: 12px; font-weight: 600; }
+    .proto-wave { width: 92px; height: 36px; }
+    .proto-splash strong { font-weight: 500; font-size: 22px; letter-spacing: -0.02em; }
+    .proto-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 14px;
+      background: #1e1e1e;
+      color: #f4f1ea;
+      flex: none;
+    }
+    .proto-head strong { flex: 1; text-align: left; font-weight: 500; font-size: 16px; }
+    .proto-logo { width: 34px; height: 16px; flex: none; }
+    .proto-back {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      flex: none;
+    }
+    .proto-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
+    .proto-body h3 { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0; font-weight: 650; margin: 4px 0 2px; }
+    .proto-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .proto-choice input { appearance: none; width: 18px; height: 18px; border: 1.5px solid #8a8a8a; border-radius: 50%; margin: 0; flex: none; background: #fff; box-shadow: inset 0 0 0 8px #fff; }
+    .proto-choice input:checked { border-color: #8d7340; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 8px #8d7340; }
+    .proto-linkish {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #1c1c1c;
+      text-align: left;
+      padding: 6px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .proto-db { display: none; }
+    .proto-db.is-on { display: grid; gap: 4px; font-size: 13px; color: #3f3c36; }
+    .proto-db input, .proto-readout input, .proto-field input, .proto-field textarea {
+      border: 0;
+      border-bottom: 1px solid #d9d3c6;
+      padding: 8px 0;
+      font: inherit;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+    }
+    .proto-hold { margin: 8px 0 0; text-align: center; color: #3f3c36; font-size: 14px; line-height: 1.4; }
+    .proto-rings { width: 148px; height: 84px; margin: 8px auto 0; display: block; }
+    .proto-rings.is-live { animation: proto-pulse 1.1s ease-in-out infinite; }
+    @keyframes proto-pulse { 50% { transform: scale(1.04); opacity: 0.72; } }
+    .proto-hint { margin: 0; color: #3f3c36; font-size: 13px; line-height: 1.45; }
+    .proto-go {
+      appearance: none;
+      border: 0;
+      background: #8d7340;
+      color: #fff;
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      min-height: 48px;
+      cursor: pointer;
+      flex: none;
+    }
+    .proto-go:disabled { opacity: 0.4; cursor: default; }
+    .proto-tabs { display: grid; grid-template-columns: 1fr 1fr; flex: none; }
+    .proto-tabs button {
+      appearance: none;
+      border: 0;
+      background: #fff;
+      color: #1c1c1c;
+      min-height: 40px;
+      font-weight: 650;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .proto-tabs button.is-on { background: #8d7340; color: #fff; }
+    .proto-tools { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 0; }
+    .proto-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1c1c1c;
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 8px 4px 10px;
+      font-size: 12px;
+    }
+    .proto-chip button, .proto-sort {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+    .proto-sort { color: #1c1c1c; width: 32px; height: 32px; }
+    .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .proto-card {
+      position: relative;
+      border: 1px solid #ece7dc;
+      background: #fff;
+      min-height: 132px;
+      padding: 12px 10px 10px;
+      display: grid;
+      align-content: end;
+      justify-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+    .proto-card svg, .proto-card img { width: 100%; height: 78px; object-fit: contain; background: #111; }
+    .proto-mount img { width: 48px; height: 36px; object-fit: contain; background: #111; }
+    .proto-hero-art img { width: 160px; height: 110px; object-fit: contain; background: #111; }
+    .proto-thumb img { width: 34px; height: 34px; object-fit: contain; background: #111; }
+    .proto-mount button { border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    .proto-mount svg { width: 48px; height: 32px; }
+    .proto-thumb svg { width: 28px; height: 18px; }
+    .proto-count {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      background: #1c1c1c;
+      color: #fff;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+    .proto-mount {
+      display: grid;
+      grid-template-columns: 22px 54px 1fr;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid #eee8dc;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+    .proto-mount b { display: block; font-size: 13px; }
+    .proto-mount span { display: block; color: #4a463f; font-size: 11px; line-height: 1.35; }
+    .proto-mount input { margin: 0; accent-color: #8d7340; }
+    .proto-all { display: flex; align-items: center; gap: 8px; font-size: 13px; padding-bottom: 4px; }
+    .proto-filter { margin: 0; font-size: 13px; font-weight: 650; }
+    .proto-hero-art { display: grid; place-items: center; padding: 8px 0 0; }
+    .proto-hero-art svg { width: 120px; height: 72px; }
+    .proto-thumbs { display: flex; gap: 8px; }
+    .proto-thumb { width: 36px; height: 36px; border: 1px solid #1c1c1c; display: grid; place-items: center; background: #fff; }
+    .proto-spec-title { margin: 8px 0 0; font-size: 15px; font-weight: 650; }
+    .proto-spec { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .proto-spec th, .proto-spec td { text-align: left; padding: 7px 0; border-bottom: 1px solid #eee8dc; font-weight: 500; }
+    .proto-spec td { text-align: right; font-variant-numeric: tabular-nums; }
+    .proto-chart { width: 100%; height: 150px; }
+    .proto-axis { margin: -6px 0 0; font-size: 11px; color: #4a463f; text-align: center; }
+    .proto-readout { display: grid; gap: 2px; margin-top: 8px; }
+    .proto-readout label { display: grid; grid-template-columns: 1fr 92px; gap: 8px; align-items: center; font-size: 14px; padding: 4px 0; border-bottom: 1px solid #f0ebe1; }
+    .proto-readout input { border-bottom: 0; text-align: right; padding: 6px 0; }
+    .proto-field { display: grid; gap: 0; font-size: 14px; }
+    .proto-field input::placeholder, .proto-field textarea::placeholder { color: #6f6a62; }
+    .proto-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.35; }
+    .proto-check input { margin-top: 2px; accent-color: #8d7340; }
+    .proto-mail { color: #8d7340; font-weight: 650; }
+    .proto-empty { display: grid; gap: 10px; padding-top: 12px; font-size: 14px; line-height: 1.45; }
+    .proto-alert, .proto-sheet {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 28, 28, 0.45);
+      display: none;
+      place-items: center;
+      padding: 28px 18px;
+      z-index: 3;
+    }
+    .proto-alert.is-on, .proto-sheet.is-on { display: grid; }
+    .proto-alert div, .proto-sheet div {
+      background: #fff;
+      color: #1c1c1c;
+      padding: 16px 16px 12px;
+      width: 100%;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      display: grid;
+      gap: 10px;
+    }
+    .proto-alert strong, .proto-sheet strong { font-size: 16px; }
+    .proto-alert p, .proto-sheet p { margin: 0; font-size: 14px; line-height: 1.4; }
+    .proto-alert button, .proto-sheet button {
+      justify-self: end;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #8d7340;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .proto-sent { gap: 8px; padding-top: 28px; }
+    .proto-sent strong { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+    .mf { width: min(1080px, 100%); background: #fff; color: #1c1c1c; border: 1px solid #2a2a2a; }
+    .mf button, .mf input { font-family: var(--font-sans); color: inherit; }
+    .mf :focus-visible { outline: 2px solid #c6a15a; outline-offset: 2px; }
+    .mf-bar { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; background: #4e4e4e; color: #fff; }
+    .mf-bar img { height: 28px; width: auto; }
+    .mf-bar span { font-size: 11px; letter-spacing: 0.04em; }
+    .mf-lang { margin-left: auto; font-size: 12px; }
+    .mf-nav { display: flex; justify-content: center; gap: 22px; background: #fff; border-bottom: 1px solid #ececec; }
+    .mf-nav button { appearance: none; border: 0; background: transparent; padding: 12px 4px; font-size: 14px; cursor: pointer; }
+    .mf-nav button.is-on { box-shadow: inset 0 -2px 0 #1c1c1c; font-weight: 650; }
+    .mf-main { padding: 22px 22px 28px; display: grid; gap: 16px; }
+    .mf-lead { margin: 0; font-size: 13px; }
+    .mf-fields { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
+    .mf-fields label { display: grid; gap: 6px; font-size: 13px; font-weight: 650; }
+    .mf-fields input { border: 1px solid #d9d9d9; min-height: 36px; padding: 0 8px; font: inherit; background: #fff; }
+    .mf-icons { display: flex; gap: 8px; padding-bottom: 6px; }
+    .mf-icons button { appearance: none; width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; color: #c6a15a; }
+    .mf-note { margin: 0; font-size: 12px; color: #3f3c36; }
+    .mf-tools { display: flex; align-items: center; justify-content: space-between; }
+    .mf-tools h3 { margin: 0; font-family: var(--font-sans); font-size: 16px; font-weight: 650; letter-spacing: 0; }
+    .mf-tools-right { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .mf-switch { width: 36px; height: 20px; border-radius: 99px; border: 0; background: #d0d0d0; position: relative; cursor: pointer; }
+    .mf-switch.is-on { background: #8d7340; }
+    .mf-switch i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+    .mf-switch.is-on i { left: 18px; }
+    .mf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .mf-card { appearance: none; border: 1px solid #e4e4e4; background: #fff; padding: 0; cursor: pointer; text-align: left; display: grid; }
+    .mf-card img { width: 100%; height: 110px; object-fit: contain; background: #111; }
+    .mf-card span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; font-size: 13px; font-weight: 650; }
+    .mf-card b { min-width: 22px; height: 22px; border-radius: 99px; border: 1px solid #ccc; display: grid; place-items: center; font-size: 12px; font-weight: 650; }
+    .mf-table-wrap { overflow: auto; border: 1px solid #eee; }
+    .mf-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .mf-table th, .mf-table td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; white-space: nowrap; font-weight: 500; }
+    .mf-table th button { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 650; cursor: pointer; padding: 0; }
+    .mf-table img { width: 40px; height: 40px; object-fit: contain; background: #111; vertical-align: middle; }
+    .mf-name { display: inline-flex; align-items: center; gap: 8px; appearance: none; border: 0; background: transparent; font: inherit; font-weight: 650; cursor: pointer; padding: 0; }
+    .mf-go { appearance: none; border: 0; background: #c6b48a; color: #1c1c1c; min-height: 42px; padding: 0 18px; font-weight: 650; cursor: pointer; justify-self: start; }
+    .mf-go:disabled { opacity: 0.45; cursor: default; }
+    .mf-detail { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
+    .mf-detail h3 { margin: 0 0 12px; font-family: var(--font-sans); font-size: 20px; letter-spacing: 0; }
+    .mf-spec { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .mf-spec th, .mf-spec td { text-align: left; padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 500; }
+    .mf-spec td { text-align: right; }
+    .mf-photos { display: grid; gap: 12px; }
+    .mf-photos img { width: 100%; background: #111; object-fit: contain; }
+    .mf-back { appearance: none; border: 0; background: transparent; padding: 0; cursor: pointer; font-weight: 650; }
+    .mf-form { display: grid; gap: 10px; max-width: 460px; }
+    .mf-form input, .mf-form textarea { border: 0; border-bottom: 1px solid #ddd; padding: 8px 0; font: inherit; background: transparent; }
+    .mf-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+    .mf-foot { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px 22px; border-top: 1px solid #ddd; font-size: 12px; color: #3f3c36; }
+    .mf-alert { position: absolute; inset: 0; background: rgba(0,0,0,0.45); display: none; place-items: center; padding: 24px; }
+    .mf.is-alert .mf-alert { display: grid; }
+    .mf-alert div { background: #fff; padding: 16px; width: min(320px, 100%); display: grid; gap: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.18); }
+    .mf-alert button { justify-self: end; appearance: none; border: 0; background: transparent; color: #8d7340; font-weight: 700; cursor: pointer; }
+    .mf { position: relative; }
+    @media (max-width: 800px) {
+      .mf-fields, .mf-detail, .mf-grid { grid-template-columns: 1fr 1fr; }
+      .mf-fields { grid-template-columns: 1fr; }
+    }
+    .screen-carousel.is-web .screen-stage img { width: 100%; height: auto; border-radius: 8px; }
+    .screen-caption { color: var(--muted); text-align: center; max-width: 40rem; margin-inline: auto; }
+    [data-tip] { position: relative; }
+    [data-tip]:hover::after, [data-tip]:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #f6f3ec;
+      color: #14160c;
+      font: 500 12px / 1.3 var(--font-sans);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (max-width: 800px) {
+      .grid-2, .grid-3, .persona, .outcomes { grid-template-columns: 1fr; }
+      h1 { font-size: 46px; }
+      h2 { font-size: 32px; }
+    }
+  </style>
+  <script>
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.dataset.embed = "1";
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span>Trelleborg · MountFinder Pro</span>
+      <span>Case study</span>
+    </header>
+
+    <section class="hero" data-id="cover">
+      <p class="kicker">Trelleborg</p>
+      <h1>A thousand mounts, and one machine humming.</h1>
+      <div class="hero-body">
+        <p class="lede">Engineers were still picking an anti-vibration mount the slow way. Measure the shake, open a catalogue, and hope the part would last. MountFinder Pro already existed as a phone app. It was not accurate enough, and it still sent people out to email.</p>
+        <p class="hero-team">I was the UX engineer on the rebuild. Six of us worked it: content, product, marketing, and engineering. The approach was a double diamond. Discover, define, develop, deliver, with iteration running across the whole loop.</p>
+      </div>
+      <figure class="plate is-narrow">
+        <img src="./mountfinder/diamond.png" alt="Double diamond marked Discover, Define, Develop, and Deliver, with Iterate across the top." width="550" height="431" />
+        <figcaption>The loop we actually ran. Iterate sits over the whole diamond, not after delivery.</figcaption>
+      </figure>
+      <div class="shot">
+        <figure>
+          <img src="./mountfinder/cover.png" alt="MountFinder Pro on a phone and a laptop, showing the mount catalogue beside the Trelleborg mark." width="1920" height="1080" />
+          <figcaption>Phone and web, on the same catalogue. Bobbin, cab, Cushyfloat, Cushyfoot.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section data-id="problem">
+      <h2>Anti-vibration mounts, and a list that would not shrink.</h2>
+      <div class="narrate">
+        <p>The thing being sold is a mount. It sits under a machine so the vibration stays in the mount and out of the floor, the bearings, and the people nearby. The catalogue on the board names the usual family. Bobbin Type A, B, C, and D. Bobbin Type TA/KD/KPD. Cab Mount. Cushyfloat HD. Cushyfoot Mount.</p>
+        <p>The business ask was plain. Sell more of those mounts, and keep the customers already buying them by giving better support. The engineer’s ask was the opposite of a bigger catalogue. Vibration was hard to identify and hard to fix. The work still needed an experiment. And there were 1,000+ variants sitting in one consolidated list.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/catalogue.png" alt="Catalogue grid of Bobbin Type A through D, Bobbin Type TA/KD/KPD, Cab Mount, Cushyfloat HD, and Cushyfoot Mount." width="968" height="353" />
+        <figcaption>The family on the board. Similar shapes, different isolation, load, and hardness.</figcaption>
+      </figure>
+      <ul class="fold">
+        <li>
+          <strong>The old pick took too long</strong>
+          <span>Selecting a mount meant manual calculations and a product catalogue. Field visits showed the same hurdle. Finding the right mount was the slow part, not the install.</span>
+        </li>
+        <li>
+          <strong>The choice itself was a puzzle</strong>
+          <span>Weight of the machine, number of mounts, and the vibration character all had to line up. Get that wrong and the machine wore out early.</span>
+        </li>
+        <li>
+          <strong>Some machines you cannot stand next to</strong>
+          <span>Equipment sits in places that are awkward to reach. An optional Bluetooth meter let an engineer record the shake without climbing in after it.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section data-id="vibration">
+      <h2>Four reasons a machine starts to rattle.</h2>
+      <div class="narrate">
+        <p>The task analysis did not treat vibration as one fault. It split the causes the app would have to respect when it recommended a mount. Field visits were how those hurdles got named.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/task.png" alt="Task analysis split into the engineer’s challenges and the impact of vibrations." width="1222" height="546" />
+        <figcaption>Left, why the old pick failed. Right, the four ways a machine starts to shake.</figcaption>
+      </figure>
+      <div class="grid-2">
+        <article class="card">
+          <strong>Wear and tear</strong>
+          <p>Parts stop fitting the way they did. The machine runs less smoothly, and the vibration climbs.</p>
+        </article>
+        <article class="card">
+          <strong>Loose components</strong>
+          <p>Bolts, screws, and other fasteners work free. A loose piece is enough to set part of the machine shaking.</p>
+        </article>
+        <article class="card">
+          <strong>Imbalance</strong>
+          <p>Blades, rotors, and shafts go out of balance from wear, dirt, or a manufacturing defect. One bad rotating part can shake the whole machine.</p>
+        </article>
+        <article class="card">
+          <strong>Misalignment</strong>
+          <p>Shafts and other parts sit off their line. That comes from a bad install, from wear, or from thermal expansion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-id="who">
+      <h2>Alex Turner, 35, with a meter in a tight duct.</h2>
+      <div class="narrate">
+        <p>The target was industrial engineers with five or more years in. Marketing and sales helped name that audience, and the needs the current tools were missing. The persona we designed against was Alex Turner.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/persona.png" alt="Persona board for Alex Turner, 35, industrial engineer in Trelleborg, Sweden, with goals, tools, and job responsibilities." width="1089" height="721" />
+        <figcaption>Alex Turner, 35. Heating and cooling, based in Trelleborg, Sweden. Six supply marks sit along the bottom. Trelleborg, Bobst, PPF, and GMT read clearly. Two others do not.</figcaption>
+      </figure>
+      <div class="persona">
+        <div class="card">
+          <strong>Alex Turner</strong>
+          <p>Industrial engineer, heating and cooling systems. Bachelor’s in industrial engineering, with that same specialty. Lives in Trelleborg, Sweden. Married, two children.</p>
+          <div class="facts">
+            <div>
+              <b>What he cares about</b>
+              <span>Sustainable, energy-efficient systems. He goes to industry conferences, and he reads the new work in the field.</span>
+            </div>
+            <div>
+              <b>What he uses</b>
+              <span>An iPhone and a laptop. Analysis and design software. Bluetooth when it helps him collect and read data.</span>
+            </div>
+            <div>
+              <b>What hurts</b>
+              <span>He needs a precise read on vibration, because it hits efficiency and how long a system lasts. The work is often in a duct or on a roof. He also needs a real database of mounts so the system stays stable and quiet.</span>
+            </div>
+            <div>
+              <b>What he is trying to do</b>
+              <span>Peak efficiency, minimal vibration. The most advanced sustainable option he can honestly give a client. And his own tools kept current.</span>
+            </div>
+            <div>
+              <b>How he works</b>
+              <span>He wants live data. He works with architects and building managers. He inspects installations on site.</span>
+            </div>
+          </div>
+          <p class="brands">Six industrial-supply marks on his board. The ones that read clearly are Trelleborg, Bobst, PPF, and GMT.</p>
+        </div>
+        <div>
+          <h3>What the job actually includes</h3>
+          <ul class="fold">
+            <li>
+              <strong>System design and planning</strong>
+              <span>Systems sized to the building, aimed at efficiency and comfort. He works with architects so the system belongs in the design.</span>
+            </li>
+            <li>
+              <strong>Vibration analysis</strong>
+              <span>Accelerometer, vibration analyser, or spectrum analyser. He reads frequency and amplitude, then recommends a mount so the system lasts and keeps its efficiency.</span>
+            </li>
+            <li>
+              <strong>Maintenance and inspection</strong>
+              <span>Regular visits. He looks for trouble early and corrects it.</span>
+            </li>
+            <li>
+              <strong>The people around the install</strong>
+              <span>Engineers, technicians, building managers, owners. He tells them what changed and what should change next.</span>
+            </li>
+            <li>
+              <strong>Safety and compliance</strong>
+              <span>Local, state, and federal rules. Safety protocols for the people doing the install and the maintenance.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section data-id="segment">
+      <h2>The mount does not care which discipline signed the drawing.</h2>
+      <div class="narrate">
+        <p>Alex was the sharp persona. The segment around him was wider. Controlling vibration is about the life of the machine, the safety of the people, and sometimes the quality of whatever that machine makes.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <strong>Who specifies it</strong>
+          <p>Mechanical, industrial, heating and cooling, structural, civil, maintenance, acoustic, marine, railway, rotating equipment, and reliability engineers.</p>
+        </article>
+        <article class="card">
+          <strong>What it sits under</strong>
+          <p>Compressors, turbines, pumps, generators, CNC machines, conveyors, engines, industrial fans and blowers, crushers and grinders, mixers, rolling mills, extruders, vibratory feeders, centrifuges, press machines, hoists and cranes, industrial drills, and more.</p>
+        </article>
+        <article class="card">
+          <strong>Where that work happens</strong>
+          <p>Aerospace, agriculture, automotive, construction and mining, eMobility, fluid power, food and beverage, healthcare and medical, hydrogen, manufacturing and machine tools, marine, material handling, oil and gas, processing equipment, renewable energy and power generation, robotics, semiconductor, water and sanitary.</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-id="research">
+      <h2>Five engineers, then the needs in order.</h2>
+      <div class="narrate">
+        <p>Findings came from interviews, observational studies, and feedback. I interviewed five engineers. One production engineer, one field industrial engineer, one project manager, and two systems engineers. We grouped what they asked for, then put it in priority order.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/findings.png" alt="Findings table from user interviews, observational studies, and feedback, covering usability through security." width="734" height="681" />
+        <figcaption>The interview board. The same ten rows are set again below, so they can be read on this page.</figcaption>
+      </figure>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>What they did or said</th>
+              <th>What it meant</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Usability</td>
+              <td>Prefers intuitive interfaces.</td>
+              <td>Simplicity and ease of use decide whether the tool gets adopted quickly.</td>
+            </tr>
+            <tr>
+              <td>Functionality</td>
+              <td>Uses a Bluetooth measurement device often.</td>
+              <td>Talking to an external device is part of the tool’s job, not a side feature.</td>
+            </tr>
+            <tr>
+              <td>Data analysis</td>
+              <td>Wants detailed vibration reports.</td>
+              <td>The record has to support a decision, and it has to be something they can keep.</td>
+            </tr>
+            <tr>
+              <td>Learning curve</td>
+              <td>Wants an in-app tutorial.</td>
+              <td>First-time users need guidance or they will not trust the path through the app.</td>
+            </tr>
+            <tr>
+              <td>Accuracy</td>
+              <td>Worried about the phone accelerometer.</td>
+              <td>If the measurement is unreliable, the recommendation is useless.</td>
+            </tr>
+            <tr>
+              <td>Language</td>
+              <td>Wants more than one language.</td>
+              <td>The people specifying mounts are not all in one language.</td>
+            </tr>
+            <tr>
+              <td>Speed</td>
+              <td>Wants faster cross-reference against the database.</td>
+              <td>A slow lookup feels like the old catalogue.</td>
+            </tr>
+            <tr>
+              <td>Data storage</td>
+              <td>Interested in cloud access.</td>
+              <td>The same reading should be there on the next device.</td>
+            </tr>
+            <tr>
+              <td>Manual input</td>
+              <td>They type data in, and they want that typing improved.</td>
+              <td>Not every job has a sensor. The form still has to cover odd cases.</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>Worried about how data is protected.</td>
+              <td>Trust in the tool includes trust in where the reading goes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-id="journey">
+      <h2>Measure, hunt, mail, wait, then buy.</h2>
+      <div class="narrate">
+        <p>The journey map has two layers. The real-world purchase, mostly on the website and then by mail or a call. And the same job inside the old MountFinder app, which still dropped people into an external email app.</p>
+        <p>The last row is what the rebuild had to pick up. The “trying options” column had no improvement written on the map. The other four columns did.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/journey.png" alt="Customer journey map across analysis, identification, decision, trying options, and purchase, for both the real-world path and the old MountFinder app." width="1527" height="895" />
+        <figcaption>Two layers on one map. The world on top. The old app underneath. Improvements along the bottom.</figcaption>
+      </figure>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Analysis</th>
+              <th>Identification</th>
+              <th>Decision</th>
+              <th>Trying options</th>
+              <th>Purchase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>In the world</td>
+              <td>Check frequency with a vibration analyser or the phone accelerometer.</td>
+              <td>From frequency, machine weight, and the mounts already there, search what is for sale.</td>
+              <td>Several suppliers, several options.</td>
+              <td>Ask vendors about a custom part. Ask for a demo or a sample to check fit.</td>
+              <td>Place a bulk purchase.</td>
+            </tr>
+            <tr>
+              <td>Touch point</td>
+              <td>Website</td>
+              <td>Website</td>
+              <td>Website</td>
+              <td>Mail or call</td>
+              <td>Mail or call</td>
+            </tr>
+            <tr>
+              <td>Old app</td>
+              <td>Read frequency with the phone accelerometer. Type machine weight and the number of existing mounts.</td>
+              <td>Open several product categories to find the mount.</td>
+              <td>Download sheets to share with other engineers and with Trelleborg, and ask for a demo.</td>
+              <td>Leave the app. Write the mail in an external email app and attach the sheets.</td>
+              <td>Wait for Trelleborg’s mail or call. Request a demo or sample. Then place the bulk order by phone.</td>
+            </tr>
+            <tr>
+              <td>Old touch point</td>
+              <td>Mobile app</td>
+              <td>Mobile app</td>
+              <td>Mobile app</td>
+              <td>Mail</td>
+              <td>Mail or call</td>
+            </tr>
+            <tr>
+              <td>Had to change</td>
+              <td>Connect an analyser over Bluetooth, or type the details. Readings disagreed across analysers. Accuracy had to come up.</td>
+              <td>Show categories first. Do not dump mounts on the first screen.</td>
+              <td>Send the mail from inside the app.</td>
+              <td>Nothing noted on the map.</td>
+              <td>Show replies inside the app. Keep a log of earlier searches and purchases so the next order is the same part.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-id="priorities">
+      <h2>Three changes, taken from that map.</h2>
+      <div class="grid-3">
+        <article class="card">
+          <strong>A catalogue people could scan</strong>
+          <p>The old interface did not feel intuitive. The catalogue got a simpler, human-centred look, built with new components added to the design system that already lived in Adobe XD.</p>
+        </article>
+        <article class="card">
+          <strong>More ways to read the vibration</strong>
+          <p>The old app was missing inputs that would have made the suggestion more accurate. Clients were already using other Trelleborg sensors, and the app could not see them. We added a way to connect those sensors and cast the captured data into the app, so the reading and the mount suggestion both got better.</p>
+        </article>
+        <article class="card">
+          <strong>Mail without leaving</strong>
+          <p>Engineers had been downloading sheets and mailing them separately to colleagues and to Trelleborg, asking for a new part, a demo, or a sample. The app can send that mail itself, with the sheet attached, plus a message and contact details.</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-id="flow">
+      <h2>One start, three ways to get a frequency.</h2>
+      <div class="narrate">
+        <p>The flow starts when the app is downloaded and open. The engineer chooses how to measure. Each path ends at the same question: machine weight, how many mounts are already on it, and, on the manual path, machine speed in rpm.</p>
+      </div>
+      <figure class="plate">
+        <img src="./mountfinder/flow.png" alt="User flow from download, through three measurement paths, to a mount recommendation or a no-match message, then send and share." width="1269" height="718" />
+        <figcaption>Orange is the start. Green is the share. Red is the dead end, when no mount matches.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>
+          <b>01</b>
+          <div>
+            <strong>Phone sensor</strong>
+            <p>Use the accelerometer in the phone. Record the frequency. Add machine weight and the number of mounts.</p>
+          </div>
+        </li>
+        <li>
+          <b>02</b>
+          <div>
+            <strong>Bluetooth sensor</strong>
+            <p>Use a connected device. The popup covers a note about connecting, a mail link for buying a Trelleborg sensor, and a location-permission request. Then select the sensor and connect. Record the frequency the same way.</p>
+          </div>
+        </li>
+        <li>
+          <b>03</b>
+          <div>
+            <strong>Type it in</strong>
+            <p>Enter the data by hand, including machine speed in rpm. Add machine weight and the number of mounts. No sensor required.</p>
+          </div>
+        </li>
+        <li>
+          <b>04</b>
+          <div>
+            <strong>Find the mount</strong>
+            <p>If nothing matches, the app says no relevant mounts were found, and offers a mail to Trelleborg for help. If something matches, the engineer can open product categories and pick one, or open the list of mounts directly, then select the mount.</p>
+          </div>
+        </li>
+        <li>
+          <b>05</b>
+          <div>
+            <strong>Send it</strong>
+            <p>Open the mount details. Choose send result. Add a name, an email, and the identifiers of themselves and a colleague, write a message, and give consent before personal details are shared. The last step shares the mount with colleagues and with Trelleborg.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section data-id="shipped">
+      <h2>The same job, on the phone and on the web.</h2>
+      <div class="narrate">
+        <p>The piece below is the web tool, on the same path as the live MountFinder page. It is already filled with 130 kg, 1,500 rpm, and 6 mounts. The photos, part numbers, isolation, and the rest of the sheet are that search, unchanged.</p>
+        <p>Open a category or the list, then a mount, then send. Changing the three fields away from that search clears the result, the same way an unmatched search does on the live tool.</p>
+      </div>
+
+      <div class="proto" data-proto>
+        <p class="proto-note">Same components as the live tool. Categories first, then the list, a mount, and send. Nothing here is a stand-in photo.</p>
+        <div class="mf" data-mf></div>
+      </div>
+      <script src="./mountfinder/web.js?v=2"></script>
+
+      <div class="screen-carousel is-web" data-screen-carousel>
+        <div class="screen-bar">
+          <div class="screen-tabs" role="tablist" aria-label="Web screens">
+            <button type="button" role="tab" aria-selected="true" data-to="0">List</button>
+            <button type="button" role="tab" aria-selected="false" data-to="1">Categories</button>
+            <button type="button" role="tab" aria-selected="false" data-to="2">Detail</button>
+            <button type="button" role="tab" aria-selected="false" data-to="3">The inputs</button>
+          </div>
+          <div class="screen-arrows">
+            <button type="button" data-prev aria-label="Previous web screen" title="Previous web screen" data-tip="Previous web screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button type="button" data-next aria-label="Next web screen" title="Next web screen" data-tip="Next web screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="screen-stage">
+          <figure class="is-on" data-slide>
+            <img src="./mountfinder/web-1.png" alt="Web list of mounts with part numbers and a Send Results action." width="325" height="215" />
+            <figcaption class="screen-caption">Find Mounts and View Catalogue sit in the header. The list is a table, with paging, and Send results on the right.</figcaption>
+          </figure>
+          <figure data-slide hidden>
+            <img src="./mountfinder/web-2.png" alt="Web category grid of bobbin, cab, Cushyfloat, and Cushyfoot mounts." width="330" height="202" />
+            <figcaption class="screen-caption">The same families as the phone, laid out for a desk. Fail Safe is here too.</figcaption>
+          </figure>
+          <figure data-slide hidden>
+            <img src="./mountfinder/web-3.png" alt="Bobbin Type A detail with specifications, a rendered mount, and a CAD control." width="330" height="202" />
+            <figcaption class="screen-caption">A part page. Specifications on the left, the mount drawn large, a CAD control, and Send results.</figcaption>
+          </figure>
+          <figure data-slide hidden>
+            <img src="./mountfinder/web-4.png" alt="Web form for machine weight, machine speed in rpm, and number of mounts." width="331" height="216" />
+            <figcaption class="screen-caption">The inputs the old app was missing. Weight of the machine, machine speed in rpm, and the number of mounts. The note says all three are mandatory, and that they narrow the mounts to a minimum isolation of 80 percent.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section data-id="phone">
+      <h2>The same parts, on the phone.</h2>
+      <div class="narrate">
+        <p>This is the earlier phone path. Open it, hold for a reading, then take the recommendation through to send.</p>
+        <p>The mounts are the same search as the web tool above. The photos and the numbers are the live set for 130 kg, 1,500 rpm, and 6 mounts.</p>
+      </div>
+      <div class="proto">
+        <p class="proto-note">Splash, measure, the reading, then categories, a mount, and send.</p>
+        <div class="proto-phone" data-phone></div>
+      </div>
+      <script src="./mountfinder/phone.js?v=5"></script>
+    </section>
+
+    <section data-id="outcomes">
+      <h2>A new file, several languages, and a short clock.</h2>
+      <div class="outcomes">
+        <div>
+          <h3>What made the design hard</h3>
+          <ul class="fold">
+            <li>
+              <strong>Adobe XD from an empty file</strong>
+              <span>The interface was started from scratch in XD, even though an older app was already in the field.</span>
+            </li>
+            <li>
+              <strong>More than one language</strong>
+              <span>The build had to land in different languages. That matched what the interviews had asked for.</span>
+            </li>
+            <li>
+              <strong>The turnaround was short</strong>
+              <span>The work had to move quickly. Scope stayed on the three priorities above.</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>What the board records</h3>
+          <div class="narrate">
+            <p>The refurbished app is easier to use, and it uses the sensors already in the phone so the vibration read is more accurate.</p>
+            <p>In a quarter, enquiries were up 5 percent. Sales volume was up 6 percent. Those two figures are the outcomes written on the project frame.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-id="recognition">
+      <h2>A Trelleborg note, dated 30 March 2022.</h2>
+      <div class="narrate">
+        <p>The section closes on a certificate for Samavedam Govinda. Core value: innovation. The line on it is specific. An innovative way to demonstrate 3D models and background design for the Virtual Showroom in Stuttgart. Shyamali Roy both proposed it and approved it.</p>
+      </div>
+      <div class="shot">
+        <figure>
+          <img src="./mountfinder/recognition.png" alt="Trelleborg congratulations certificate for Samavedam Govinda, dated 30 March 2022, for the Virtual Showroom in Stuttgart." width="1920" height="1080" />
+          <figcaption>Proposed by Shyamali Roy. Approved by Shyamali Roy. Date on the certificate: 30 March 2022.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.querySelectorAll("[data-screen-carousel]").forEach((root) => {
+      const slides = [...root.querySelectorAll("[data-slide]")];
+      const tabs = [...root.querySelectorAll("[data-to]")];
+      const prev = root.querySelector("[data-prev]");
+      const next = root.querySelector("[data-next]");
+      let index = 0;
+
+      const show = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const on = i === index;
+          slide.classList.toggle("is-on", on);
+          slide.hidden = !on;
+        });
+        tabs.forEach((tab, i) => {
+          const on = i === index;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => show(Number(tab.dataset.to)));
+      });
+      prev?.addEventListener("click", () => show(index - 1));
+      next?.addEventListener("click", () => show(index + 1));
+      root.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          show(index + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(index - 1);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

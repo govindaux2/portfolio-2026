@@ -1,4 +1,5 @@
 .work-project {
+  position: relative;
   height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 70%) minmax(260px, 30%);
@@ -13,26 +14,71 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  overscroll-behavior: none;
   background: #1c1916;
 }
 
 .work-project-reel {
+  --reel-fade: 0.65s;
+  --reel-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0b0b0c;
+}
+
+/*
+ * Slide change: content stays fully opaque (no AA flash on bake HTML / type).
+ * A soft veil pulses over the cut — slower, subtle.
+ */
+.work-project-reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: #0b0b0c;
+  opacity: 0;
+}
+
+.work-project-reel.is-crossing::after {
+  animation: work-reel-veil var(--reel-fade) var(--reel-ease) both;
+}
+
+@keyframes work-reel-veil {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .work-project-scene {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0;
+  overscroll-behavior: none;
+  /*
+   * Off scenes use display:none — not visibility.
+   * Playbook bay-rail sets visibility:visible !important and was punching
+   * through hidden neighbors → map/copy looked “rendered twice”.
+   * Never opacity-fade scenes (AA flash on bake HTML).
+   */
+  display: none;
+  opacity: 1;
   pointer-events: none;
+  z-index: 0;
 }
 
 .work-project-scene.is-on {
-  z-index: 1;
-  opacity: 1;
+  display: block;
   pointer-events: auto;
+  z-index: 1;
 }
 
 .work-project-still.is-flip {
@@ -77,6 +123,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .work-project-stage h1 {
@@ -89,11 +138,12 @@
   max-width: 16ch;
   padding: 72px 36px 32px;
   color: #f5d48a;
-  font-family: var(--font-sans);
+  font-family: var(--font-display, "Rethink Sans", "Segoe UI", system-ui, sans-serif);
   font-size: clamp(1.6rem, 3vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 560;
+  letter-spacing: -0.03em;
   line-height: 1.05;
+  text-transform: none;
   background: linear-gradient(transparent, rgb(0 0 0 / 62%));
 }
 
@@ -240,36 +290,320 @@
 }
 
 .work-project.is-rail-collapsed {
-  grid-template-columns: minmax(0, 1fr) 40px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.work-project-rail-toggle {
+.work-project.is-rail-collapsed .work-project-rail {
+  display: none;
+}
+
+/*
+ * Collapsed rail = continuous vertical scroll (case-study-like rhythm).
+ * No snap. Dots track scroll. Expanded keeps absolute reel scenes.
+ */
+.work-project.is-rail-collapsed .work-project-reel {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: none;
+}
+
+.work-project.is-rail-collapsed .work-project-reel.is-crossing::after {
+  animation: none;
+  opacity: 0;
+}
+
+.work-project.is-rail-collapsed .work-project-scene {
+  display: block !important;
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  width: min(1120px, calc(100% - 96px));
+  min-height: 0;
+  height: auto;
+  margin: 0 auto;
+  padding: 48px 0 16px;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.work-project.is-rail-collapsed .work-project-scene.is-on {
+  z-index: 0;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage,
+.work-project.is-rail-collapsed .work-tldr-stage--bake,
+.work-project.is-rail-collapsed .work-tldr-stage--copy {
+  position: relative;
+  inset: auto;
+  display: block;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage--copy {
+  max-width: 40rem;
+  padding: 8px 0 24px;
+  color: #f0f0ec;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage--copy h2 {
+  margin: 0 0 14px;
+  max-width: 18ch;
+  color: #f0f0ec;
+  font-family: var(--font-display, "Rethink Sans", "Segoe UI", system-ui, sans-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage--copy p {
+  margin: 0 0 12px;
+  color: #96968f;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage--bake .work-project-doc-host,
+.work-project.is-rail-collapsed .work-tldr-stage--bake .work-project-inline-doc,
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-html-root.is-section-bake {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+/* Nested bay panel keeps its own scroll while the reel scrolls the story. */
+.work-project.is-rail-collapsed .bay-rail,
+.work-project.is-rail-collapsed .bay-rail-scroll,
+.work-project.is-rail-collapsed [data-bay-scroll] {
+  overscroll-behavior: contain;
+}
+
+/* Plant map needs a real height — auto/0 parents were collapsing the cutouts. */
+.work-project.is-rail-collapsed .map-embed {
+  min-height: 520px;
+}
+
+.work-project.is-rail-collapsed .map-embed .plant-map-box,
+.work-project.is-rail-collapsed .map-embed .plant-map-box > .plant-stage,
+.work-project.is-rail-collapsed .map-embed .plant-map-box > .plant-stage.is-cutout-flow {
+  min-height: 520px !important;
+  height: min(64vh, 720px) !important;
+  max-height: min(72vh, 820px) !important;
+}
+
+.work-tldr-stage--bake .artifact-embed {
+  position: relative;
+  height: min(70vh, 720px);
+  margin-top: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgb(243 239 230 / 12%);
+}
+
+.work-tldr-stage--bake .artifact-embed .inline-partial-root,
+.work-tldr-stage--bake .artifact-embed #viewport {
+  width: 100%;
+  height: 100%;
+  min-height: min(70vh, 720px);
+}
+
+.work-project.is-rail-collapsed .flowbox,
+.work-project.is-rail-collapsed .flowstage {
+  min-height: min(64vh, 640px);
+}
+
+/* Placeholder while a neighbor bake hasn’t mounted yet */
+.work-project.is-rail-collapsed .work-project-scene:not(:has(.work-tldr-stage, .work-project-still, .work-project-shift)) {
+  min-height: 42vh;
+}
+
+.work-project.is-rail-collapsed .work-project-shift {
+  position: relative;
+  inset: auto;
+  display: block;
+}
+
+.work-project.is-rail-collapsed .work-project-frame,
+.work-project.is-rail-collapsed .work-project-still {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(62vh, 640px);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.work-project.is-rail-collapsed .work-project-stage h1 {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 48px 28px 24px;
+  border-radius: 0 0 20px 20px;
+}
+
+.work-project.is-rail-collapsed .work-project-play {
+  top: 42%;
+}
+
+.work-project.is-rail-collapsed .work-project-scene-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Collapsed: restore map essay / phases (hidden only in expanded single-slide bake). */
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .flow-callout,
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .phase-block,
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .plant-challenges,
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .artifact-row {
+  display: block !important;
+}
+
+.work-project.is-rail-collapsed .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .plant-challenges-list {
+  display: grid !important;
+}
+
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .work-project-inline-doc,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake {
+  overflow: hidden;
+}
+
+/*
+ * Collapsed only — dots + expand circle on the right edge.
+ * Expanded: dots stay on the rail seam (inside .work-project-rail), as before.
+ */
+.work-project-edge-nav.is-collapsed {
+  z-index: 40;
+  position: absolute;
+  top: 50%;
+  right: max(16px, var(--safe-right, 16px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.work-project-edge-nav.is-collapsed > * {
+  pointer-events: auto;
+}
+
+/* Circular expand — collapsed only, under the dots. */
+.work-project-rail-expand {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
   padding: 0;
-  color: #a39c92;
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
+  color: #fff;
+  background: #e11d2e;
+  border: 1px solid #e11d2e;
+  border-radius: 50%;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  transition:
+    background 0.16s var(--ease-out, ease),
+    border-color 0.16s var(--ease-out, ease);
 }
 
-.work-project-rail-toggle svg {
-  width: 18px;
-  height: 18px;
+.work-project-rail-expand svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
-.work-project-rail-toggle:hover,
-.work-project-rail-toggle:focus-visible {
-  color: #f3efe6;
-  background: rgb(243 239 230 / 8%);
+.work-project-rail-expand:hover,
+.work-project-rail-expand:focus-visible {
+  background: #c41424;
+  border-color: #c41424;
   outline: none;
+}
+
+/* Circular collapse — expanded mode, bottom-right of the page.
+   Baked case CSS sets [data-tip] { position: relative }, which would drop this into the grid. */
+.work-project > .work-project-rail-collapse,
+.work-project-rail-collapse {
+  z-index: 40;
+  position: absolute;
+  right: max(16px, var(--safe-right, 16px));
+  bottom: max(16px, var(--safe-bottom, 16px));
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  color: #f3efe6;
+  background: rgb(243 239 230 / 10%);
+  border: 1px solid rgb(243 239 230 / 16%);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  transition:
+    background 0.16s var(--ease-out, ease),
+    border-color 0.16s var(--ease-out, ease);
+}
+
+.work-project-rail-collapse svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.work-project-rail-collapse:hover,
+.work-project-rail-collapse:focus-visible {
+  background: rgb(243 239 230 / 16%);
+  border-color: rgb(243 239 230 / 28%);
+  outline: none;
+}
+
+.work-project-edge-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  translate: 4px -50%;
+  padding: 6px 10px;
+  color: #ececec;
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background: #2f2f2f;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.14s var(--ease-out, ease),
+    translate 0.14s var(--ease-out, ease);
+}
+
+.work-project-rail-expand:hover .work-project-edge-tip,
+.work-project-rail-expand:focus-visible .work-project-edge-tip,
+.work-project-rail-collapse:hover .work-project-edge-tip,
+.work-project-rail-collapse:focus-visible .work-project-edge-tip {
+  translate: 0 -50%;
+  opacity: 1;
 }
 
 .work-project-rail-icon {
@@ -286,77 +620,6 @@
   gap: 10px;
 }
 
-.work-project.is-rail-collapsed .work-project-kicker,
-.work-project.is-rail-collapsed .work-project-client,
-.work-project.is-rail-collapsed .work-project-rail-scroll,
-.work-project.is-rail-collapsed .work-project-dots,
-.work-project.is-rail-collapsed .work-sections,
-.work-project.is-rail-collapsed .work-project-rail-label,
-.work-project.is-rail-collapsed .work-project-artifact-mark {
-  display: none;
-}
-
-.work-project.is-rail-collapsed .work-project-rail-toggle {
-  top: 10px;
-  left: 6px;
-  width: 28px;
-  height: 28px;
-}
-
-.work-project.is-rail-collapsed .work-project-rail-head {
-  align-items: center;
-  gap: 0;
-  padding: 46px 0 8px;
-}
-
-.work-project.is-rail-collapsed .work-project-doc-links {
-  align-items: center;
-  gap: 2px;
-  width: 100%;
-  margin: 0;
-}
-
-.work-project.is-rail-collapsed .work-project-case-study,
-.work-project.is-rail-collapsed .work-project-artifact {
-  display: grid;
-  grid-template-columns: 28px;
-  grid-template-rows: 28px;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: 0;
-  padding: 0;
-  column-gap: 0;
-  row-gap: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  line-height: 0;
-}
-
-.work-project.is-rail-collapsed .work-project-case-study .work-project-rail-icon,
-.work-project.is-rail-collapsed .work-project-artifact .work-project-rail-icon {
-  grid-row: 1;
-  grid-column: 1;
-  justify-self: center;
-  align-self: center;
-  display: block;
-}
-
-.work-project.is-rail-collapsed .work-project-case-study.is-here,
-.work-project.is-rail-collapsed .work-project-artifact.is-here,
-.work-project.is-rail-collapsed .work-project-artifact:hover,
-.work-project.is-rail-collapsed .work-project-artifact:focus-visible {
-  border: 0;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(243 239 230 / 28%);
-}
-
-.work-project.is-rail-collapsed .work-project-rail-icon,
-.work-project.is-rail-collapsed .work-project-rail-toggle svg {
-  width: 16px;
-  height: 16px;
-}
 
 .work-project-rail-tip {
   position: absolute;
@@ -380,24 +643,17 @@
   transition: opacity 0.16s var(--ease-out), translate 0.16s var(--ease-out);
 }
 
-.work-project-rail-toggle,
 .work-project-case-study,
 .work-project-artifact {
   position: relative;
 }
 
-.work-project-rail-toggle:hover .work-project-rail-tip,
-.work-project-rail-toggle:focus-visible .work-project-rail-tip,
 .work-project-case-study:hover .work-project-rail-tip,
 .work-project-case-study:focus-visible .work-project-rail-tip,
 .work-project-artifact:hover .work-project-rail-tip,
 .work-project-artifact:focus-visible .work-project-rail-tip {
   translate: 0 -50%;
   opacity: 1;
-}
-
-.work-project:not(.is-rail-collapsed) .work-project-rail-tip {
-  display: none;
 }
 
 .work-project-rail {
@@ -418,8 +674,48 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 16px;
-  padding: 72px 28px 20px 36px;
+  gap: 12px;
+  padding: 18px 28px 16px 20px;
+}
+
+.work-project-rail-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.work-project-dev-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.work-project-dev-menu-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #8b919a;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.work-project-dev-menu-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.work-project-dev-menu-btn:hover,
+.work-project-dev-menu-btn:focus-visible,
+.work-project-dev-menu-btn.is-open {
+  color: #f3efe6;
+  background: rgb(243 239 230 / 8%);
+  outline: none;
 }
 
 .work-project-rail-scroll {
@@ -429,8 +725,165 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 28px 0 36px;
+  color-scheme: dark;
   scrollbar-width: thin;
   scrollbar-color: rgb(243 239 230 / 28%) transparent;
+}
+
+/* Reel: copy fills above; Prev/Next stay pinned to the rail bottom. */
+.work-project.is-reel .work-project-rail-scroll {
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 32px 0 0;
+}
+
+.work-project-reel-stack {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  /* Paint root matching the rail so crossfades don’t flash through. */
+  background: #1c1916;
+  isolation: isolate;
+}
+
+/*
+ * Rail copy — one live section. Motion is transform-led (tiny rise).
+ * Full 0→1 text opacity re-rasterizes type on macOS and reads as flicker.
+ */
+.work-project.is-reel .work-project-section {
+  --reel-fade: 0.65s;
+  --reel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 0;
+  display: block;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0 28px 0 36px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  opacity: 1;
+  pointer-events: auto;
+  animation: work-reel-copy-in var(--reel-fade) var(--reel-ease) both;
+}
+
+.work-project.is-reel .work-project-section-copy {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+@keyframes work-reel-copy-in {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-project.is-reel .work-project-section {
+    animation: none;
+  }
+
+  .work-project-reel.is-crossing::after {
+    animation: none;
+  }
+}
+
+/*
+ * Sits in the lower band of the rail, not flush to the floor —
+ * ~30% of the rail height stays empty below the controls.
+ */
+.work-project-slide-nav {
+  z-index: 20;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 20px 28px 8px 36px;
+  pointer-events: auto;
+}
+
+.work-project.is-reel .work-project-slide-nav-foot {
+  flex: 0 0 30%;
+  min-height: 72px;
+  max-height: 280px;
+  pointer-events: none;
+}
+
+.work-project-slide-nav-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 12px;
+  color: #f3efe6;
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  background: rgb(243 239 230 / 8%);
+  border: 1px solid rgb(243 239 230 / 14%);
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.16s var(--ease-out, ease), border-color 0.16s var(--ease-out, ease);
+}
+
+.work-project-slide-nav-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.work-project-slide-nav-btn:hover:not(:disabled),
+.work-project-slide-nav-btn:focus-visible:not(:disabled) {
+  background: rgb(243 239 230 / 14%);
+  border-color: rgb(243 239 230 / 28%);
+  outline: none;
+}
+
+.work-project-slide-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.work-project.is-rail-collapsed .work-project-slide-nav,
+.work-project.is-rail-collapsed .work-project-slide-nav-foot {
+  display: none;
+}
+.work-project-rail-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.work-project-rail-scroll::-webkit-scrollbar-track,
+.work-project-rail-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.work-project-rail-scroll::-webkit-scrollbar-thumb {
+  background: rgb(243 239 230 / 22%);
+  border-radius: 99px;
+}
+.work-project-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(243 239 230 / 38%);
 }
 
 .work-project-section {
@@ -445,39 +898,113 @@
 
 .work-project-section h2 {
   margin: 0;
-  color: #a39c92;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  max-width: 18ch;
+  color: #f0f0ec;
+  font-family: var(--font-display, "Rethink Sans", "Segoe UI", system-ui, sans-serif);
+  font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
+/*
+ * Dots spine — always expanded (no peek collapse).
+ * Expanded: absolute on the left seam of the Story rail (unchanged).
+ * Collapsed: relative inside .work-project-edge-nav on the right.
+ */
 .work-project-dots {
-  z-index: 6;
+  --field-pad: 0px;
+  --rail-join: 10px;
+  --dot-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
   position: absolute;
   top: 50%;
   left: 0;
-  translate: -50% -50%;
+  translate: calc(-100% + var(--rail-join)) -50%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  align-items: flex-end;
+  gap: 0;
   margin: 0;
-  padding: 8px 4px;
+  padding: 10px 4px 10px calc(2px + var(--field-pad));
+  max-height: min(70vh, 420px);
+  color: inherit;
   background: #1c1916;
   border: 0;
-  border-radius: 999px;
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
   box-shadow: none;
+  overflow-x: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  cursor: pointer;
+}
+
+.work-project-edge-nav.is-collapsed .work-project-dots {
+  position: relative;
+  top: auto;
+  left: auto;
+  translate: none;
+  align-items: center;
+  /* Equal pad — base rule’s left-heavy pad + gravity --dot-x looked off-center. */
+  padding: 10px 6px;
+  background: rgb(28 25 22 / 88%);
+  border: 1px solid rgb(243 239 230 / 10%);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  /* overflow-y:auto forces overflow-x clip — that was eating tips. */
+  overflow: visible;
+  max-height: none;
+}
+
+.work-project-edge-nav.is-collapsed .work-project-dots:hover,
+.work-project-edge-nav.is-collapsed .work-project-dots:focus-within,
+.work-project-edge-nav.is-collapsed .work-project-dots.is-field {
+  --field-pad: 0px;
+  padding: 10px 6px;
+}
+
+.work-project-edge-nav.is-collapsed .work-project-dots button {
+  width: 18px;
+  overflow: visible;
+}
+
+.work-project-edge-nav.is-collapsed .work-project-dot {
+  /* No lateral gravity nudge while in the right-edge capsule. */
+  --dot-x: 0px !important;
+}
+
+.work-project-edge-nav.is-collapsed .work-project-dot-tip {
+  z-index: 60;
+  right: calc(100% + 12px);
+}
+
+.work-project-dots::-webkit-scrollbar {
+  display: none;
+}
+
+.work-project-dots:hover,
+.work-project-dots:focus-within,
+.work-project-dots.is-field {
+  --field-pad: 2px;
 }
 
 .work-project-dots button {
   position: relative;
   display: grid;
   place-items: center;
-  width: 14px;
-  height: 16px;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 11px;
+  margin: 1.5px 0;
   padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 1;
+  overflow: visible;
 }
 
 .work-project-dots button:focus-visible {
@@ -485,40 +1012,99 @@
 }
 
 .work-project-dots button:focus-visible .work-project-dot {
-  box-shadow: 0 0 0 3px rgb(245 212 138 / 55%);
+  background: rgb(243 239 230 / 90%);
 }
 
+/*
+ * Square dots. Gravity → --dot-scale (no tween in field).
+ * Active → --dot-mark + fill (subtle ease on slide change).
+ */
 .work-project-dot {
-  width: 6px;
-  height: 6px;
+  --dot-x: 0px;
+  --dot-scale: 1;
+  --dot-mark: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 3px;
+  height: 3px;
+  min-width: 3px;
+  min-height: 3px;
+  max-width: 3px;
+  max-height: 3px;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(243 239 230 / 34%);
+  background: rgb(243 239 230 / 28%);
+  flex-shrink: 0;
+  align-self: center;
+  justify-self: center;
+  transform: translate3d(var(--dot-x), 0, 0) scale(calc(var(--dot-scale) * var(--dot-mark)));
+  transform-origin: center;
+  box-shadow: none;
+  transition:
+    background 0.32s var(--dot-ease),
+    transform 0.36s var(--dot-ease);
+}
+
+.work-project-dots.is-field .work-project-dot,
+.work-project-dots:hover .work-project-dot,
+.work-project-dots:focus-within .work-project-dot {
+  /* Field writes transform every frame — don't CSS-tween against it. */
+  transition: background 0.2s var(--ease-out, ease);
+}
+
+.work-project-dots button:hover .work-project-dot,
+.work-project-dots button:focus-visible .work-project-dot {
+  background: rgb(243 239 230 / 78%);
 }
 
 .work-project-dots button.is-active .work-project-dot {
-  width: 8px;
-  height: 8px;
+  --dot-mark: 2;
   background: #f3efe6;
 }
 
+.work-project-dots button.is-active:hover .work-project-dot,
+.work-project-dots button.is-active:focus-visible .work-project-dot {
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-project-dots,
+  .work-project-dots button,
+  .work-project-dot {
+    transition: none !important;
+  }
+
+  .work-project-dot {
+    transform: none;
+  }
+}
+
+/* ChatGPT-like tip: compact dark chip to the left */
 .work-project-dot-tip {
   position: absolute;
   top: 50%;
-  right: calc(100% + 12px);
-  translate: 6px -50%;
-  transition: opacity 0.2s var(--ease-out), translate 0.2s var(--ease-out);
+  right: calc(100% + 10px);
+  translate: 4px -50%;
+  max-width: 220px;
   padding: 6px 10px;
-  color: #f3efe6;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  color: #ececec;
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  background: #141210;
-  border-radius: 999px;
-  box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #2f2f2f;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
   opacity: 0;
   pointer-events: none;
+  transition:
+    opacity 0.14s var(--ease-out, ease),
+    translate 0.14s var(--ease-out, ease);
 }
 
 .work-project-dots button:hover .work-project-dot-tip,
@@ -549,6 +1135,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  margin: 0;
   color: #f3efe6;
   font-size: 1.05rem;
 }
@@ -571,6 +1159,567 @@
   height: 100%;
   border: 0;
   background: #0b0b0c;
+}
+
+.work-project-doc-host {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #0b0b0c;
+  z-index: 2;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.work-project-doc-host::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.work-project-doc-host::-webkit-scrollbar-track,
+.work-project-doc-host::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.work-project-doc-host::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+}
+.work-project-doc-host::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.work-project-inline-doc {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  /* Always opaque — scene fade owns the slide transition; double opacity = flash. */
+  opacity: 1;
+}
+
+/*
+ * Soft hold while bake HTML mounts — solid plate only.
+ * Pulsing bars + long opacity fade looked like AA flash on every new slide.
+ */
+.work-project-doc-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+  background: #0b0b0c;
+  opacity: 1;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-project-doc-host.is-ready .work-project-doc-skeleton {
+  opacity: 0;
+}
+
+.work-project-doc-skeleton-bar,
+.work-project-doc-skeleton-stage {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-project-doc-skeleton {
+    transition: none;
+  }
+}
+
+.work-project-inline-doc .inline-html-root {
+  min-height: 100%;
+  background: #0b0b0c;
+  color: #f0f0ec;
+  color-scheme: dark;
+  /* QAD manufacturing.html tokens — not portfolio homepage fonts */
+  font-family: var(--font-sans, "DM Sans", "Segoe UI", system-ui, sans-serif);
+  font-size: var(--type, 18px);
+  line-height: 1.55;
+}
+
+/*
+  Quarantine portfolio homepage CSS. Fonts/type come from baked
+  preview/qad-manufacturing.html (--font-display / --font-sans).
+  Portfolio .wrap uses --page-pad: 15vw — that was crushing the case into a phone column.
+*/
+.work-project-inline-doc .inline-html-root > .wrap {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.work-project-inline-doc .inline-html-root[data-embed="1"] > .wrap {
+  width: min(1120px, calc(100% - 40px));
+}
+
+.work-project-inline-doc .inline-html-root > .wrap > section {
+  padding: 96px 0 24px;
+}
+
+.work-project-inline-doc .inline-html-root .hero {
+  position: relative;
+  display: block;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  align-items: initial;
+  flex-direction: initial;
+  text-align: initial;
+  background: transparent;
+  padding: 72px 0 24px;
+}
+
+.work-project-inline-doc .inline-html-root[data-embed="1"] .hero {
+  padding-top: 40px;
+}
+
+/* Plant map embed — no outer frame around the one-flow island. */
+.work-project-inline-doc .map-embed {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 0;
+  overflow: visible;
+}
+.work-project-inline-doc .map-embed .one-flow {
+  padding: 0;
+}
+.work-project-inline-doc .map-embed .one-flow > .seg-legend {
+  display: none !important;
+}
+.work-project-inline-doc .map-embed .plant-stage {
+  margin-top: 0 !important;
+}
+.work-project-inline-doc .map-embed .plant-map-box {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.work-project-inline-doc .map-embed .plant-map-box > .plant-stage,
+.work-project-inline-doc .map-embed .plant-map-box > .plant-stage.is-cutout-flow {
+  border-radius: 20px !important;
+}
+/* Plant map embed — rail is a flex column inside the height-contained stage. */
+.work-project-inline-doc .map-embed .flow-band {
+  display: block;
+  width: 100%;
+  padding: 36px 0 28px;
+  padding-right: 0;
+}
+.work-project-inline-doc .map-embed .plant-stage.is-bay-rail-open .flow-band {
+  padding-right: 0 !important;
+}
+.work-project-inline-doc .map-embed .plant-hint {
+  display: none !important;
+}
+.work-project-inline-doc .map-embed .flow-band + .flow-band {
+  margin-top: 56px;
+}
+.work-project-inline-doc .map-embed .flow-row {
+  justify-content: center;
+  gap: 32px 40px;
+}
+.work-project-inline-doc .map-embed .flow-band-cap {
+  display: none !important;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout] .flow-band-cap {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0 0 14px;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout] .flow-band-cap .band-callout {
+  font: 600 11px / 1.2 var(--font-sans, "DM Sans", sans-serif) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout="suppliers"] .flow-band-cap {
+  border-bottom: 1px solid rgba(61, 183, 212, 0.28);
+  padding-bottom: 4px;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout="suppliers"] .band-callout {
+  color: #3db7d4 !important;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout="start"] .flow-band-cap {
+  border-bottom: 1px solid rgba(255, 138, 61, 0.35);
+  padding-bottom: 4px;
+  margin-bottom: 40px;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout="start"] .band-callout {
+  color: #ffb078 !important;
+}
+.work-project-inline-doc .map-embed .flow-band[data-callout] .flow-band-cap strong {
+  color: #f3efe6 !important;
+  font: 500 14px / 1.35 var(--font-sans, "DM Sans", sans-serif) !important;
+}
+.work-project-inline-doc .map-embed .plant-stage.is-bay-rail-open .node:not(.is-bay-focus) {
+  filter: brightness(0.42);
+  opacity: 1;
+}
+.work-project-inline-doc .map-embed .plant-stage.is-bay-rail-open .node.is-most-impact:not(.is-bay-focus) {
+  filter: brightness(0.72);
+}
+.work-project-inline-doc .map-embed .node .plate {
+  display: block !important;
+  background: #0a0c10 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  outline: none !important;
+}
+.work-project-inline-doc .map-embed .node.is-bay-focus {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.work-project-inline-doc .map-embed .node.is-bay-focus .plate {
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(255, 72, 88, 0.22) 0%, rgba(255, 72, 88, 0.06) 48%, #0a0c10 70%) !important;
+}
+.work-project-inline-doc .map-embed .node.is-bay-focus img {
+  filter: brightness(1.08) saturate(1.05);
+}
+.work-project-inline-doc .map-embed .node.is-bay-focus .pill {
+  border-color: rgba(255, 120, 132, 0.7) !important;
+  background: rgba(255, 48, 68, 0.22) !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 90, 106, 0.35),
+    0 0 14px rgba(255, 48, 68, 0.55),
+    0 0 28px rgba(255, 48, 68, 0.28) !important;
+}
+.work-project-inline-doc .map-embed .flow-stage {
+  padding: 20px 12px 64px;
+}
+/* Quiet red hairline + soft traveling whisper (under cutouts). */
+@keyframes map-flow-whisper {
+  to { stroke-dashoffset: -220; }
+}
+.work-project-inline-doc .map-embed .flow-line {
+  z-index: 0 !important;
+  inset: auto;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+}
+.work-project-inline-doc .map-embed .flow-line .aura,
+.work-project-inline-doc .map-embed .inline-partial-root .flow-line .aura {
+  stroke: transparent !important;
+  stroke-width: 0 !important;
+  filter: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+}
+.work-project-inline-doc .map-embed .flow-line .core,
+.work-project-inline-doc .map-embed .inline-partial-root .flow-line .core {
+  stroke: rgba(255, 72, 88, 0.22) !important;
+  stroke-width: 0.9 !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: none !important;
+  filter: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+.work-project-inline-doc .map-embed .flow-line .glow,
+.work-project-inline-doc .map-embed .inline-partial-root .flow-line .glow {
+  stroke: rgba(255, 70, 90, 0.2) !important;
+  stroke-width: 2.5 !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 28 192 !important;
+  filter: blur(1.25px) !important;
+  animation: map-flow-whisper 5.5s linear infinite !important;
+  opacity: 0.7 !important;
+}
+.work-project-inline-doc .map-embed .flow-line .sheen,
+.work-project-inline-doc .map-embed .inline-partial-root .flow-line .sheen {
+  stroke: rgba(255, 120, 132, 0.55) !important;
+  stroke-width: 1 !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 18 202 !important;
+  filter: none !important;
+  animation: map-flow-whisper 5.5s linear infinite !important;
+  opacity: 0.85 !important;
+}
+.work-project-inline-doc .map-embed .flow-band {
+  z-index: 4;
+  overflow: visible !important;
+}
+.work-project-inline-doc .map-embed .plant-stage.is-bay-rail-open .flow-band {
+  z-index: 5;
+}
+.work-project-inline-doc .map-embed .flow-band:has(.node:hover),
+.work-project-inline-doc .map-embed .flow-band:has(.node:focus-visible),
+.work-project-inline-doc .map-embed .flow-band:has(.node.is-on),
+.work-project-inline-doc .map-embed .flow-band:has(.node.is-bay-focus) {
+  z-index: 80 !important;
+}
+.work-project-inline-doc .map-embed .node {
+  z-index: 6;
+}
+.work-project-inline-doc .map-embed .node:hover,
+.work-project-inline-doc .map-embed .node:focus-visible,
+.work-project-inline-doc .map-embed .node.is-on {
+  z-index: 90 !important;
+}
+.work-project-inline-doc .map-embed .node.is-bay-focus {
+  z-index: 85 !important;
+}
+.work-project-inline-doc .map-embed .node .hot-dialog {
+  z-index: 100 !important;
+}
+.work-project-inline-doc .map-embed .plant-stage,
+.work-project-inline-doc .map-embed .plant-stage.is-cutout-flow {
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: 0 !important;
+  background: #101010 !important;
+  background-image: none !important;
+}
+.work-project-inline-doc .map-embed .one-flow > .flow-callout {
+  padding-left: 0;
+  padding-right: 0;
+}
+.work-project-inline-doc .map-embed .flow-callout-title {
+  margin: 0 0 10px !important;
+  font: 600 clamp(22px, 2.4vw, 30px) / 1.15 var(--font-display, "Bricolage Grotesque", sans-serif) !important;
+  letter-spacing: -0.02em !important;
+  color: #f3efe6 !important;
+}
+.work-project-inline-doc .map-embed .phase-rail-label {
+  margin: 0 0 6px !important;
+  font: 600 13px / 1.3 var(--font-sans, "DM Sans", sans-serif) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #8b919a !important;
+}
+.work-project-inline-doc .map-embed .phase-rail-note {
+  margin: 0 0 16px !important;
+  max-width: 40rem;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: #a8a49c !important;
+}
+.work-project-inline-doc .map-embed .one-flow .phase-rail {
+  background: transparent !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+.work-project-inline-doc .map-embed .one-flow .phase-rail article {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 20px 4px 0 !important;
+}
+.work-project-inline-doc .map-embed .one-flow .phase-rail article + article {
+  padding-left: 20px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.work-project-inline-doc .map-embed .one-flow .phase-rail h3 {
+  margin: 0 0 8px !important;
+  font: 600 18px / 1.2 var(--font-display, "Bricolage Grotesque", sans-serif) !important;
+  color: #f3efe6 !important;
+  background: none !important;
+}
+.work-project-inline-doc .map-embed .one-flow .phase-rail article > p:last-child {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: #a8a49c !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-sec {
+  display: block !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-sec h3 {
+  font-family: var(--font-sans, "DM Sans", "Segoe UI", system-ui, sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: #8b919a !important;
+  margin: 0 0 8px !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-list,
+.work-project-inline-doc .map-embed .bay-rail-list li {
+  color: #f0f0ec !important;
+  font-size: 14px !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-cite {
+  color: #8b919a !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.work-project-inline-doc .map-embed .plant-map-main,
+.work-project-inline-doc .map-embed .bay-rail-scroll {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  min-width: 0;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.work-project-inline-doc .map-embed .bay-rail-scroll {
+  padding-right: 6px !important;
+}
+.work-project-inline-doc .map-embed .plant-map-main::-webkit-scrollbar,
+.work-project-inline-doc .map-embed .bay-rail-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.work-project-inline-doc .map-embed .plant-map-main::-webkit-scrollbar-track,
+.work-project-inline-doc .map-embed .plant-map-main::-webkit-scrollbar-corner,
+.work-project-inline-doc .map-embed .bay-rail-scroll::-webkit-scrollbar-track,
+.work-project-inline-doc .map-embed .bay-rail-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.work-project-inline-doc .map-embed .plant-map-main::-webkit-scrollbar-thumb,
+.work-project-inline-doc .map-embed .bay-rail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+}
+.work-project-inline-doc .map-embed .plant-map-main::-webkit-scrollbar-thumb:hover,
+.work-project-inline-doc .map-embed .bay-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+.work-project-inline-doc .map-embed .bay-rail-panel {
+  min-width: 0;
+  overflow: hidden;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-head {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.work-project-inline-doc .map-embed .bay-rail-list,
+.work-project-inline-doc .map-embed .bay-rail-list li {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+.work-project-inline-doc .map-embed .phase-cap,
+.work-project-inline-doc .map-embed .phase-mark,
+.work-project-inline-doc .map-embed .phase-tag {
+  background: none !important;
+  border-radius: 0 !important;
+  padding: 0 0 2px !important;
+  border: 0 !important;
+  border-bottom: 1px dashed currentColor !important;
+  font-size: 12px !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+}
+.work-project-inline-doc .map-embed .phase-cap:has(.bay-gloss) {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+.work-project-inline-doc .map-embed .plant-challenges {
+  color: #f3efe6;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+.work-project-inline-doc .map-embed .plant-challenges-title {
+  margin: 0 0 10px !important;
+  font: 600 clamp(22px, 2.2vw, 28px) / 1.15 var(--font-display, "Bricolage Grotesque", sans-serif) !important;
+  color: #f3efe6 !important;
+}
+.work-project-inline-doc .map-embed .plant-challenges-lede,
+.work-project-inline-doc .map-embed .plant-challenges-list p {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: #a8a49c !important;
+}
+.work-project-inline-doc .map-embed .plant-challenges-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 40px !important;
+  max-width: none !important;
+}
+.work-project-inline-doc .map-embed .plant-challenges-list h3 {
+  margin: 0 0 8px !important;
+  font: 600 17px / 1.25 var(--font-display, "Bricolage Grotesque", sans-serif) !important;
+  color: #f3efe6 !important;
+}
+@media (max-width: 720px) {
+  .work-project-inline-doc .map-embed .plant-challenges-list {
+    grid-template-columns: 1fr !important;
+    column-gap: 0 !important;
+  }
+}
+
+.work-project-inline-doc .inline-html-root .hero h1,
+.work-project-stage .work-project-inline-doc .inline-html-root h1,
+.work-project-stage .work-project-inline-doc .inline-html-root h2,
+.work-project-stage .work-project-inline-doc .inline-html-root h3 {
+  position: static;
+  inset: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  padding: 0;
+  background: none;
+  font-family: var(--font-display, "Bricolage Grotesque", "Rethink Sans", sans-serif) !important;
+  letter-spacing: -0.03em;
+  font-weight: 560;
+  margin: 0;
+}
+
+/* Pastel rail cards — manufacturing ink, not portfolio champagne/white. */
+.work-project-stage .work-project-inline-doc .inline-html-root .rail h3,
+.work-project-stage .work-project-inline-doc .inline-html-root .rail p {
+  color: #1c1c1c !important;
+}
+
+.work-project-inline-doc .inline-html-root .hero h1,
+.work-project-stage .work-project-inline-doc .inline-html-root h1 {
+  font-size: var(--h-size, 68px) !important;
+  line-height: 1.02;
+  max-width: 16ch;
+  /* Kill overview-photo title chrome from .work-project-stage h1 */
+  padding: 0 !important;
+  background: none !important;
+  color: inherit !important;
+}
+
+.work-project-inline-doc .inline-html-root .hero .lede,
+.work-project-inline-doc .inline-html-root .lede,
+.work-project-inline-doc .inline-html-root .copy {
+  position: static;
+  display: block;
+  font-family: var(--font-sub, var(--font-sans), "DM Sans", sans-serif) !important;
+}
+
+.work-project-inline-doc .inline-html-root .hero .lede {
+  max-width: 36rem;
+  margin-top: 16px;
+  font-size: var(--sub-size, 20px);
+  line-height: 1.45;
+}
+
+.work-project-inline-doc .inline-html-root h1 .line,
+.work-project-inline-doc .inline-html-root h1 .line > span {
+  display: inline;
+  white-space: normal;
+}
+
+.work-project-doc-error {
+  margin: 24px;
+  color: #ffb4a8;
+  font: 500 14px/1.4 var(--font-sans);
 }
 
 .work-project-doc-links {
@@ -629,6 +1778,225 @@
   color: #c6f24e;
 }
 
+.work-project-pin-mark {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b919a;
+}
+
+.work-project-case-study.is-pin {
+  border-color: rgb(243 239 230 / 10%);
+}
+
+/* TL;DR stage — case-section visuals while rail holds heading + copy */
+.work-tldr-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  background: #141210;
+  overflow: auto;
+}
+
+.work-tldr-stage--empty {
+  padding: 0;
+  background: #0b0b0c;
+}
+
+.work-tldr-stage--bake {
+  padding: 0;
+  place-items: stretch;
+  background: #0b0b0c;
+  overflow: hidden;
+}
+
+.work-tldr-stage--bake .work-project-doc-host,
+.work-tldr-stage--bake .work-project-inline-doc {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.work-tldr-stage--bake .work-project-inline-doc {
+  /* Default: no scroll. Collapsed rail opts in via .is-rail-collapsed rules above. */
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+
+.work-tldr-stage--bake .inline-html-root.is-section-bake {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  padding: clamp(20px, 3vw, 40px);
+  background: #0b0b0c;
+  color: #f0f0ec;
+}
+
+/* One visual per bake — no stacked section padding / duplicate chrome. */
+.work-tldr-stage--bake .inline-html-root.is-section-bake > [data-id] {
+  margin: 0;
+  padding: 0;
+}
+
+.work-tldr-stage--bake .inline-html-root.is-section-bake .frame {
+  margin-top: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.work-tldr-stage--bake .work-project-inline-doc > .inline-html-root ~ .inline-html-root {
+  display: none !important;
+}
+
+/* Expanded reel: rail owns copy — hide section headings/body on stage. */
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root h1,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root h2,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root .copy,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root .lede,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root.is-hide-copy h1,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root.is-hide-copy h2,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root.is-hide-copy .copy,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-html-root.is-hide-copy .lede {
+  display: none !important;
+}
+
+/* Expanded single-slide bake: map visuals only. Collapsed continuous scroll restores essay. */
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .flow-callout,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .phase-block,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .plant-challenges,
+.work-project:not(.is-rail-collapsed) .work-tldr-stage--bake .inline-partial-root[data-embed='map'] .artifact-row {
+  display: none !important;
+}
+
+.work-project-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.work-project-pages > .work-project-case-study {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.work-project-pages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 2px 10px;
+  border-left: 1px solid rgb(243 239 230 / 12%);
+  margin-left: 8px;
+}
+
+.work-project-pages-list .work-project-case-study,
+.work-project-pages-list .work-project-artifact {
+  font-size: 0.92em;
+}
+
+.work-tldr-cards {
+  width: min(920px, 100%);
+  display: grid;
+  gap: 14px;
+}
+
+.work-tldr-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.work-tldr-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.work-tldr-cards--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.work-tldr-cards article {
+  margin: 0;
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: #ece7dc;
+  color: #1c1916;
+  min-width: 0;
+}
+
+.work-tldr-cards article:nth-child(2) {
+  background: #f3efe0;
+}
+
+.work-tldr-cards article:nth-child(3) {
+  background: #e4ebe3;
+}
+
+.work-tldr-cards article:nth-child(4) {
+  background: #ebe4f0;
+}
+
+.work-tldr-cards h3 {
+  margin: 0 0 10px;
+  font: 560 clamp(20px, 2.2vw, 28px) / 1.15 var(--font-display, "Bricolage Grotesque", sans-serif);
+  letter-spacing: -0.03em;
+}
+
+.work-tldr-cards p {
+  margin: 0;
+  font: 400 15px / 1.45 var(--font-sans, "DM Sans", sans-serif);
+  color: #4a453f;
+}
+
+.work-tldr-note {
+  width: min(560px, 100%);
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: rgb(243 239 230 / 6%);
+  border: 1px solid rgb(243 239 230 / 12%);
+}
+
+.work-tldr-note-mark {
+  margin: 0 0 10px;
+  font: 600 11px / 1.2 var(--font-sans, "DM Sans", sans-serif);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b919a;
+}
+
+.work-tldr-note-body {
+  margin: 0;
+  font: 500 clamp(22px, 2.6vw, 32px) / 1.2 var(--font-display, "Bricolage Grotesque", sans-serif);
+  letter-spacing: -0.03em;
+  color: #f3efe6;
+}
+
+.work-tldr-stage--map {
+  padding: 0;
+  place-items: stretch;
+  background: #101010;
+}
+
+.work-tldr-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 800px) {
+  .work-tldr-cards--2,
+  .work-tldr-cards--3,
+  .work-tldr-cards--4 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .work-project-artifact:hover,
 .work-project-artifact:focus-visible,
 .work-project-artifact.is-here {
@@ -656,11 +2024,16 @@
 .work-project-section p {
   max-width: 36ch;
   margin: 0;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
+  color: #c4c4bc;
+  font-family: var(--font-sans, "DM Sans", "Segoe UI", system-ui, sans-serif);
+  font-size: 1.0625rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.work-project-section p + p {
+  margin-top: 0.85em;
 }
 
 .work-project-board {
@@ -881,27 +2254,61 @@ html[data-theme='light'] .work-project-rail {
   border-left-color: rgb(44 40 36 / 12%);
 }
 
-html[data-theme='light'] .work-project.is-rail-collapsed .work-project-case-study.is-here,
-html[data-theme='light'] .work-project.is-rail-collapsed .work-project-artifact.is-here,
-html[data-theme='light'] .work-project.is-rail-collapsed .work-project-artifact:hover,
-html[data-theme='light'] .work-project.is-rail-collapsed .work-project-artifact:focus-visible {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(44 40 36 / 28%);
+html[data-theme='light'] .work-project-reel-stack {
+  background: #f7f1e8;
+}
+
+html[data-theme='light'] .work-project-rail-expand {
+  color: #fff;
+  background: #e11d2e;
+  border-color: #e11d2e;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+html[data-theme='light'] .work-project-rail-expand:hover,
+html[data-theme='light'] .work-project-rail-expand:focus-visible {
+  background: #c41424;
+  border-color: #c41424;
+}
+
+html[data-theme='light'] .work-project-rail-collapse {
+  color: #1c1916;
+  background: rgb(44 40 36 / 6%);
+  border-color: rgb(44 40 36 / 12%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+html[data-theme='light'] .work-project-rail-collapse:hover,
+html[data-theme='light'] .work-project-rail-collapse:focus-visible {
+  background: rgb(44 40 36 / 10%);
+  border-color: rgb(44 40 36 / 22%);
+}
+
+html[data-theme='light'] .work-project-edge-nav.is-collapsed .work-project-dots {
+  background: rgb(247 241 232 / 92%);
+  border-color: rgb(44 40 36 / 12%);
+}
+
+html[data-theme='light'] .work-project-edge-tip {
+  color: #1c1916;
+  background: #f3efe6;
+  border-color: rgb(44 40 36 / 12%);
+}
+
+html[data-theme='light'] .work-project-dev-menu-btn {
+  color: #6b655c;
+}
+
+html[data-theme='light'] .work-project-dev-menu-btn:hover,
+html[data-theme='light'] .work-project-dev-menu-btn:focus-visible,
+html[data-theme='light'] .work-project-dev-menu-btn.is-open {
+  color: #1c1916;
+  background: rgb(44 40 36 / 6%);
 }
 
 html[data-theme='light'] .work-project-rail-tip {
   color: #f7f1e8;
   background: #2c2824;
-}
-
-html[data-theme='light'] .work-project-rail-toggle {
-  color: #6b655c;
-}
-
-html[data-theme='light'] .work-project-rail-toggle:hover,
-html[data-theme='light'] .work-project-rail-toggle:focus-visible {
-  color: #1c1916;
-  background: rgb(44 40 36 / 6%);
 }
 
 html[data-theme='light'] .work-project-kicker {
@@ -986,7 +2393,26 @@ html[data-theme='light'] .work-sections-panel button:hover:not(:disabled) {
 }
 
 html[data-theme='light'] .work-project-rail-scroll {
+  color-scheme: light;
   scrollbar-color: rgb(44 40 36 / 28%) transparent;
+}
+html[data-theme='light'] .work-project-rail-scroll::-webkit-scrollbar-thumb {
+  background: rgb(44 40 36 / 22%);
+}
+html[data-theme='light'] .work-project-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(44 40 36 / 38%);
+}
+
+html[data-theme='light'] .work-project-slide-nav-btn {
+  color: #1c1916;
+  background: rgb(44 40 36 / 6%);
+  border-color: rgb(44 40 36 / 12%);
+}
+
+html[data-theme='light'] .work-project-slide-nav-btn:hover:not(:disabled),
+html[data-theme='light'] .work-project-slide-nav-btn:focus-visible:not(:disabled) {
+  background: rgb(44 40 36 / 10%);
+  border-color: rgb(44 40 36 / 22%);
 }
 
 html[data-theme='light'] .work-project-dots {
@@ -1067,13 +2493,38 @@ html[data-theme='light'] .work-project-dot-tip {
     padding: 0 20px;
   }
 
-  .work-project-dots {
+  .work-project-edge-nav.is-collapsed {
+    top: auto;
+    bottom: max(16px, var(--safe-bottom, 16px));
+    right: max(16px, var(--safe-right, 16px));
+    translate: 0;
+    flex-direction: column;
+  }
+
+  .work-project-rail .work-project-dots {
     top: 0;
     left: 50%;
-    translate: -50% -50%;
+    translate: -50% calc(-100% + 12px);
     flex-direction: row;
-    gap: 2px;
-    padding: 4px 8px;
+    align-items: center;
+    gap: 0;
+    max-height: none;
+    padding: 6px 10px 5px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .work-project-dots {
+    flex-direction: row;
+    gap: 0;
+    max-height: none;
+    padding: 6px 10px 5px;
+  }
+
+  .work-project-dots:hover,
+  .work-project-dots:focus-within,
+  .work-project-dots.is-field {
+    --field-pad: 0px;
+    padding-top: calc(5px + var(--field-pad, 0px));
   }
 
   .work-project-dot-tip {

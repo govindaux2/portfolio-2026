@@ -1,0 +1,10 @@
+.case-board {
+  margin: 28px 0 0;
+}
+
+.case-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}

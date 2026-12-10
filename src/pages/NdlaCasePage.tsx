@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { NameCard, NamePills } from './ndla-decisions';
 import { PersonalInfoScreen, UnfreezeScreen } from './ndla-proto-screens';
 import { ExportStudio, StudioDock } from '../dev/ExportStudio';
 import { Nav } from '../components/Nav';
@@ -17,50 +18,6 @@ function Frame({ id, src, alt }: { id: string; src: string; alt: string }) {
   return (
     <figure className="ndla-frame" id={id}>
       <img src={src} alt={alt} />
-    </figure>
-  );
-}
-
-/** Figma node, as an image. Optional clip matches Figma overflow on the screenshot. */
-function Fig({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-  radius,
-  clip,
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-  width: number;
-  height?: number;
-  radius?: number;
-  clip?: { w: string; h: string; left: string; top: string };
-}) {
-  return (
-    <figure className="ndla-fig" style={{ width }}>
-      <div
-        className={clip ? 'ndla-fig-clip' : undefined}
-        style={
-          clip
-            ? { width, height, borderRadius: radius }
-            : undefined
-        }
-      >
-        <img
-          src={src}
-          alt={alt}
-          width={width}
-          style={
-            clip
-              ? { width: clip.w, height: clip.h, left: clip.left, top: clip.top }
-              : undefined
-          }
-        />
-      </div>
-      {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );
 }
@@ -244,18 +201,16 @@ function NdlaDocument({ zoom = 1 }: { zoom?: number }) {
           </p>
           <FigRow id="frame-name" kicker="Based on truncation logic">
             <ExportStudio id="iter-1">
-              <Fig
-                src="/case/ndla/fig/iter-1.png"
-                alt="Iteration 1: pills for shortened names, and tradeoffs"
-                width={369}
-              />
+              <figure className="ndla-fig">
+                <NamePills />
+                <figcaption>Iteration 1</figcaption>
+              </figure>
             </ExportStudio>
             <ExportStudio id="iter-2">
-              <Fig
-                src="/case/ndla/fig/iter-2.png"
-                alt="Iteration 2, approved: radio names, card preview, and benefits"
-                width={429}
-              />
+              <figure className="ndla-fig">
+                <NameCard />
+                <figcaption>Iteration 2 · Approved</figcaption>
+              </figure>
             </ExportStudio>
           </FigRow>
         </section>
@@ -278,16 +233,24 @@ function NdlaDocument({ zoom = 1 }: { zoom?: number }) {
           </p>
           <FigRow id="frame-unfreeze" kicker="a. Unfreezing credit reminder with steps">
             <ExportStudio id="unfreeze-personal">
-              <figure className="ndla-fig">
-                <PersonalInfoScreen />
+              <figure className="ndla-fig" id="unfreeze-personal">
+                <PersonalInfoScreen
+                  onUnfreeze={() =>
+                    document.getElementById('unfreeze-steps')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  }
+                />
                 <figcaption>
                   Added page level message to remind user to unfreeze credit
                 </figcaption>
               </figure>
             </ExportStudio>
             <ExportStudio id="unfreeze-steps">
-              <figure className="ndla-fig">
-                <UnfreezeScreen />
+              <figure className="ndla-fig" id="unfreeze-steps">
+                <UnfreezeScreen
+                  onBack={() =>
+                    document.getElementById('unfreeze-personal')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  }
+                />
                 <figcaption>
                   Provided instructions to take necessary steps
                 </figcaption>

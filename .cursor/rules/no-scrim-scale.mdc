@@ -1,0 +1,28 @@
+---
+description: Full-screen scrims and bottom sheets must not scale on press
+alwaysApply: true
+---
+
+# No scrim scale
+
+A press scale on a layer that fills the screen draws a shrinking rectangle and flashes the background behind it. This showed up when a date sheet’s dimmed backdrop was a `<button>` inside a page that scales every button on `:active`.
+
+## Never
+
+- `transform: scale()` on a scrim, backdrop, bottom sheet, or modal, including `:active` and `:focus`
+- A full-bleed dismiss control that shares a page-wide `button:active { transform: scale() }`
+- Reusing a short hint class such as `is-next` on an icon or arrow inside a shell that already paints a ring on that class
+
+## Do
+
+- Press scale only on a small control (a day, a chip, an icon button), never the layer that covers the phone or the page
+- Close a sheet by fading opacity. Keep the backdrop’s transform at `none` for the whole press
+- When a new phone or page inherits a button press scale, opt the scrim out before adding the overlay
+
+```css
+/* Bad: the dimmed layer is a button, so the page scale hits it */
+.ndla-proto button:active { transform: scale(0.97); }
+
+/* Good */
+.ndla-proto .ndla-date-scrim:active { transform: none; }
+```

@@ -1,15 +1,25 @@
 import { useId, useRef, useState, type PointerEvent } from 'react';
-import { HOME_SECTION_MAP, type HomeSectionId } from '../pageMenu/homeSections';
 
-type PageMenuProps = {
-  order: HomeSectionId[];
-  onMove: (from: number, to: number) => void;
+export type PageMenuItem = {
+  id: string;
+  label: string;
+  hint?: string;
 };
 
-export function PageMenu({ order, onMove }: PageMenuProps) {
+type PageMenuProps = {
+  title: string;
+  tab?: string;
+  items: PageMenuItem[];
+  order: string[];
+  onMove: (from: number, to: number) => void;
+  defaultOpen?: boolean;
+};
+
+export function PageMenu({ title, tab = 'Sections', items, order, onMove, defaultOpen = false }: PageMenuProps) {
   const listId = useId();
   const listRef = useRef<HTMLOListElement>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(defaultOpen);
+  const byId = new Map(items.map((item) => [item.id, item]));
   const dragFrom = useRef<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
@@ -37,7 +47,11 @@ export function PageMenu({ order, onMove }: PageMenuProps) {
     dragFrom.current = index;
     setDragging(index);
     setOver(index);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* Pointer capture needs a real pointer. The move still tracks from this row. */
+    }
   };
 
   const onPointerMove = (e: PointerEvent<HTMLLIElement>) => {
@@ -56,28 +70,42 @@ export function PageMenu({ order, onMove }: PageMenuProps) {
     onMove(from, to);
   };
 
+  const toggleLabel = open ? 'Collapse' : 'Reorder sections';
+
   return (
     <aside className={`page-menu${open ? ' is-open' : ''}`} aria-label="Page layout">
       <div className="page-menu-bar">
-        <button
-          type="button"
-          className="page-menu-toggle"
-          aria-expanded={open}
-          aria-controls={listId}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="page-menu-kicker">Layout</span>
-          <span className="page-menu-title">Home</span>
-        </button>
+        {open && (
+          <button
+            type="button"
+            className="page-menu-toggle"
+            aria-expanded={open}
+            aria-controls={listId}
+            onClick={() => setOpen(false)}
+          >
+            <span className="page-menu-kicker">Layout</span>
+            <span className="page-menu-title">{title}</span>
+          </button>
+        )}
         <button
           type="button"
           className="page-menu-chevron"
           aria-expanded={open}
           aria-controls={listId}
-          aria-label={open ? 'Collapse layout menu' : 'Expand layout menu'}
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          data-tip={toggleLabel}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? '–' : '+'}
+          {open ? (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 4.5h10M3 8h10M3 11.5h10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          )}
         </button>
       </div>
 
@@ -85,13 +113,14 @@ export function PageMenu({ order, onMove }: PageMenuProps) {
         <div id={listId} className="page-menu-body">
           <div className="page-menu-tabs" role="tablist" aria-label="Pages">
             <button type="button" role="tab" aria-selected className="is-on">
-              Homepage
+              {tab}
             </button>
           </div>
 
-          <ol ref={listRef} className="page-menu-list" aria-label="Homepage sections">
+          <ol ref={listRef} className="page-menu-list" aria-label={`${title} sections`}>
             {order.map((id, index) => {
-              const meta = HOME_SECTION_MAP[id];
+              const meta = byId.get(id);
+              if (!meta) return null;
               return (
                 <li
                   key={id}

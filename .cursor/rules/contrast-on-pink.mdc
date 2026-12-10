@@ -1,0 +1,26 @@
+---
+description: White or light text on Illumine pink fails contrast. Do not ship it on labels.
+alwaysApply: true
+---
+
+# Contrast on Illumine pink
+
+`#ff417a` with white text is about **3.3:1**. A button or link label needs **4.5:1**. That pink is too light for white type, including a 14px bold pill.
+
+The same pink as text on white or near-white is the same miss for anything under 18px.
+
+## Never
+
+- `color: #fff` (or any near-white) on `background: #ff417a`
+- `#ff417a` as the label color on white, `#fff0f4`, or `#fee` when the type is under 18px
+- “Make it more visible” by filling the pink and leaving the label white
+
+Pink as a ring, border, or icon stroke is fine. The failure is the **label pair**.
+
+## Do
+
+- Pink fill, near-black label: `#1c1c1c` on `#ff417a` is about **5:1**.
+- White label: darken the fill until the pair clears 4.5:1 (around `#c4125a` or darker). Do not guess. Check the pair.
+- Pink text on white: darken the text (around `#9d1248` or darker, about 8:1).
+
+Check the real background behind the words, not the swatch on its own.

@@ -470,9 +470,31 @@
       color: #111418;
       font-family: var(--qad-font);
     }
-      /* Components board grows with packed tiles; page scrolls instead of clipping */
+      /* Components sit on a canvas. Same frame and zoom as the decisions map. */
     .ds-stage[data-view="components"] {
-      overflow: visible;
+      overflow: hidden;
+      height: min(72vh, 720px);
+      min-height: 520px;
+    }
+    .ds-stage[data-view="components"] .ds-view[data-view-panel="components"].is-on {
+      position: absolute;
+      inset: 72px 0 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+    .ds-stage[data-view="components"].is-drag .ds-view[data-view-panel="components"] {
+      cursor: grabbing;
+    }
+    .ds-stage[data-view="components"] .ds-board {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      min-height: 0;
+      transform-origin: 0 0;
+      will-change: transform;
     }
     .ds-stage:not([data-view="components"]) {
       overflow: visible;
@@ -2669,7 +2691,7 @@
                 <button type="button" class="ds-dot is-split" data-theme="blue-yellow" style="--dot-a:#274B83;--dot-b:#FFC43D" title="Blue Yellow" aria-label="Blue Yellow theme"></button>
                 <button type="button" class="ds-dot is-split" data-theme="orange-blue" style="--dot-a:#00406D;--dot-b:#FC790E" title="Orange Blue" aria-label="Orange Blue theme"></button>
               </div>
-              <a class="ds-open-sys" id="ds-open-sys" href="./mip-ds/red-black.html" target="_blank" rel="noopener">Open full system</a>
+              <a class="ds-open-sys" id="ds-open-sys" href="/preview/mip-ds/red-black.html" target="_blank" rel="noopener">Open full system</a>
               <button type="button" id="ds-surface" class="ds-surface-btn" aria-label="Toggle design system light and black" title="Design system: Light / Black">
                 <span data-surface-label>Dark</span>
               </button>
@@ -2692,11 +2714,181 @@
               <button type="button" class="ds-handle" aria-label="Drag">⋮⋮</button>
               <div class="ds-cap">
                 <strong>Signal rail</strong>
-                <span>Icon rail only. Expand → reveals labels. Theme dots swap the mount.</span>
+                <span>Icon rail from the red-black exploration, in this page. Expand → reveals labels.</span>
               </div>
-              <div class="ds-iframe-wrap is-dark-shell">
-                <iframe data-part="explore-rail" title="MIP signal rail exploration" loading="lazy"></iframe>
-              </div>
+              <div class="ds-embed is-dark-shell baked-explore-rail" data-baked="explore-rail">
+<style>.baked-explore-rail {
+--font:"IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --red:#f82408;
+  --orange:#ff8661;
+  --ease:cubic-bezier(.18,.82,.2,1);
+}
+.baked-explore-rail, .baked-explore-rail * {
+box-sizing:border-box
+}
+.baked-explore-rail, .baked-explore-rail {
+margin:0;height:100%;overflow:hidden;font-family:var(--font);background:#07090c;color:#f3f5f7
+}
+.baked-explore-rail {
+padding:0
+}
+.baked-explore-rail .icon {
+width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:0 0 22px
+}
+.baked-explore-rail .explore-rail {
+--rail-w:72px;
+  height:100%;
+  min-height:280px;
+  display:flex;
+  background:#07090c;
+}
+.baked-explore-rail .nav-shell {
+width:var(--rail-w);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  padding:12px 8px 10px;
+  background:linear-gradient(180deg, rgba(30,37,47,.96), rgba(9,14,21,.98));
+  border-right:1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+}
+.baked-explore-rail .explore-rail.is-open {
+--rail-w:196px
+}
+.baked-explore-rail .nav-logo {
+height:48px;display:grid;place-items:center;margin-bottom:6px
+}
+.baked-explore-rail .nav-logo svg {
+width:18px;height:30px
+}
+.baked-explore-rail .nav-items {
+position:relative;flex:1;display:flex;flex-direction:column;
+  align-items:center;gap:7px;min-height:0;
+}
+.baked-explore-rail .explore-rail.is-open .nav-items {
+align-items:stretch
+}
+.baked-explore-rail .active-lens {
+position:absolute;left:50%;top:0;width:54px;height:50px;border-radius:4px;
+  background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+  transform:translate(-50%,0);
+  transition:transform .52s cubic-bezier(.16,.86,.18,1);
+  pointer-events:none;overflow:hidden;
+}
+.baked-explore-rail .active-lens::before {
+content:"";position:absolute;left:0;top:8px;width:3px;height:34px;border-radius:4px;
+  background:linear-gradient(180deg,var(--red),var(--orange));
+}
+.baked-explore-rail .explore-rail.is-open .active-lens {
+left:0;width:100%;transform:translate(0, var(--lens-y, 0px));
+}
+.baked-explore-rail .nav-item {
+position:relative;z-index:1;width:54px;height:50px;
+  border:0;border-radius:4px;background:transparent;color:#afbac7;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:0;cursor:pointer;font:500 12px/1 var(--font);white-space:nowrap;
+  transition:color .22s var(--ease), opacity .22s var(--ease);
+}
+.baked-explore-rail .explore-rail.is-open .nav-item {
+width:100%;justify-content:flex-start;padding:0 12px 0 14px
+}
+.baked-explore-rail .nav-item span {
+max-width:0;opacity:0;overflow:hidden;
+  transition:opacity .22s ease;
+  color:inherit;
+}
+.baked-explore-rail .explore-rail.is-open .nav-item span {
+max-width:120px;opacity:1
+}
+.baked-explore-rail .nav-item:hover {
+color:#fff
+}
+.baked-explore-rail .nav-item.active {
+color:#fff
+}
+.baked-explore-rail .nav-foot {
+padding-top:8px
+}
+.baked-explore-rail .rail-toggle {
+appearance:none;width:100%;height:34px;
+  border:1px solid rgba(255,255,255,.16);border-radius:4px;
+  background:rgba(255,255,255,.07);color:#e8ecf1;
+  font:500 11px/1 var(--font);letter-spacing:.03em;cursor:pointer;
+}
+.baked-explore-rail .rail-toggle:hover {
+background:rgba(255,255,255,.12)
+}
+.baked-explore-rail { height: 100%; min-height: 280px; overflow: hidden; }
+</style>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="baked-rail-qad-mark" viewBox="0 0 207 333"><path d="M12.1407 202.259C12.913 199.933 15.9415 195.859 17.5044 193.789L18.2726 194.197C16.6686 197.096 14.7447 199.764 12.8565 202.485C15.8755 208.178 24.0278 217.7 28.4593 222.991C58.4032 258.743 95.7154 281.906 138.774 298.734C154.723 304.967 174.269 309.879 189.057 317.674C190.619 318.498 192.303 320.35 191.906 322.374C191.563 324.128 188.71 326.26 187.126 326.945C162.6 337.554 116.008 331.57 91.8875 323.495C61.3867 313.283 21.8632 295.218 6.42545 265.898C-0.881116 252.021 -1.21599 237.458 3.3277 222.769C4.71705 218.278 12.2261 203.084 12.1407 202.259Z" fill="#f82408"/><path d="M12.1408 202.259C-23.1856 149.45 25.0762 111.576 73.7508 99.2411C80.676 97.4863 86.1312 96.7458 93.1527 96.5994C107.001 96.3115 107.877 102.98 99.5967 112.399C81.3042 131.471 60.2123 147.681 41.7621 166.632C33.2542 175.371 25.7802 184.657 18.2726 194.197L17.5044 193.789C15.9416 195.859 12.913 199.933 12.1408 202.259Z" fill="#FC1842"/><path d="M44.9246 0H68.0119C78.4296 2.28861 89.0417 1.9796 100.128 4.90077C145.864 16.9518 221.631 49.1503 203.427 109.312C201.371 116.107 197.706 123.3 194.187 129.559L193.689 129.49C153.752 70.0051 93.6144 39.283 26.9627 19.1966C23.2979 18.0921 16.3382 15.0346 14.7188 11.4716C14.9622 2.3599 38.0802 1.30755 44.9246 0Z" fill="#EB7038"/><path d="M193.689 129.49L194.187 129.559C199.916 139.29 204.843 148.615 206.268 159.946C210.93 197.031 171.828 220.869 141.604 230.672C134.471 232.985 104.933 241.126 101.801 230.922C99.423 223.175 123.701 204.423 129.14 198.931C143.731 185.548 158.397 173.193 171.546 158.469C179.348 149.732 188.115 139.678 193.689 129.49Z" fill="#EB7038"/></symbol>
+  <symbol id="baked-rail-i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="baked-rail-i-chart" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></symbol>
+  <symbol id="baked-rail-i-plant" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V9l5 3V9l7 4v7"/><path d="M8 15h2M13 15h2M17 15h1"/></symbol>
+  <symbol id="baked-rail-i-supply" viewBox="0 0 24 24"><path d="M4 8h10v8H4z"/><path d="M14 11h3l3 3v2h-6z"/><path d="M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></symbol>
+  <symbol id="baked-rail-i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="baked-rail-i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5 8 8M16 16l1.5 1.5M17.5 6.5 16 8M8 16l-1.5 1.5"/></symbol>
+</svg>
+<div class="explore-rail" id="rail">
+  <aside class="nav-shell" aria-label="Signal rail">
+    <div class="nav-logo" aria-hidden="true"><svg viewBox="0 0 207 333"><use href="#baked-rail-qad-mark"/></svg></div>
+    <nav class="nav-items" id="navItems">
+      <div class="active-lens" id="activeLens"></div>
+      <button class="nav-item active" type="button" data-label="Command"><svg class="icon"><use href="#baked-rail-i-home"/></svg><span>Command</span></button>
+      <button class="nav-item" type="button" data-label="Performance"><svg class="icon"><use href="#baked-rail-i-chart"/></svg><span>Performance</span></button>
+      <button class="nav-item" type="button" data-label="Operations"><svg class="icon"><use href="#baked-rail-i-plant"/></svg><span>Operations</span></button>
+      <button class="nav-item" type="button" data-label="Supply"><svg class="icon"><use href="#baked-rail-i-supply"/></svg><span>Supply</span></button>
+      <button class="nav-item" type="button" data-label="Alerts"><svg class="icon"><use href="#baked-rail-i-alert"/></svg><span>Alerts</span></button>
+      <button class="nav-item" type="button" data-label="Settings"><svg class="icon"><use href="#baked-rail-i-settings"/></svg><span>Settings</span></button>
+    </nav>
+    <div class="nav-foot">
+      <button class="rail-toggle" type="button" id="railToggle" aria-expanded="false">Expand →</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  var root = document.querySelector('[data-baked="explore-rail"]');
+  if(!root) return;
+  var rail = root.querySelector('.explore-rail');
+  var items = root.querySelector('.nav-items');
+  var lens = root.querySelector('.active-lens');
+  var toggle = root.querySelector('.rail-toggle');
+  if(!rail || !items || !lens || !toggle) return;
+  function place(btn){
+    if(!btn) return;
+    var y = Math.round(btn.getBoundingClientRect().top - items.getBoundingClientRect().top);
+    lens.style.setProperty('--lens-y', y + 'px');
+    if(rail.classList.contains('is-open')){
+      lens.style.transform = 'translate(0, ' + y + 'px)';
+    } else {
+      lens.style.transform = 'translate(-50%, ' + y + 'px)';
+    }
+  }
+  items.querySelectorAll('.nav-item').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      items.querySelectorAll('.nav-item').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      place(btn);
+    });
+  });
+  toggle.addEventListener('click', function(){
+    var open = !rail.classList.contains('is-open');
+    rail.classList.toggle('is-open', open);
+    toggle.textContent = open ? '← Collapse' : 'Expand →';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var on = items.querySelector('.nav-item.active');
+    requestAnimationFrame(function(){ place(on); });
+  });
+  place(items.querySelector('.nav-item.active'));
+  window.addEventListener('resize', function(){ place(items.querySelector('.nav-item.active')); });
+})();
+</script>
+
+</div>
             </article>
 
             <article class="ds-tile is-comp" data-id="chat" data-w="360" data-h="380">
@@ -2855,11 +3047,353 @@
               <button type="button" class="ds-handle" aria-label="Drag">⋮⋮</button>
               <div class="ds-cap">
                 <strong>Controls</strong>
-                <span>Click to toggle. Hover and disabled demos. Custom dropdown menu (not system select). Theme dots swap the mount.</span>
+                <span>Click to toggle. Hover and disabled demos. Custom dropdown menu (not system select). Copied from the red-black exploration.</span>
               </div>
-              <div class="ds-iframe-wrap is-paper">
-                <iframe data-part="explore-controls" title="MIP controls exploration" loading="lazy"></iframe>
-              </div>
+              <div class="ds-embed is-paper baked-explore-controls" data-baked="explore-controls">
+<style>.baked-explore-controls {
+--font: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --red:#f82408; --orange:#ff8661; --smelter:#95002d; --rose:#fff0ee;
+  --dur:260ms; --ease:cubic-bezier(.2,.8,.2,1);
+  --r-btn:4px;
+}
+.baked-explore-controls, .baked-explore-controls * {
+box-sizing:border-box
+}
+.baked-explore-controls, .baked-explore-controls {
+margin:0;min-height:100%;font-family:var(--font);color:#111;background:transparent
+}
+.baked-explore-controls {
+padding:12px
+}
+.baked-explore-controls .explore {
+display:grid;gap:12px
+}
+.baked-explore-controls .explore-note {
+margin:0;font:400 11px/1.4 var(--font);color:#657180
+}
+.baked-explore-controls .explore-controls {
+display:grid;gap:14px
+}
+.baked-explore-controls .control-card, .baked-explore-controls .field-card {
+min-height:0;padding:16px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(220,227,236,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.84);
+  border-radius:4px;
+}
+.baked-explore-controls .label {
+font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7d8794;font-weight:500
+}
+.baked-explore-controls .state-stack {
+display:grid;gap:10px;margin-top:12px
+}
+.baked-explore-controls .control-line {
+display:flex;align-items:center;gap:10px;font-size:13px;color:#313943
+}
+.baked-explore-controls .field-grid {
+display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px
+}
+@media(max-width:520px){
+.baked-explore-controls .field-grid {
+grid-template-columns:1fr
+}
+}
+.baked-explore-controls .control-checkbox, .baked-explore-controls .control-radio {
+width:18px;height:18px;border:1.5px solid #aeb8c5;background:#fff;
+  display:inline-grid;place-items:center;padding:0;cursor:pointer;
+  transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.baked-explore-controls .control-checkbox {
+border-radius:4px
+}
+.baked-explore-controls .control-radio {
+border-radius:50%
+}
+.baked-explore-controls .control-checkbox:hover, .baked-explore-controls .control-checkbox.is-hover, .baked-explore-controls .control-radio:hover, .baked-explore-controls .control-radio.is-hover {
+border-color:var(--red);box-shadow:0 0 0 4px rgba(248,36,8,.075);
+}
+.baked-explore-controls .control-checkbox.is-checked, .baked-explore-controls .control-radio.is-checked {
+border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(248,36,8,.075);
+}
+.baked-explore-controls .control-checkbox svg {
+width:14px;height:14px;stroke:var(--red);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.82);transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease)
+}
+.baked-explore-controls .control-checkbox.is-checked svg {
+opacity:1;transform:scale(1)
+}
+.baked-explore-controls .control-radio:after {
+content:"";width:8px;height:8px;background:var(--red);border-radius:50%;opacity:0;transform:scale(.55);transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease)
+}
+.baked-explore-controls .control-radio.is-checked:after {
+opacity:1;transform:scale(1)
+}
+.baked-explore-controls .control-checkbox:disabled, .baked-explore-controls .control-radio:disabled, .baked-explore-controls .qad-toggle:disabled, .baked-explore-controls .control-checkbox.is-disabled, .baked-explore-controls .control-radio.is-disabled, .baked-explore-controls .qad-toggle.is-disabled {
+opacity:.42;cursor:not-allowed;box-shadow:none;pointer-events:none;
+}
+.baked-explore-controls .qad-toggle {
+width:48px;height:26px;border-radius:999px;background:#e7edf4;position:relative;
+  border:1px solid #d7e0eb;cursor:pointer;padding:0;
+  transition:background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.baked-explore-controls .qad-toggle:after {
+content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#fff;border-radius:50%;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);transition:left var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.baked-explore-controls .qad-toggle:hover, .baked-explore-controls .qad-toggle.is-hover {
+border-color:#bfc9d6;background:#dfe6ef
+}
+.baked-explore-controls .qad-toggle.is-on {
+background:linear-gradient(90deg,#0f1011,#3a424c);border-color:#202832
+}
+.baked-explore-controls .qad-toggle.is-on:after {
+left:25px
+}
+.baked-explore-controls .qad-toggle.is-on:hover, .baked-explore-controls .qad-toggle.is-on.is-hover {
+filter:brightness(1.08)
+}
+.baked-explore-controls .form-field {
+display:grid;gap:7px
+}
+.baked-explore-controls .field-label {
+font-size:11px;font-weight:500;color:#5f6976
+}
+.baked-explore-controls .field-help {
+font-size:11px;color:#7a8491;line-height:1.35
+}
+.baked-explore-controls .field-control {
+height:42px;width:100%;border:1px solid rgba(220,227,236,.95);background:rgba(255,255,255,.74);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82);padding:0 12px;color:#242a32;
+  font:400 13px/1 var(--font);outline:none;
+  transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+  border-radius:4px;
+}
+.baked-explore-controls .field-control:hover, .baked-explore-controls .field-control.is-hover {
+border-color:#bfc9d6;background:rgba(255,255,255,.90)
+}
+.baked-explore-controls .field-control:focus, .baked-explore-controls .field-control.is-selected {
+border-color:#7e8ea0;box-shadow:0 0 0 3px rgba(77,92,106,.10),inset 0 1px 0 rgba(255,255,255,.86);background:#fff
+}
+.baked-explore-controls .field-control:disabled, .baked-explore-controls .field-control.is-disabled {
+opacity:.45;cursor:not-allowed;background:#f1f4f8
+}
+.baked-explore-controls /* Custom dropdown — not the OS select */
+.qad-dd {
+position:relative
+}
+.baked-explore-controls .qad-dd-trigger {
+width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid rgba(220,227,236,.95);background:rgba(255,255,255,.74);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82);padding:0 12px;color:#242a32;
+  font:400 13px/1 var(--font);border-radius:4px;cursor:pointer;text-align:left;
+  transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.baked-explore-controls .qad-dd-trigger:hover, .baked-explore-controls .qad-dd.is-hover .qad-dd-trigger {
+border-color:#bfc9d6;background:rgba(255,255,255,.90)
+}
+.baked-explore-controls .qad-dd.is-open .qad-dd-trigger, .baked-explore-controls .qad-dd-trigger:focus-visible {
+border-color:var(--red);box-shadow:0 0 0 3px rgba(248,36,8,.12);background:#fff;outline:none;
+}
+.baked-explore-controls .qad-dd-trigger:disabled, .baked-explore-controls .qad-dd.is-disabled .qad-dd-trigger {
+opacity:.45;cursor:not-allowed;background:#f1f4f8
+}
+.baked-explore-controls .qad-dd-chevron {
+width:16px;height:16px;flex:none;color:#667280;
+  transition:transform var(--dur) var(--ease);
+}
+.baked-explore-controls .qad-dd.is-open .qad-dd-chevron {
+transform:rotate(180deg)
+}
+.baked-explore-controls .qad-dd-menu {
+position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;
+  margin:0;padding:6px;list-style:none;
+  background:#fff;border:1px solid #dfe6ef;border-radius:4px;
+  box-shadow:0 12px 28px rgba(38,49,63,.14);
+  opacity:0;transform:translateY(-4px);pointer-events:none;
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.baked-explore-controls .qad-dd.is-open .qad-dd-menu {
+opacity:1;transform:none;pointer-events:auto
+}
+.baked-explore-controls .qad-dd-option {
+display:block;width:100%;border:0;background:transparent;text-align:left;
+  padding:10px 12px;border-radius:4px;font:400 13px/1.2 var(--font);color:#242a32;cursor:pointer;
+}
+.baked-explore-controls .qad-dd-option:hover, .baked-explore-controls .qad-dd-option.is-active {
+background:rgba(248,36,8,.08);color:#111
+}
+.baked-explore-controls .qad-dd-option[aria-selected="true"] {
+background:rgba(248,36,8,.12);font-weight:500
+}
+.baked-explore-controls .tabs {
+height:42px;display:flex;background:rgba(255,255,255,.56);border:1px solid #dbe3ed;border-radius:4px;padding:4px;gap:4px;width:max-content;margin-top:12px
+}
+.baked-explore-controls .tab {
+border:0;background:transparent;padding:0 14px;border-radius:4px;font:500 12px var(--font);color:#6b7380;cursor:pointer
+}
+.baked-explore-controls .tab.active {
+background:#101318;color:#fff
+}
+#ds-stage[data-surface="dark"] .baked-explore-controls .control-card, #ds-stage[data-surface="dark"] .baked-explore-controls .field-card {
+background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);box-shadow:none
+}
+#ds-stage[data-surface="dark"] .baked-explore-controls .control-line {
+color:#d5dbe3
+}
+#ds-stage[data-surface="dark"] .baked-explore-controls .qad-dd-menu {
+background:#161b22;border-color:rgba(255,255,255,.12)
+}
+#ds-stage[data-surface="dark"] .baked-explore-controls .qad-dd-option {
+color:#e8ecf1
+}
+.baked-explore-controls { min-height: 100%; }
+</style>
+<div class="explore explore-controls">
+  <p class="explore-note">Library exploration · other-components · red-black. Click to toggle. Hover and disabled shown as fixed demos.</p>
+
+  <div class="control-card">
+    <div class="label">Selection controls</div>
+    <div class="state-stack">
+      <label class="control-line"><button class="control-checkbox" type="button" aria-checked="false"><svg viewBox="0 0 18 18"><path d="M4.25 9.2 7.35 12.25 13.85 5.75"/></svg></button><span>Checkbox</span></label>
+      <label class="control-line"><button class="control-checkbox is-hover" type="button" aria-checked="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M4.25 9.2 7.35 12.25 13.85 5.75"/></svg></button><span>Checkbox / hover</span></label>
+      <label class="control-line"><button class="control-checkbox is-disabled" type="button" aria-checked="false" disabled><svg viewBox="0 0 18 18"><path d="M4.25 9.2 7.35 12.25 13.85 5.75"/></svg></button><span>Checkbox / disabled</span></label>
+
+      <label class="control-line"><button class="control-radio is-checked" type="button" data-radio="live" aria-checked="true"></button><span>Radio A</span></label>
+      <label class="control-line"><button class="control-radio" type="button" data-radio="live" aria-checked="false"></button><span>Radio B</span></label>
+      <label class="control-line"><button class="control-radio is-hover" type="button" data-radio="hover" aria-checked="false" tabindex="-1"></button><span>Radio / hover</span></label>
+      <label class="control-line"><button class="control-radio is-disabled" type="button" disabled aria-checked="false"></button><span>Radio / disabled</span></label>
+
+      <label class="control-line"><button class="qad-toggle" type="button" aria-checked="false"></button><span>Toggle</span></label>
+      <label class="control-line"><button class="qad-toggle is-hover" type="button" aria-checked="false" tabindex="-1"></button><span>Toggle / hover</span></label>
+      <label class="control-line"><button class="qad-toggle is-disabled" type="button" disabled aria-checked="false"></button><span>Toggle / disabled</span></label>
+    </div>
+  </div>
+
+  <div class="field-card">
+    <div class="label">Input field components</div>
+    <div class="field-grid">
+      <label class="form-field"><span class="field-label">Text field / normal</span><input class="field-control" type="text" placeholder="Search plants, KPIs, alerts..."><span class="field-help">Default state.</span></label>
+      <label class="form-field"><span class="field-label">Text field / hover</span><input class="field-control is-hover" type="text" value="Line performance" tabindex="-1"><span class="field-help">Hover demo.</span></label>
+      <label class="form-field"><span class="field-label">Text field / disabled</span><input class="field-control" type="text" value="Locked plant" disabled><span class="field-help">Disabled.</span></label>
+
+      <div class="form-field">
+        <span class="field-label">Dropdown / normal</span>
+        <div class="qad-dd" data-dd>
+          <button class="qad-dd-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span data-dd-label>Select model</span>
+            <svg class="qad-dd-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="qad-dd-menu" role="listbox">
+            <li><button class="qad-dd-option" type="button" role="option" data-value="Select model" aria-selected="true">Select model</button></li>
+            <li><button class="qad-dd-option" type="button" role="option" data-value="Predictive throughput v4">Predictive throughput v4</button></li>
+            <li><button class="qad-dd-option" type="button" role="option" data-value="Scrap risk model">Scrap risk model</button></li>
+          </ul>
+        </div>
+        <span class="field-help">Custom menu — not the system select.</span>
+      </div>
+
+      <div class="form-field">
+        <span class="field-label">Dropdown / hover</span>
+        <div class="qad-dd is-hover" data-dd-static>
+          <button class="qad-dd-trigger" type="button" tabindex="-1" aria-expanded="false">
+            <span>Plant group</span>
+            <svg class="qad-dd-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <span class="field-help">Hover demo.</span>
+      </div>
+
+      <div class="form-field">
+        <span class="field-label">Dropdown / disabled</span>
+        <div class="qad-dd is-disabled" data-dd-static>
+          <button class="qad-dd-trigger" type="button" disabled aria-expanded="false">
+            <span>Last 30 days</span>
+            <svg class="qad-dd-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <span class="field-help">Disabled.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-card">
+    <div class="label">Tabs</div>
+    <div class="tabs"><button class="tab active" type="button">Daily</button><button class="tab" type="button">Weekly</button><button class="tab" type="button">Monthly</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.querySelector('[data-baked="explore-controls"]');
+  if(!root) return;
+  root.querySelectorAll('.control-checkbox:not(:disabled):not(.is-hover)').forEach(function(box){
+    box.addEventListener('click', function(){
+      var on = !box.classList.contains('is-checked');
+      box.classList.toggle('is-checked', on);
+      box.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  });
+  root.querySelectorAll('.control-radio[data-radio="live"]').forEach(function(radio){
+    radio.addEventListener('click', function(){
+      root.querySelectorAll('.control-radio[data-radio="live"]').forEach(function(item){
+        item.classList.remove('is-checked');
+        item.setAttribute('aria-checked','false');
+      });
+      radio.classList.add('is-checked');
+      radio.setAttribute('aria-checked','true');
+    });
+  });
+  root.querySelectorAll('.qad-toggle:not(:disabled):not(.is-hover)').forEach(function(tog){
+    tog.addEventListener('click', function(){
+      var on = !tog.classList.contains('is-on');
+      tog.classList.toggle('is-on', on);
+      tog.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  });
+  root.querySelectorAll('[data-dd]').forEach(function(dd){
+    var trigger = dd.querySelector('.qad-dd-trigger');
+    var label = dd.querySelector('[data-dd-label]');
+    var options = dd.querySelectorAll('.qad-dd-option');
+    function close(){
+      dd.classList.remove('is-open');
+      if(trigger) trigger.setAttribute('aria-expanded','false');
+    }
+    function open(){
+      dd.classList.add('is-open');
+      if(trigger) trigger.setAttribute('aria-expanded','true');
+    }
+    if(trigger){
+      trigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(dd.classList.contains('is-open')) close(); else open();
+      });
+    }
+    options.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        options.forEach(function(o){ o.setAttribute('aria-selected','false'); });
+        opt.setAttribute('aria-selected','true');
+        if(label) label.textContent = opt.getAttribute('data-value') || opt.textContent;
+        close();
+      });
+    });
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') close();
+    });
+  });
+  root.querySelectorAll('.tabs').forEach(function(row){
+    row.querySelectorAll('.tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        row.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+        tab.classList.add('active');
+      });
+    });
+  });
+})();
+</script>
+
+</div>
             </article>
 
             <article class="ds-tile is-comp" data-id="modal" data-w="380" data-h="300">
@@ -3010,7 +3544,7 @@
 
 
           </div>
-          <p class="ds-hint">Rail, controls, and icons mount library explorations from mip-ds parts. Theme dots swap the themed file. Critical stays QAD red. Light / Black flips paper surfaces; chat and rail stay dark.</p>
+          <p class="ds-hint">Rail, controls, and icons are the red-black explorations, copied into this page so each part can be selected. Open full system still opens the other theme documents. Critical stays QAD red. Light / Black flips paper surfaces; chat and rail stay dark.</p>
         </div>
 
         <div class="ds-view" data-view-panel="colors" id="ds-colors"></div>
@@ -3127,11 +3661,86 @@
           <div class="ds-flow">
             <header class="ds-flow-head">
               <h3>Icons</h3>
-              <p>Library exploration from cards-nav symbols. Theme dots retint stroke via the themed mount — same marks as the MIP rail.</p>
+              <p>Library exploration from cards-nav symbols, red-black, in this page. Same marks as that file.</p>
             </header>
-            <div class="ds-icons-frame">
-              <iframe data-part="explore-icons" title="MIP icons exploration" loading="lazy"></iframe>
-            </div>
+            <div class="ds-icons-frame baked-explore-icons" data-baked="explore-icons">
+<style>.baked-explore-icons {
+--font: "IBM Plex Sans", "IBM Plex Sans Condensed", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  --bg0:#edf1f6; --bg1:#f7f9fc; --paper:#ffffff; --paper-88:rgba(255,255,255,.88); --paper-72:rgba(255,255,255,.72);
+  --ink:#0f1011; --muted:#6b7380; --soft:#9ca7b5; --line:#dce3ec; --line2:#edf1f5;
+  --steel:#2e3944; --tool:#4d5c6a; --alloy:#576069; --carbon:#0f1011;
+  --red:#f82408; --orange:#ff8661; --smelter:#95002d; --rose:#fff0ee;
+  --green:#86c9a8; --green2:#dbf2e7; --amber:#ffd596; --blue:#88a9d8; --violet:#b7a2ff;
+  --r-btn:4px; --r-card:4px; --r-panel:4px; --r-lg:4px;
+  --shadow-card:0 18px 48px rgba(38,49,63,.12), inset 0 1px 0 rgba(255,255,255,.86);
+  --shadow-soft:0 10px 28px rgba(38,49,63,.10);
+  --shadow-red:0 12px 28px rgba(248,36,8,.20);
+  --glass:blur(22px) saturate(1.35);
+  --ease:cubic-bezier(.2,.8,.2,1); --dur:260ms;
+}
+.baked-explore-icons, .baked-explore-icons * {
+box-sizing:border-box
+}
+.baked-explore-icons, .baked-explore-icons {
+margin:0;min-height:100%;font-family:var(--font,"IBM Plex Sans",Inter,ui-sans-serif,system-ui,sans-serif);color:var(--ink,#111);background:transparent
+}
+.baked-explore-icons {
+padding:12px
+}
+.baked-explore-icons .explore {
+display:grid;gap:12px
+}
+.baked-explore-icons .explore-note {
+margin:0;font:400 11px/1.4 var(--font);color:var(--muted,#657180)
+}
+.baked-explore-icons .icon-grid {
+display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px
+}
+.baked-explore-icons .icon-cell {
+display:grid;gap:8px;justify-items:center;padding:14px 8px;border-radius:4px;
+  background:rgba(255,255,255,.62);border:1px solid rgba(220,227,236,.92);
+}
+.baked-explore-icons .icon-cell svg.icon {
+width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
+}
+.baked-explore-icons .icon-cell span {
+font:500 11px/1.2 var(--font);color:var(--muted,#657180);text-align:center
+}
+#ds-stage[data-surface="dark"] .baked-explore-icons .icon-cell {
+background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)
+}
+#ds-stage[data-surface="dark"] .baked-explore-icons .icon-cell span {
+color:#9aa5b2
+}
+#ds-stage[data-surface="dark"] .baked-explore-icons .icon-cell svg.icon {
+stroke:var(--red)
+}
+.baked-explore-icons { min-height: 100%; }
+</style>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="baked-icons-qad-mark" viewBox="0 0 207 333"><path d="M12.1407 202.259C12.913 199.933 15.9415 195.859 17.5044 193.789L18.2726 194.197C16.6686 197.096 14.7447 199.764 12.8565 202.485C15.8755 208.178 24.0278 217.7 28.4593 222.991C58.4032 258.743 95.7154 281.906 138.774 298.734C154.723 304.967 174.269 309.879 189.057 317.674C190.619 318.498 192.303 320.35 191.906 322.374C191.563 324.128 188.71 326.26 187.126 326.945C162.6 337.554 116.008 331.57 91.8875 323.495C61.3867 313.283 21.8632 295.218 6.42545 265.898C-0.881116 252.021 -1.21599 237.458 3.3277 222.769C4.71705 218.278 12.2261 203.084 12.1407 202.259Z" fill="#f82408"/><path d="M12.1408 202.259C-23.1856 149.45 25.0762 111.576 73.7508 99.2411C80.676 97.4863 86.1312 96.7458 93.1527 96.5994C107.001 96.3115 107.877 102.98 99.5967 112.399C81.3042 131.471 60.2123 147.681 41.7621 166.632C33.2542 175.371 25.7802 184.657 18.2726 194.197L17.5044 193.789C15.9416 195.859 12.913 199.933 12.1408 202.259Z" fill="#FC1842"/><path d="M44.9246 0H68.0119C78.4296 2.28861 89.0417 1.9796 100.128 4.90077C145.864 16.9518 221.631 49.1503 203.427 109.312C201.371 116.107 197.706 123.3 194.187 129.559L193.689 129.49C153.752 70.0051 93.6144 39.283 26.9627 19.1966C23.2979 18.0921 16.3382 15.0346 14.7188 11.4716C14.9622 2.3599 38.0802 1.30755 44.9246 0Z" fill="#EB7038"/><path d="M193.689 129.49L194.187 129.559C199.916 139.29 204.843 148.615 206.268 159.946C210.93 197.031 171.828 220.869 141.604 230.672C134.471 232.985 104.933 241.126 101.801 230.922C99.423 223.175 123.701 204.423 129.14 198.931C143.731 185.548 158.397 173.193 171.546 158.469C179.348 149.732 188.115 139.678 193.689 129.49Z" fill="#EB7038"/></symbol>
+  <symbol id="baked-icons-i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="baked-icons-i-chart" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></symbol>
+  <symbol id="baked-icons-i-plant" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V9l5 3V9l7 4v7"/><path d="M8 15h2M13 15h2M17 15h1"/></symbol>
+  <symbol id="baked-icons-i-quality" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8 7 10 4-2 7-5.4 7-10V6l-7-3Z"/><path d="m8.7 12 2.1 2.1 4.5-4.8"/></symbol>
+  <symbol id="baked-icons-i-maint" viewBox="0 0 24 24"><path d="m14.7 6.4 2.9 2.9"/><path d="M4.5 19.5 13 11"/><path d="M15.8 4.2a4.2 4.2 0 0 0 4 5.5l-8.5 8.5a3 3 0 1 1-4.2-4.2Z"/></symbol>
+  <symbol id="baked-icons-i-ai" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="M9 12h6M12 9v6"/></symbol>
+
+  <symbol id="baked-icons-i-supply" viewBox="0 0 24 24"><path d="M4 8h10v8H4z"/><path d="M14 11h3l3 3v2h-6z"/><path d="M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></symbol>
+  <symbol id="baked-icons-i-work" viewBox="0 0 24 24"><path d="M8 7V5h8v2"/><path d="M4 8h16v11H4z"/><path d="M9 13h6"/></symbol>
+  <symbol id="baked-icons-i-report" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M14 4v4h4"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="baked-icons-i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="baked-icons-i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5 8 8M16 16l1.5 1.5M17.5 6.5 16 8M8 16l-1.5 1.5"/></symbol>
+  <symbol id="baked-icons-i-filter" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></symbol>
+  <symbol id="baked-icons-i-send" viewBox="0 0 24 24"><path d="m4 12 16-7-7 16-2-7-7-2Z"/></symbol>
+</svg>
+<div class="explore">
+  <p class="explore-note">Library exploration · cards-nav symbols · red-black. Stroke follows theme accent (--red).</p>
+  <div class="icon-grid">
+    <div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-home"/></svg><span>home</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-chart"/></svg><span>chart</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-plant"/></svg><span>plant</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-quality"/></svg><span>quality</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-maint"/></svg><span>maint</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-ai"/></svg><span>ai</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-supply"/></svg><span>supply</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-work"/></svg><span>work</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-report"/></svg><span>report</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-alert"/></svg><span>alert</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-settings"/></svg><span>settings</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-filter"/></svg><span>filter</span></div><div class="icon-cell"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#baked-icons-i-send"/></svg><span>send</span></div>
+  </div>
+</div>
+</div>
           </div>
         </div>
 <div class="ds-view" data-view-panel="typography">
@@ -3560,7 +4169,7 @@
       const board = document.getElementById("ds-board");
       if (!stage || !board || typeof interact === "undefined") return;
 
-      const themes = {"red-black": {"label": "Red / Black", "href": "./mip-ds/red-black.html", "dot": "#f82408", "accent": "#f82408", "soft": "#ff8661", "carbon": "#07090c", "ink": "#111418", "muted": "#657180", "line": "#dfe6ef", "paper": "#ffffff", "mist": "#eef3f8", "note": "Signal red on carbon. Risk and action share one accent so the floor stays calm."}, "blue": {"label": "Blue", "href": "./mip-ds/blue.html", "dot": "#0158DB", "accent": "#0158DB", "soft": "#6B9CFF", "carbon": "#0B1F3A", "ink": "#111418", "muted": "#667280", "line": "#dfe6ef", "paper": "#ffffff", "mist": "#eef3f8", "note": "Brand blue for trust and navigation. Soft blue carries secondary emphasis."}, "blue-yellow": {"label": "Blue Yellow", "href": "./mip-ds/blue-yellow.html", "dot": "#FFC43D", "accent": "#FFC43D", "soft": "#FFD66B", "carbon": "#274B83", "ink": "#111111", "muted": "#4B5563", "line": "#DDE3EC", "paper": "#ffffff", "mist": "#F4F6F9", "note": "Gold signal on steel blue. High visibility for attention without red alarm fatigue."}, "orange-blue": {"label": "Orange Blue", "href": "./mip-ds/orange-blue.html", "dot": "#FC790E", "accent": "#FC790E", "soft": "#FFB06A", "carbon": "#00406D", "ink": "#111111", "muted": "#4B5563", "line": "#DDE3EC", "paper": "#ffffff", "mist": "#EDF5F8", "note": "MIP orange for primary action; deep blue grounds industrial chrome."}};
+      const themes = {"red-black": {"label": "Red / Black", "href": "/preview/mip-ds/red-black.html", "dot": "#f82408", "accent": "#f82408", "soft": "#ff8661", "carbon": "#07090c", "ink": "#111418", "muted": "#657180", "line": "#dfe6ef", "paper": "#ffffff", "mist": "#eef3f8", "note": "Signal red on carbon. Risk and action share one accent so the floor stays calm."}, "blue": {"label": "Blue", "href": "/preview/mip-ds/blue.html", "dot": "#0158DB", "accent": "#0158DB", "soft": "#6B9CFF", "carbon": "#0B1F3A", "ink": "#111418", "muted": "#667280", "line": "#dfe6ef", "paper": "#ffffff", "mist": "#eef3f8", "note": "Brand blue for trust and navigation. Soft blue carries secondary emphasis."}, "blue-yellow": {"label": "Blue Yellow", "href": "/preview/mip-ds/blue-yellow.html", "dot": "#FFC43D", "accent": "#FFC43D", "soft": "#FFD66B", "carbon": "#274B83", "ink": "#111111", "muted": "#4B5563", "line": "#DDE3EC", "paper": "#ffffff", "mist": "#F4F6F9", "note": "Gold signal on steel blue. High visibility for attention without red alarm fatigue."}, "orange-blue": {"label": "Orange Blue", "href": "/preview/mip-ds/orange-blue.html", "dot": "#FC790E", "accent": "#FC790E", "soft": "#FFB06A", "carbon": "#00406D", "ink": "#111111", "muted": "#4B5563", "line": "#DDE3EC", "paper": "#ffffff", "mist": "#EDF5F8", "note": "MIP orange for primary action; deep blue grounds industrial chrome."}};
       const key = "qad.preview.dsCanvas.v11";
       const GAP = 25;
       const PAD = 25;
@@ -3655,7 +4264,7 @@
         return placed;
       }
 
-      function pack(sequence) {
+      function pack(sequence, fit) {
         const width = Math.max(board.clientWidth || stage.clientWidth || 1100, 320);
         const metrics = gridMetrics(width);
         const placed = [];
@@ -3703,7 +4312,53 @@
         });
         const bottom = placed.reduce((max, box) => Math.max(max, box.y + box.h), PAD) + PAD + 40;
         board.style.height = bottom + "px";
-        if (view === "components") stage.style.minHeight = bottom + 72 + "px";
+        worldW = width;
+        worldH = bottom;
+        if (view === "components") {
+          stage.style.minHeight = "";
+          if (fit) fitCam();
+          else paintCam();
+        } else {
+          board.style.transform = "";
+        }
+      }
+
+      let cam = { scale: 1, x: 24, y: 24 };
+      let worldW = 1;
+      let worldH = 1;
+      let camDrag = null;
+      const componentsView = () => stage.querySelector('.ds-view[data-view-panel="components"]');
+
+      function paintCam() {
+        const viewEl = componentsView();
+        if (!viewEl || view !== "components" || !worldW || !worldH) {
+          board.style.transform = "";
+          return;
+        }
+        const vw = viewEl.clientWidth;
+        const vh = viewEl.clientHeight;
+        if (!vw || !vh) return;
+        const minScale = Math.min(vw / worldW, vh / worldH) * 0.9;
+        cam.scale = Math.min(1.45, Math.max(minScale, cam.scale));
+        const ww = worldW * cam.scale;
+        const hh = worldH * cam.scale;
+        const slack = 72;
+        if (ww <= vw) cam.x = (vw - ww) / 2;
+        else cam.x = Math.min(slack, Math.max(vw - ww - slack, cam.x));
+        if (hh <= vh) cam.y = (vh - hh) / 2;
+        else cam.y = Math.min(slack, Math.max(vh - hh - slack, cam.y));
+        board.style.transform = "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.scale + ")";
+      }
+
+      function fitCam() {
+        const viewEl = componentsView();
+        if (!viewEl || !worldW || !worldH) return;
+        const vw = viewEl.clientWidth;
+        const vh = viewEl.clientHeight;
+        cam.scale = Math.min(vw / worldW, vh / worldH) * 0.94;
+        cam.x = 0;
+        cam.y = 0;
+        paintCam();
       }
 
       function partUrl(slug) {
@@ -3782,6 +4437,8 @@
         });
         if (openSys) {
           openSys.href = t.href;
+          openSys.target = "_blank";
+          openSys.rel = "noopener";
           openSys.title = "Open " + t.label + " design system";
         }
         refreshParts(true);
@@ -3846,8 +4503,11 @@
         stage.dataset.view = view;
         document.querySelectorAll(".ds-view-btn").forEach((btn) => btn.classList.toggle("is-on", btn.dataset.view === view));
         document.querySelectorAll(".ds-view").forEach((panel) => panel.classList.toggle("is-on", panel.dataset.viewPanel === view));
-        if (view === "components") pack(order);
-        else stage.style.minHeight = "";
+        if (view === "components") pack(order, true);
+        else {
+          stage.style.minHeight = "";
+          board.style.transform = "";
+        }
         if (view === "colors") paintColors();
         save();
       }
@@ -3888,7 +4548,7 @@
         surfaceBtn.querySelector("[data-surface-label]").textContent = surface === "dark" ? "Black" : "Light";
         applyTheme(saved && saved.theme ? saved.theme : "red-black");
         setView(saved && saved.view ? saved.view : "components");
-        pack(order);
+        pack(order, true);
         setLocked(saved && saved.locked === true, false);
         stage.querySelectorAll("iframe[data-part]").forEach((frame) => {
           frame.addEventListener("load", () => fitParts(true));
@@ -3898,8 +4558,8 @@
 
       function reorderByPoint(id, clientX, clientY) {
         const rect = board.getBoundingClientRect();
-        const px = clientX - rect.left;
-        const py = clientY - rect.top;
+        const px = (clientX - rect.left) / (cam.scale || 1);
+        const py = (clientY - rect.top) / (cam.scale || 1);
         const others = order.filter((item) => item !== id).map((item) => {
           const tile = board.querySelector('[data-id="' + item + '"]');
           return { id: item, x: parseFloat(tile.style.left) || 0, y: parseFloat(tile.style.top) || 0 };
@@ -3927,8 +4587,9 @@
           move(event) {
             if (locked || view !== "components") return;
             const tile = event.target;
-            tile.style.left = ((parseFloat(tile.style.left) || 0) + event.dx) + "px";
-            tile.style.top = ((parseFloat(tile.style.top) || 0) + event.dy) + "px";
+            const step = cam.scale || 1;
+            tile.style.left = ((parseFloat(tile.style.left) || 0) + event.dx / step) + "px";
+            tile.style.top = ((parseFloat(tile.style.top) || 0) + event.dy / step) + "px";
           },
           end(event) {
             event.target.classList.remove("is-dragging");
@@ -3939,20 +4600,28 @@
         inertia: false,
       });
 
-      arrangeBtn.addEventListener("click", () => { fitParts(false); pack(order); save(); });
-      resetBtn.addEventListener("click", () => { order = defaultOrder.slice(); pack(order); save(); });
+      arrangeBtn.addEventListener("click", () => { fitParts(false); pack(order, true); save(); });
+      resetBtn.addEventListener("click", () => { order = defaultOrder.slice(); pack(order, true); save(); });
       shuffleBtn.addEventListener("click", () => {
         const next = order.slice();
         for (let i = next.length - 1; i > 0; i -= 1) {
           const j = Math.floor(Math.random() * (i + 1));
           [next[i], next[j]] = [next[j], next[i]];
         }
-        order = next; pack(order); save();
+        order = next; pack(order, true); save();
       });
       lockedBtn.addEventListener("click", () => setLocked(!locked));
       surfaceBtn.addEventListener("click", () => setSurface(surface === "dark" ? "light" : "dark"));
       document.querySelectorAll(".ds-dot").forEach((dot) => {
         dot.addEventListener("click", () => { applyTheme(dot.dataset.theme); save(); });
+      });
+      stage.addEventListener("click", (event) => {
+        const link = event.target.closest && event.target.closest("a.ds-open-sys");
+        if (!link) return;
+        const url = link.getAttribute("href");
+        if (!url) return;
+        event.preventDefault();
+        window.open(url, "_blank", "noopener");
       });
       document.querySelectorAll(".ds-view-btn").forEach((btn) => {
         btn.addEventListener("click", () => setView(btn.dataset.view));
@@ -4174,6 +4843,50 @@
           window.setTimeout(() => btn.classList.remove("is-running"), 800);
         });
       });
+
+      const camView = componentsView();
+      if (camView) {
+        camView.addEventListener("wheel", (event) => {
+          if (view !== "components") return;
+          const scroller = event.target.closest && event.target.closest(".thread");
+          if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) return;
+          event.preventDefault();
+          const rect = camView.getBoundingClientRect();
+          const mx = event.clientX - rect.left;
+          const my = event.clientY - rect.top;
+          const before = cam.scale;
+          cam.scale *= event.deltaY < 0 ? 1.08 : 1 / 1.08;
+          paintCam();
+          cam.x = mx - ((mx - cam.x) / before) * cam.scale;
+          cam.y = my - ((my - cam.y) / before) * cam.scale;
+          paintCam();
+        }, { passive: false });
+        camView.addEventListener("pointerdown", (event) => {
+          if (view !== "components") return;
+          if (event.button !== 0) return;
+          if (event.target.closest(".ds-tile, button, a, input, textarea, select, iframe, label")) return;
+          camDrag = { px: event.clientX, py: event.clientY, x: cam.x, y: cam.y };
+          stage.classList.add("is-drag");
+          camView.setPointerCapture(event.pointerId);
+        });
+        camView.addEventListener("pointermove", (event) => {
+          if (!camDrag) return;
+          cam.x = camDrag.x + (event.clientX - camDrag.px);
+          cam.y = camDrag.y + (event.clientY - camDrag.py);
+          paintCam();
+        });
+        const endCam = () => {
+          camDrag = null;
+          stage.classList.remove("is-drag");
+        };
+        camView.addEventListener("pointerup", endCam);
+        camView.addEventListener("pointercancel", endCam);
+        camView.addEventListener("dblclick", (event) => {
+          if (event.target.closest(".ds-tile, button, a, input, textarea, select")) return;
+          fitCam();
+        });
+      }
+      window.addEventListener("resize", () => { if (view === "components") paintCam(); });
 
       load();
     })();

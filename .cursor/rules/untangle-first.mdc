@@ -1,0 +1,14 @@
+---
+description: Coupled UI / whack-a-mole — broaden and untangle before another patch
+alwaysApply: true
+---
+
+# Untangle first (pointer)
+
+If the same surface (reel scroll, dots, rail copy, stage fade, wheel lock, expand) has been patched twice already, or Govinda says cross-impact / spaghetti / broaden / still broken / stop reworking:
+
+1. **Stop.** Do not land another local bandaid.
+2. Read and follow `.cursor/skills/untangle-first/SKILL.md`.
+3. Post a short **coupling map** + **contract** + **verify** plan in chat, then one untangle pass.
+
+The right word: **coupled** (cross-impact). A “surgical” fix that ignores shared state is whack-a-mole.

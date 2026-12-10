@@ -1,0 +1,416 @@
+/* Figma 2245:660. 1 unit = 1 design px at a 1729-wide frame. */
+
+.mfg-v2.is-illumine .chapter--approach {
+  display: block;
+  max-width: none;
+  min-height: 0;
+  padding: clamp(80px, 14vh, 160px) 0;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 600px) {
+  .mfg-v2.is-illumine .chapter--approach {
+    padding: 64px 0;
+  }
+}
+
+.dt-fit {
+  --u: calc(100cqw / 1729px);
+  width: min(100%, 1729px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.dt {
+  --lap: 8s;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1729 / 1188;
+  color: var(--ink);
+  font-family: var(--display);
+}
+
+.dt-marker {
+  position: absolute;
+  z-index: 3;
+  top: calc(48px * var(--u));
+  left: calc(64px * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--u));
+}
+
+.dt-marker b {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-marker span {
+  font-size: 13px;
+  color: var(--ink-50);
+}
+
+.mfg-v2.is-illumine .chapter--approach .dt-title {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 313.5px * var(--u));
+  top: calc(275px * var(--u));
+  width: calc(348px * var(--u));
+  margin: 0;
+  max-width: none;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(72px * var(--u));
+  line-height: calc(70px * var(--u));
+  letter-spacing: calc(-1.368px * var(--u));
+  text-wrap: wrap;
+}
+
+.dt-orb,
+.dt-stage {
+  position: absolute;
+}
+
+.dt-orb {
+  left: calc(623.61px * var(--u));
+  top: calc(416.64px * var(--u));
+  width: calc(481.94px * var(--u));
+  height: calc(481.94px * var(--u));
+}
+
+.dt-orb img {
+  position: absolute;
+  left: -16.74%;
+  top: -13.18%;
+  width: 133.48%;
+  height: 133.47%;
+  max-width: none;
+}
+
+.dt-track,
+.dt-shine,
+.dt-label {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 75.5%;
+  height: 75.5%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.dt-track {
+  box-sizing: border-box;
+  border: 1px solid rgba(246, 241, 234, 0.14);
+  border-radius: 50%;
+}
+
+.dt-shine {
+  z-index: 2;
+  border-radius: 50%;
+  padding: calc(1.5px * var(--u));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.dt-shine-bloom {
+  z-index: 1;
+  padding: calc(8px * var(--u));
+}
+
+.dt-shine-bloom .dt-shine-glow {
+  filter: blur(calc(5px * var(--u)));
+  opacity: 1;
+}
+
+.dt-shine-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform-origin: 0 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 6%,
+    #fff 12%,
+    #ff4d6a 18%,
+    rgba(255, 59, 92, 0.35) 26%,
+    transparent 34%
+  );
+  animation: dt-shine var(--lap) linear infinite;
+}
+
+.dt-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.dt-words {
+  color: #8d8d8d;
+  font-family: var(--display);
+  font-size: calc(16px * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes dt-shine {
+  0% {
+    transform: rotate(0deg) translate(-50%, -50%);
+  }
+  100% {
+    transform: rotate(360deg) translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-shine-glow,
+  .dt-pill {
+    animation: none;
+  }
+}
+
+.dt-stage {
+  display: flex;
+  z-index: 1;
+}
+
+.dt-stage--empathize {
+  left: calc(687px * var(--u));
+  top: calc(266px * var(--u));
+  flex-direction: column;
+  align-items: center;
+  gap: calc(56px * var(--u));
+  width: calc(340px * var(--u));
+}
+
+.dt-stage--define {
+  left: calc(1043px * var(--u));
+  top: calc(533.36px * var(--u));
+  align-items: flex-start;
+  gap: calc(25.269px * var(--u));
+  width: calc(520px * var(--u));
+}
+
+.dt-stage--ideate {
+  left: calc(1009px * var(--u));
+  top: calc(780px * var(--u));
+  align-items: flex-start;
+  gap: calc(27.895px * var(--u));
+  width: calc(520px * var(--u));
+}
+
+.dt-stage--prototype {
+  left: calc(242px * var(--u));
+  top: calc(773px * var(--u));
+  align-items: flex-start;
+  gap: calc(26.493px * var(--u));
+  width: calc(480px * var(--u));
+}
+
+.dt-stage--test {
+  left: calc(209px * var(--u));
+  top: calc(537px * var(--u));
+  align-items: flex-start;
+  gap: calc(28.468px * var(--u));
+  width: calc(500px * var(--u));
+}
+
+.dt-copy {
+  margin: 0;
+  color: var(--ink-70);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc(20px * var(--u));
+  line-height: 1.4;
+}
+
+.dt-stage--empathize .dt-copy {
+  width: calc(340px * var(--u));
+  text-align: center;
+}
+
+.dt-stage--define .dt-copy {
+  width: calc(360px * var(--u));
+}
+
+.dt-stage--ideate .dt-copy {
+  width: calc(340px * var(--u));
+}
+
+.dt-stage--prototype .dt-copy {
+  width: calc(280px * var(--u));
+  text-align: right;
+}
+
+.dt-stage--test .dt-copy {
+  width: calc(340px * var(--u));
+  text-align: right;
+}
+
+.dt-pill {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(61.9px * var(--u));
+  padding: calc(17.686px * var(--u)) calc(26.529px * var(--u));
+  border-radius: calc(22.992px * var(--u));
+  background: #fff;
+  color: #161311;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(17.686px * var(--u));
+  line-height: normal;
+  white-space: nowrap;
+  transform-origin: center;
+  animation: dt-breathe var(--lap) linear infinite;
+  animation-delay: var(--breath, 0s);
+}
+
+@keyframes dt-breathe {
+  0%,
+  3%,
+  40%,
+  100% {
+    transform: scale(1);
+    background-color: #fff;
+    color: #161311;
+  }
+  5% {
+    transform: scale(1.04);
+    background-color: var(--on);
+    color: #fff;
+  }
+  12%,
+  32% {
+    transform: scale(1);
+    background-color: var(--on);
+    color: #fff;
+  }
+}
+
+.dt-pill--empathize {
+  --breath: -3.11s;
+  width: calc(149.445px * var(--u));
+  --on: #ff244c;
+}
+
+.dt-pill--define {
+  --breath: -1.55s;
+  width: calc(111.421px * var(--u));
+  --on: #459bff;
+}
+
+.dt-pill--ideate {
+  --breath: -0.28s;
+  width: calc(140.146px * var(--u));
+  height: calc(61.503px * var(--u));
+  --on: #00c0cc;
+}
+
+.dt-pill--prototype {
+  --breath: 2.22s;
+  width: calc(166.36px * var(--u));
+  height: calc(61.503px * var(--u));
+  --on: #4bcb5f;
+}
+
+.dt-pill--test {
+  --breath: 3.4s;
+  width: calc(107.882px * var(--u));
+  height: calc(61.503px * var(--u));
+  --on: #ffac0c;
+}
+
+.dt-badge {
+  position: absolute;
+  width: calc(36.297px * var(--u));
+  height: calc(36.297px * var(--u));
+  pointer-events: none;
+}
+
+.dt-badge img {
+  position: absolute;
+  left: -222.22%;
+  top: -130.56%;
+  width: 544.44%;
+  height: 544.45%;
+  max-width: none;
+}
+
+.dt-num {
+  position: absolute;
+  color: #989898;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(20.165px * var(--u));
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.dt-pill--empathize .dt-badge {
+  left: calc(-10.08px * var(--u));
+  top: calc(-13.51px * var(--u));
+}
+
+.dt-pill--empathize .dt-num {
+  left: calc(7.03px * var(--u));
+  top: calc(-9.47px * var(--u));
+}
+
+.dt-pill--define .dt-badge {
+  left: calc(-9.23px * var(--u));
+  top: calc(-18.14px * var(--u));
+}
+
+.dt-pill--define .dt-num {
+  left: calc(7.86px * var(--u));
+  top: calc(-14.11px * var(--u));
+}
+
+.dt-pill--ideate .dt-badge {
+  left: 0;
+  top: calc(-17.15px * var(--u));
+}
+
+.dt-pill--ideate .dt-num {
+  left: calc(17.59px * var(--u));
+  top: calc(-13.11px * var(--u));
+}
+
+.dt-pill--prototype .dt-badge {
+  left: 0;
+  top: calc(-18.15px * var(--u));
+}
+
+.dt-pill--prototype .dt-num {
+  left: calc(17.08px * var(--u));
+  top: calc(-14.11px * var(--u));
+}
+
+.dt-pill--test .dt-badge {
+  left: calc(1.01px * var(--u));
+  top: calc(-20.16px * var(--u));
+}
+
+.dt-pill--test .dt-num {
+  left: calc(18.09px * var(--u));
+  top: calc(-16.12px * var(--u));
+}

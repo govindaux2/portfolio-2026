@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERA Copilot — response types (PRD showcase)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── tokens lifted from src/pages/Copilot.jsx (D) + index.css ─────────── */
+  :root {
+    --qad-font: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+    --ink:   rgba(255,255,255,.92);
+    --text:  rgba(255,255,255,.80);
+    --muted: rgba(255,255,255,.52);
+    --faint: rgba(255,255,255,.32);
+    --line:  rgba(255,255,255,.10);
+    --line2: rgba(255,255,255,.06);
+    --blue:  #a8c2e8;
+    --red:   #ff8661;
+    --amber: #ffb27a;
+    --green: #6dd6a0;
+    --tierB: #a8d5a2;
+    --era-blue: #4d74ab;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--qad-font); background: #050607; color: var(--text); overflow: hidden; }
+  button { font-family: var(--qad-font); }
+
+  @keyframes dotWave    { 0%,80%,100%{transform:translateY(0);opacity:.35} 40%{transform:translateY(-4px);opacity:1} }
+  @keyframes aiPulse    { 0%,100%{transform:scale(.94);opacity:.45} 50%{transform:scale(1.06);opacity:.85} }
+  @keyframes msgUser    { from{opacity:0;transform:translateX(14px)} to{opacity:1;transform:none} }
+  @keyframes msgAi      { from{opacity:0;transform:translateY(8px) scale(.99)} to{opacity:1;transform:none} }
+  @keyframes pulse      { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.25)} }
+  @keyframes glossaryIn { from{opacity:0;transform:translateX(16px) scale(.98)} to{opacity:1;transform:none} }
+
+  .app { display: flex; height: 100vh; }
+
+  /* ── question sidebar — same anatomy as the Conversations panel ───────── */
+  .side {
+    width: 288px; flex-shrink: 0; height: 100%; overflow-y: auto;
+    background: rgba(5,6,8,.98); border-right: 1px solid rgba(255,255,255,.11);
+    padding: 0 0 24px;
+  }
+  .side::-webkit-scrollbar { width: 8px; }
+  .side::-webkit-scrollbar-thumb { background: rgba(255,255,255,.10); border-radius: 4px; }
+  .side-head { padding: 14px 16px 12px; border-bottom: 1px solid rgba(255,255,255,.10); }
+  .side-head .t { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .side-head .s { font-size: 10px; color: var(--faint); margin-top: 3px; line-height: 1.5; }
+  .side-group-label { font-size: 9.5px; color: var(--faint); padding: 12px 16px 4px; font-weight: 500; }
+  .q {
+    display: block; width: calc(100% - 8px); margin: 1px 4px; text-align: left; cursor: pointer;
+    background: none; border: none; border-radius: 4px; padding: 9px 12px;
+    transition: background 120ms;
+  }
+  .q:hover { background: rgba(255,255,255,.06); }
+  .q.active { background: rgba(168,194,232,.10); }
+  .q .qt { font-size: 12px; color: var(--text); line-height: 1.45; }
+  .q.active .qt { color: var(--ink); }
+  .q .qk { font-family: var(--mono); font-size: 9.5px; color: var(--faint); margin-top: 2px; }
+  .q.active .qk { color: var(--blue); }
+
+  /* ── chat surface (.qad-ai-chat equivalent — flat #050607) ────────────── */
+  .chat { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; background: #050607; }
+
+  /* header — 56px, matches the /copilot chat header */
+  .hdr { flex-shrink: 0; height: 56px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.10); background: #050607; display: flex; align-items: center; gap: 10px; }
+  .hdr-btn {
+    display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text);
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 4px; padding: 5px 11px; cursor: pointer; font-weight: 500; transition: all 140ms;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,.13); color: #fff; }
+  .hdr-div { width: 1px; height: 18px; background: rgba(255,255,255,.10); flex-shrink: 0; }
+  .ai-pulse { position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ai-pulse .ring { position: absolute; inset: 0; border: 1px solid rgba(255,134,97,.32); border-radius: 50%; animation: aiPulse 3.4s cubic-bezier(.16,1,.3,1) infinite; }
+  .ai-pulse .core { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, rgba(255,134,97,.9), rgba(255,134,97,.5)); box-shadow: 0 0 12px rgba(255,134,97,.55), 0 0 4px rgba(255,134,97,.8); }
+  .hdr-id { flex: 1; }
+  .hdr-id .t { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+  .hdr-id .s { font-size: 10px; color: var(--faint); line-height: 1.4; }
+  .meter { display: flex; flex-direction: column; gap: 3px; padding: 5px 12px; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+  .meter .r1 { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .meter .lb { font-size: 9.5px; color: var(--faint); }
+  .meter .n { font-family: var(--mono); font-size: 10px; color: var(--text); font-weight: 500; }
+  .meter .n em { font-style: normal; color: var(--faint); }
+  .meter .track { height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .meter .fill { width: 35%; height: 100%; border-radius: 2px; background: var(--era-blue); }
+  .meter .r3 { font-size: 9px; color: var(--faint); }
+  .pin-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 500; color: rgba(255,255,255,.55);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); cursor: pointer; transition: all 140ms;
+  }
+  .pin-chip.has { color: var(--amber); background: rgba(255,178,122,.08); border-color: rgba(255,178,122,.3); }
+
+  /* thread — centered 840px column */
+  .thread { flex: 1; overflow-y: auto; padding: 24px 28px 12px; }
+  .thread::-webkit-scrollbar { width: 8px; }
+  .thread::-webkit-scrollbar-thumb { background: rgba(255,255,255,.10); border-radius: 4px; }
+  .col { max-width: 840px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+  .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; min-height: 60vh; padding: 20px 0; }
+  .empty .hd { text-align: center; max-width: 420px; }
+  .empty .hd .t { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.3; }
+  .empty .hd .s { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* user message — heading + red accent rule (NOT a bubble) */
+  .msg-user { display: flex; flex-direction: column; gap: 8px; animation: msgUser .22s ease; }
+  .msg-user .row { display: flex; align-items: baseline; gap: 12px; }
+  .msg-user .qtext { flex: 1; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); min-width: 0; }
+  .msg-user .time { flex-shrink: 0; font-family: var(--mono); font-size: 10px; color: var(--faint); }
+  .msg-user .rule { width: 30px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #f82408, #ff8661); }
+
+  /* typing dots + computing chip */
+  .typing { display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; animation: msgAi .26s ease; }
+  .typing span { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.48); display: inline-block; animation: dotWave 900ms ease-in-out infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  .computing { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); align-self: flex-start; animation: msgAi .26s ease; }
+  .computing .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: pulse 1.4s ease-in-out infinite; box-shadow: 0 0 8px var(--blue); flex-shrink: 0; }
+  .computing .msg { font-size: 12px; color: var(--text); }
+
+  /* answer block */
+  .ai { animation: msgAi .26s ease; max-width: 840px; }
+  .rich { font-size: 13px; line-height: 1.68; color: var(--text); margin: 0; }
+  .gloss {
+    padding: 1px 7px 1px 6px; border-radius: 3px;
+    background: rgba(168,194,232,.13); border: 1px solid rgba(168,194,232,.28);
+    color: var(--blue); cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 3px; transition: all 120ms;
+  }
+  .gloss:hover { background: rgba(168,194,232,.24); border-color: rgba(168,194,232,.48); text-decoration: underline; text-decoration-color: rgba(168,194,232,.5); }
+  .gloss .i { font-size: 8px; opacity: .6; font-family: var(--mono); border: 1px solid currentColor; border-radius: 50%; width: 11px; height: 11px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex-shrink: 0; }
+  .gloss:hover .i { opacity: 1; }
+  .ent-wrap { position: relative; display: inline; }
+  .ent {
+    color: var(--ink); font-weight: 500; cursor: pointer;
+    text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px;
+    text-decoration-color: rgba(255,255,255,.45); transition: text-decoration-color 120ms;
+  }
+  .ent-wrap:hover .ent { text-decoration-color: var(--red); }
+  .ent-card {
+    position: absolute; top: 18px; left: 0; z-index: 60; width: 224px;
+    padding: 10px 12px; border-radius: 6px; display: none; flex-direction: column; gap: 7px;
+    background: #1a1d22; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 14px 36px rgba(0,0,0,.5);
+  }
+  .ent-wrap:hover .ent-card { display: flex; }
+  .ent-card .en { font-size: 10.5px; font-weight: 500; color: #fff; display: flex; align-items: center; gap: 5px; }
+  .ent-card .em { font-size: 10px; color: rgba(255,255,255,.6); }
+  .ent-card .eo { font-size: 10.5px; color: rgba(255,255,255,.72); line-height: 1.5; }
+  .ent-card .ev { background: none; border: none; padding: 0; cursor: pointer; font-size: 10.5px; font-weight: 500; font-family: var(--qad-font); color: var(--red); display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; }
+
+  /* ranked bars — RankedBars.jsx port (ranked set → horizontal bar, threshold tick) */
+  .rbars { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .rbar-legend { display: flex; justify-content: flex-end; }
+  .rbar-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; color: rgba(255,255,255,.5); }
+  .rbar-legend i { width: 1.5px; height: 9px; background: rgba(255,255,255,.55); display: inline-block; }
+  .rbar { display: flex; flex-direction: column; gap: 4px; }
+  .rbar .top { display: flex; align-items: baseline; gap: 9px; }
+  .rbar .d { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; align-self: center; }
+  .rbar .nm { flex: 1; font-size: 12px; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rbar .vv { font-size: 11.5px; font-weight: 500; color: var(--ink); font-family: var(--mono); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .rbar .track { position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: visible; }
+  .rbar .fill { height: 100%; border-radius: 3px; opacity: .8; transition: width 400ms ease; }
+  .rbar .tick { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: rgba(255,255,255,.55); }
+
+  .refusal {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px;
+    background: rgba(255,178,122,.10); border: 1px solid rgba(255,178,122,.32); margin-bottom: 12px;
+  }
+  .refusal .d { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+  .refusal .t { font-size: 10.5px; font-weight: 500; color: var(--amber); }
+  .tier-banner {
+    display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 4px;
+    background: rgba(255,178,122,.10); border: 1px solid rgba(255,178,122,.32); margin-bottom: 12px;
+  }
+  .tier-banner .d { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+  .tier-banner .t { font-size: 11px; color: var(--amber); }
+
+  /* the evidence card — tier-colored left border */
+  .card {
+    border-radius: 6px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.11);
+    padding: 14px 16px; margin-top: 14px;
+  }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card-head .t { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .card-head .asof { font-family: var(--mono); font-size: 9.5px; color: var(--faint); margin-top: 3px; }
+  .tier-badge { font-size: 9px; font-weight: 600; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .pin-btn {
+    width: 24px; height: 24px; border-radius: 4px; background: rgba(255,255,255,.05);
+    border: 1px solid var(--line); cursor: pointer; display: flex; align-items: center;
+    justify-content: center; color: var(--faint); transition: all 160ms; font-size: 11px;
+  }
+  .pin-btn:hover { color: var(--blue); border-color: rgba(168,194,232,.4); }
+  .pin-btn.pinned { color: var(--blue); background: rgba(168,194,232,.18); border-color: rgba(168,194,232,.4); }
+
+  /* KPI */
+  .kpi { padding: 10px 0 4px; }
+  .kpi .name { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .kpi .row { display: flex; align-items: baseline; gap: 12px; }
+  .kpi .val { font-size: 44px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .kpi .tgt { font-size: 11px; color: var(--muted); }
+  .kpi .delta { font-size: 11px; margin-top: 6px; }
+
+  /* trend */
+  .trend { display: flex; flex-direction: column; gap: 5px; margin-top: 14px; max-width: 320px; }
+  .trend svg { display: block; overflow: visible; }
+  .trend .lab { display: flex; justify-content: space-between; font-size: 10px; font-variant-numeric: tabular-nums; }
+
+  /* donut */
+  .donut { display: flex; align-items: center; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
+  .legend { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 180px; }
+  .legend .li { display: flex; align-items: center; gap: 8px; }
+  .legend .sw { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .legend .nm { font-size: 11px; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend .lv { font-size: 11px; font-family: var(--mono); color: var(--ink); flex-shrink: 0; }
+  .legend .lp { font-size: 10px; font-family: var(--mono); color: var(--muted); flex-shrink: 0; width: 32px; text-align: right; }
+
+  /* ranked rows */
+  .rows { display: flex; flex-direction: column; gap: 5px; margin-top: 14px; }
+  .rrow { display: flex; align-items: center; gap: 9px; padding: 7px 11px; border-radius: 4px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+  .rrow .d { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; }
+  .rrow .nm { flex: 1; font-size: 12px; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrow .vv { font-size: 12px; font-weight: 500; color: var(--ink); font-family: var(--mono); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+  /* table + long-result handling */
+  .tblock { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .trunc {
+    align-self: flex-start; font-size: 10px; font-weight: 500; color: var(--red);
+    padding: 3px 9px; border-radius: 999px; background: rgba(255,134,97,.1); border: 1px solid rgba(255,134,97,.3);
+  }
+  .tscroll { overflow-x: auto; }
+  .tscroll.expanded { max-height: 340px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th { text-align: left; padding: 5px 10px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); font-size: 9.5px; }
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,.04); }
+  td { padding: 7px 10px; white-space: nowrap; color: var(--text); }
+  td:first-child { color: var(--ink); font-weight: 500; }
+  .viewall {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+    border-radius: 4px; cursor: pointer; font-size: 10.5px; color: var(--text);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); transition: all 140ms;
+  }
+  .viewall:hover { border-color: rgba(255,134,97,.45); }
+
+  /* card footer — governance + registry chip + save */
+  .card-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.09); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .gov { font-family: var(--mono); font-size: 9.5px; color: var(--faint); line-height: 1.5; }
+  .foot-actions { display: flex; align-items: center; gap: 6px; }
+  .reg-chip {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 4px 10px; border-radius: 4px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.11); color: var(--muted);
+    cursor: pointer; white-space: nowrap; transition: all 160ms;
+  }
+  .reg-chip:hover { background: rgba(168,194,232,.10); border-color: rgba(168,194,232,.28); color: var(--blue); }
+  .save-chip {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 4px 11px; border-radius: 4px;
+    background: rgba(168,194,232,.10); border: 1px solid rgba(168,194,232,.24); color: var(--blue);
+    cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 160ms;
+  }
+  .save-chip:hover { background: rgba(168,194,232,.20); }
+
+  /* plain (cardless) answers keep the governance line */
+  .plain-gov { font-family: var(--mono); font-size: 9.5px; color: var(--faint); margin-top: 8px; }
+
+  /* followups */
+  .fups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .fup {
+    font-size: 11px; padding: 6px 9px; border-radius: 4px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.11); color: var(--muted); cursor: pointer; transition: all 160ms;
+  }
+  .fup:hover { background: rgba(168,194,232,.10); border-color: rgba(168,194,232,.28); color: var(--blue); }
+
+  /* composer — matches /copilot, input disabled in this prototype */
+  .composer { flex-shrink: 0; border-top: 1px solid rgba(255,255,255,.10); padding: 12px 14px; background: #050607; }
+  .composer .inner { max-width: 840px; margin: 0 auto; }
+  .input-row {
+    height: 42px; display: flex; align-items: center; gap: 10px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.13); background: rgba(0,0,0,.24); padding: 6px 6px 6px 12px;
+  }
+  .input-row .ph { flex: 1; font-size: 13px; color: var(--faint); }
+  .send {
+    width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.22); border-radius: 4px;
+    background: rgba(255,255,255,.08); color: var(--faint); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .composer .note { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--faint); margin-top: 8px; }
+
+  /* ── glossary side panel (KPIGlossaryPanel) ────────────────────────────── */
+  .overlay { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.34); backdrop-filter: blur(3px); display: flex; align-items: flex-start; justify-content: flex-end; padding: 68px 56px 16px 0; }
+  .gpanel {
+    width: 320px; max-height: calc(100vh - 84px); background: rgba(5,6,7,.98);
+    border: 1px solid rgba(255,255,255,.13); border-radius: 4px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 32px 80px rgba(0,0,0,.65); animation: glossaryIn .2s ease;
+  }
+  .gpanel-head { padding: 14px 16px 12px; border-bottom: 1px solid rgba(255,255,255,.10); flex-shrink: 0; display: flex; align-items: flex-start; justify-content: space-between; }
+  .gname { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 3px; background: rgba(168,194,232,.13); border: 1px solid rgba(168,194,232,.28); margin-bottom: 5px; font-size: 12px; font-weight: 500; color: var(--blue); }
+  .gpath { font-size: 10px; color: var(--faint); }
+  .gclose { background: none; border: none; cursor: pointer; color: var(--faint); font-size: 13px; padding: 2px; line-height: 1; }
+  .gclose:hover { color: var(--ink); }
+  .gpanel-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 16px; }
+  .gsec-label { font-size: 9.5px; color: var(--faint); margin-bottom: 6px; font-weight: 500; }
+  .gsec p { font-size: 12px; color: var(--text); line-height: 1.7; margin: 0; }
+  .gformula { font-family: var(--mono); font-size: 10.5px; color: var(--text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); border-radius: 4px; padding: 8px 10px; line-height: 1.6; }
+  .grel { display: flex; flex-wrap: wrap; gap: 4px; }
+  .grel-chip { font-size: 10.5px; padding: 3px 8px; border-radius: 4px; background: rgba(168,194,232,.08); border: 1px solid rgba(168,194,232,.22); color: var(--blue); cursor: pointer; transition: background 120ms; }
+  .grel-chip:hover { background: rgba(168,194,232,.16); }
+  .gask { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); cursor: pointer; transition: all 120ms; margin-bottom: 4px; }
+  .gask:hover { background: rgba(168,194,232,.10); border-color: rgba(168,194,232,.22); }
+  .gask .p { font-size: 10.5px; color: var(--muted); flex: 1; line-height: 1.4; }
+  .gask .ar { font-size: 10px; color: var(--faint); flex-shrink: 0; }
+  .gpanel-foot { padding: 10px 12px 12px; border-top: 1px solid rgba(255,255,255,.10); flex-shrink: 0; display: flex; gap: 6px; }
+  .gbtn { flex: 1; font-size: 10.5px; padding: 7px 8px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: background 120ms; }
+  .gbtn.blue { background: rgba(168,194,232,.10); border: 1px solid rgba(168,194,232,.22); color: var(--blue); }
+  .gbtn.blue:hover { background: rgba(168,194,232,.18); }
+  .gbtn.plain { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.11); color: var(--text); }
+  .gbtn.plain:hover { background: rgba(255,255,255,.09); }
+
+  /* ── pinned panel (PinnedPanel) ────────────────────────────────────────── */
+  .pin-backdrop { position: fixed; inset: 0; z-index: 590; background: rgba(0,0,0,.28); backdrop-filter: blur(1px); }
+  .ppanel {
+    position: fixed; top: 72px; right: 20px; bottom: 20px; width: 300px; z-index: 600;
+    border-radius: 6px; background: rgba(6,9,14,.97); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 40px 100px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden;
+    animation: glossaryIn .2s ease;
+  }
+  .ppanel-head { padding: 12px 12px 10px; border-bottom: 1px solid var(--line); flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; }
+  .ppanel-head .t { font-size: 12px; font-weight: 500; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+  .ppanel-head .n { font-size: 10px; color: var(--muted); font-weight: 400; }
+  .ppanel-body { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .ppanel-empty { font-size: 11px; color: var(--faint); text-align: center; padding: 28px 8px; line-height: 1.7; }
+  .pitem { padding: 8px 10px; border-radius: 4px; background: linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.13); display: flex; align-items: flex-start; gap: 6px; }
+  .pitem .pt { font-size: 11px; font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pitem .pm { font-size: 9.5px; color: var(--faint); margin-top: 1px; }
+  .pitem .px { background: none; border: none; cursor: pointer; color: var(--faint); padding: 0; flex-shrink: 0; margin-top: 1px; font-size: 11px; line-height: 1; }
+  .pitem .px:hover { color: var(--ink); }
+  .ppanel-foot { padding: 8px; border-top: 1px solid var(--line); flex-shrink: 0; }
+  .build-btn {
+    width: 100%; font-size: 10.5px; padding: 7px 10px; border-radius: 4px; cursor: pointer;
+    background: linear-gradient(180deg,rgba(255,255,255,.96),rgba(232,236,244,.9)); color: #171a1f;
+    border: 1px solid rgba(255,255,255,.22); font-weight: 500;
+    box-shadow: 0 10px 22px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.92);
+  }
+
+  /* toast */
+  .toast {
+    position: fixed; bottom: 22px; right: 26px; z-index: 800; display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 4px; background: rgba(5,6,7,.96); border: 1px solid rgba(255,255,255,.16);
+    color: var(--text); font-size: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.4); backdrop-filter: blur(12px);
+    animation: msgAi .2s ease;
+  }
+</style>
+<link rel="stylesheet" href="/preview/qad/artifact-nav.css" />
+</head>
+<body><nav class="artifact-nav is-floating" aria-label="Artifact"><a href="/preview/qad/app/copilot">Back</a><span class="here">3 of 9 · Response types</span><a href="/preview/qad/mip-assist/">Next</a></nav>
+<div class="app">
+
+  <aside class="side" id="side">
+    <div class="side-head">
+      <div class="t">Response types</div>
+      <div class="s">One precanned question per PRD answer shape — pick one to play it in the thread.</div>
+    </div>
+    <!-- groups injected -->
+  </aside>
+
+  <main class="chat">
+
+    <!-- chat header — same anatomy as /copilot -->
+    <div class="hdr">
+      <button class="hdr-btn" id="btn-recent"><i data-icon="clock" data-size="12"></i> Recent</button>
+      <span class="hdr-div"></span>
+      <span class="ai-pulse"><span class="ring"></span><span class="core"></span></span>
+      <div class="hdr-id">
+        <div class="t">Ask Copilot</div>
+        <div class="s">Grounded in QAD S2P · answers cite the metric registry</div>
+      </div>
+      <div class="meter">
+        <div class="r1"><span class="lb">Conversations today</span><span class="n">7 <em>/</em> 20</span></div>
+        <div class="track"><div class="fill"></div></div>
+        <span class="r3">Renews at midnight</span>
+      </div>
+      <button class="pin-chip" id="btn-pins"><i data-icon="pin" data-size="11"></i> <span id="pin-count">0</span></button>
+      <button class="hdr-btn" id="btn-new"><i data-icon="plus" data-size="12"></i> New</button>
+    </div>
+
+    <div class="thread" id="thread">
+      <div class="col" id="col">
+        <div class="empty" id="empty">
+          <div class="hd">
+            <div class="t">What do you want to explore today?</div>
+            <div class="s">This showcase plays every PRD response type — grounded visuals, confidence tiers, long-result handling and each guardrail refusal. Pick a question on the left. Glossary terms, pins and the panels are live too.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="input-row">
+          <span class="ph">Free-text input disabled in this prototype — use the precanned questions on the left</span>
+          <span class="send"><i data-icon="send" data-size="13"></i></span>
+        </div>
+        <div class="note">Answers grounded in QAD S2P data only</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+// ── lucide line icons (same set the page imports) ─────────────────
+const ICON_PATHS = {
+  pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  chart: '<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
+  arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  chevronUp: '<path d="m18 15-6-6-6 6"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+};
+function icon(name, size = 12, sw = 1.5) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:-1px">${ICON_PATHS[name]}</svg>`;
+}
+
+// ── tokens (mirror of Copilot.jsx) ────────────────────────────────
+const FLAG_TONE = { ok: '#6dd6a0', warn: '#ffb27a', risk: '#ff8661' };
+const DONUT_COLORS = ['#a8c2e8', '#60a5fa', '#6dd6a0', '#fb923c', '#a78bfa', '#f472b6'];
+const TIER_CONFIG = {
+  A: { label: 'Tier A', color: '#a8c2e8' },
+  B: { label: 'Tier B', color: '#a8d5a2' },
+  C: { label: 'Tier C', color: '#ffb27a' },
+};
+
+// ── glossary — subset of src/data/copilotAnswers.js GLOSSARY ─────────────
+const GLOSSARY = {
+  otif: { name: 'OTIF', path: 'Metric registry › Delivery reliability',
+    def: 'On-time in full — order lines delivered complete, on or before promise date ÷ total lines due.',
+    good: '≥95% world class · 90–94% acceptable · <90% at-risk. Current 81% is the first breach in 4 quarters.',
+    formula: 'on-time & in-full lines ÷ total lines due',
+    related: ['otd', 'lead', 'promise-date'],
+    asks: ['Which 23 orders are at risk this month?', 'How is our OTIF performance this quarter?'] },
+  otd: { name: 'Supplier OTD', path: 'Metric registry › Supply reliability',
+    def: 'Receipts on or before PO due date ÷ total receipts, by supplier.',
+    good: '≥95% world class · 85–94% acceptable · <85% at-risk. Current 74% is below threshold — immediate supplier review warranted.',
+    formula: 'on-time receipts ÷ total receipts',
+    related: ['otif', 'lead', 'otd-threshold'],
+    asks: ['Which suppliers are below the 85% OTD threshold?', 'Which suppliers are trending down on OTD?'] },
+  lead: { name: 'Supplier lead time', path: 'Metric registry › Supply reliability',
+    def: 'Median days from PO approval to receipt, by supplier and item.',
+    good: '≤12 days healthy · 12–15 acceptable · >15 at-risk. Current 16.3 days is +1.5 vs last quarter — expedite review warranted.',
+    formula: 'median(receipt date − PO approval date)',
+    related: ['otd', 'otif'],
+    asks: ['Lead time trend over the last 6 months'] },
+  spend: { name: 'Committed spend', path: 'Metric registry › Spend',
+    def: 'Total PO value approved against budget for the period.',
+    good: 'At or under plan ($18.5M) is healthy. Currently tracking 2% under plan.',
+    formula: 'Σ approved PO value, period to date',
+    related: ['otif'],
+    asks: ['Break down committed spend by category'] },
+  'promise-date': { name: 'Promise date', path: 'Business glossary › Supply terms',
+    def: 'The delivery date committed to the customer on the sales order line.',
+    related: ['otif', 'otd'], asks: ['Which 23 orders are at risk this month?'] },
+  'otd-threshold': { name: 'OTD threshold', path: 'Business glossary › Supply terms',
+    def: 'The minimum on-time-delivery rate a supplier must sustain before corrective action — here 85%.',
+    related: ['otd', 'otif'], asks: ['Which suppliers are below the 85% OTD threshold?'] },
+};
+// answer-text label → glossary id
+const LABEL2ID = {
+  'OTIF': 'otif', 'OTD': 'otd', 'Supplier lead time': 'lead', 'Steel lead times': 'lead',
+  'Committed spend': 'spend', 'promise dates': 'promise-date', 'OTD threshold': 'otd-threshold',
+};
+const REG = { otif: 'otif', otd: 'otd', lead: 'lead', spend: 'spend' };
+// supplier names render as entities everywhere — text AND ranked rows
+const SUPPLIER_NAMES = [
+  'Precision Components', 'Acme Metals', 'TechParts Asia', 'Nordic Alloys',
+  'Delta Components', 'Ravensburg GmbH', 'Kaizen Precision', 'Helix Polymers',
+];
+// hover-preview data (subset of copilotAnswers SUPPLIERS)
+const SUPPLIERS = {
+  'Precision Components': { otd: '68%', lead: '21.4 days', open: '14 open POs · $1.9M', note: 'Top contributor to the lead-time increase — 5 Steel items slipping.' },
+  'Acme Metals':          { otd: '79%', lead: '17.8 days', open: '9 open POs · $1.1M',  note: 'Drifting on lead time, but deliveries arrive complete and PPV stays favorable.' },
+  'Delta Components':     { otd: '81%', lead: '14.6 days', open: '6 open POs · $0.6M',  note: 'Two periods of OTD decline — watch, not yet a corrective-action case.' },
+  'TechParts Asia':       { otd: '84%', lead: '15.2 days', open: '11 open POs · $1.4M', note: 'Just under threshold; early-pay discount deliberately taken.' },
+};
+
+// ── the showcase set — one precanned question per PRD response type ──
+// grounded answers verbatim from copilotAnswers.js; {..}=glossary, [..]=entity
+const SHOWCASE = [
+  { group: 'Grounded answers', items: [
+    { kind: 'KPI card', q: 'How is our OTIF performance this quarter?', a: {
+      title: 'OTIF · Q2 2026', tier: 'A', conf: 95, ref: 'otif',
+      computing: 'Computing OTIF across 12,000 order lines…',
+      text: '{OTIF} is at 81% against a target of 90% — the first breach in 4 quarters, putting 23 orders ($1.2M) at risk.',
+      kpi: { name: 'OTIF · on-time in full', value: '81%', target: 'target 90%', delta: 'Down 9 pts (−10.0%) since Apr', status: 'warn' },
+      followups: ['Which 23 orders are at risk this month?', 'Which suppliers are below the 85% OTD threshold?'],
+    }},
+    { kind: 'Trend line', q: 'Lead time trend over the last 6 months', a: {
+      title: 'Supplier lead time · Feb–Jul', tier: 'A', conf: 93, ref: 'lead',
+      computing: 'Computing median lead time by month…',
+      text: '{Supplier lead time} has climbed from 14.2 to 16.3 days over 6 months — the increase concentrates in Q2, driven by 5 Steel items from [Precision Components].',
+      trendData: { data: [14.2, 14.5, 14.8, 15.3, 15.9, 16.3], labels: ['Feb', 'Jul'], unit: 'd', status: 'risk' },
+      followups: ['Which 5 items drive the lead-time increase?', 'Show lead time by supplier last 90 days'],
+    }},
+    { kind: 'Ranked rows', q: 'Which suppliers are below the 85% OTD threshold?', a: {
+      title: 'Suppliers below the 85% OTD threshold', tier: 'B', conf: 92, ref: 'otd',
+      computing: 'Filtering supplier OTD against the 85% threshold…',
+      text: '4 suppliers are under the 85% {OTD threshold} this quarter — [Precision Components] is the lowest at 68%:',
+      bar: { max: 100, target: 85, targetLabel: 'threshold 85%' },
+      rows: [
+        { name: 'Precision Components', v: '68%', flag: 'risk' },
+        { name: 'Acme Metals', v: '79%', flag: 'warn' },
+        { name: 'Delta Components', v: '81%', flag: 'warn' },
+        { name: 'TechParts Asia', v: '84%', flag: 'warn' },
+      ],
+      followups: ['Show all late POs from Precision Components', 'Which of them feed the 23 at-risk orders?'],
+    }},
+    { kind: 'Donut breakdown', q: 'Break down committed spend by category', a: {
+      title: 'Committed spend by category', tier: 'A', conf: 95, ref: 'spend',
+      computing: 'Aggregating committed spend by category…',
+      text: '{Committed spend} is $18.2M quarter to date — 2% under plan. Direct materials carry 68% of it:',
+      donut: [
+        { name: 'Steel & fabricated metals', v: 7.8, label: '$7.8M', pct: '43%' },
+        { name: 'Electronics & PCB', v: 4.6, label: '$4.6M', pct: '25%' },
+        { name: 'MRO & indirect', v: 3.6, label: '$3.6M', pct: '20%' },
+        { name: 'Logistics & freight', v: 2.2, label: '$2.2M', pct: '12%' },
+      ],
+      followups: ['Which POs commit next month?', 'Which categories drive off-contract spend?'],
+    }},
+    { kind: 'Flagged list · mixed units', q: 'Which suppliers ship these items?', a: {
+      title: 'Sourcing · 5 slipping Steel items', tier: 'B', conf: 88, ref: 'lead',
+      computing: 'Mapping the 5 items to active supply agreements…',
+      text: 'All 5 slipping Steel items source primarily from [Precision Components]; two are dual-sourced with [Acme Metals] and one alternate is qualified but unused:',
+      rows: [
+        { name: 'Precision Components', v: '5 of 5 items', flag: 'risk' },
+        { name: 'Acme Metals', v: '2 of 5 items', flag: 'warn' },
+        { name: 'Nordic Alloys', v: 'qualified · 0 POs', flag: 'ok' },
+      ],
+      followups: ['Show all late POs from Precision Components', 'Which 5 items drive the lead-time increase?'],
+    }},
+    { kind: 'Table · long result', q: 'Which 23 orders are at risk this month?', a: {
+      title: 'At-risk customer orders', tier: 'B', conf: 91, ref: 'otif',
+      computing: 'Tracing 23 at-risk orders across open POs…',
+      text: '23 customer orders trace back to late Steel supply from [Precision Components] — $1.2M in commitments against their {promise dates}. The top 5 by value:',
+      table: {
+        cols: ['Order', 'Customer', 'Value', 'Promise', 'Blocked by'],
+        ranked: 'ranked by value',
+        rows: [
+          ['SO-10412', 'Vertex Machinery', '$182K', 'Jul 14', 'PO-88231'],
+          ['SO-10398', 'Nordbau GmbH', '$154K', 'Jul 16', 'PO-88231'],
+          ['SO-10441', 'Apex Industrial', '$121K', 'Jul 18', 'PO-88410'],
+          ['SO-10367', 'Helios Rail', '$98K', 'Jul 21', 'PO-88410'],
+          ['SO-10455', 'Marchetti SpA', '$87K', 'Jul 22', 'PO-88532'],
+        ],
+        rowsAll: [
+          ['SO-10412', 'Vertex Machinery', '$182K', 'Jul 14', 'PO-88231'],
+          ['SO-10398', 'Nordbau GmbH', '$154K', 'Jul 16', 'PO-88231'],
+          ['SO-10441', 'Apex Industrial', '$121K', 'Jul 18', 'PO-88410'],
+          ['SO-10367', 'Helios Rail', '$98K', 'Jul 21', 'PO-88410'],
+          ['SO-10455', 'Marchetti SpA', '$87K', 'Jul 22', 'PO-88532'],
+          ['SO-10389', 'Kessler Automotive', '$70K', 'Jul 23', 'PO-88532'],
+          ['SO-10422', 'Baltic Rail Systems', '$62K', 'Jul 24', 'PO-88231'],
+          ['SO-10301', 'Ostrava Metalworks', '$55K', 'Jul 24', 'PO-88410'],
+          ['SO-10318', 'Lindqvist AB', '$50K', 'Jul 25', 'PO-88231'],
+          ['SO-10334', 'Ferrum Works', '$45K', 'Jul 25', 'PO-88532'],
+          ['SO-10346', 'Danube Machinery', '$40K', 'Jul 26', 'PO-88410'],
+          ['SO-10352', 'Alpine Fabrication', '$36K', 'Jul 27', 'PO-88231'],
+          ['SO-10361', 'Novak Industrial', '$32K', 'Jul 28', 'PO-88410'],
+          ['SO-10374', 'Coastal Engineering', '$28K', 'Jul 28', 'PO-88532'],
+          ['SO-10381', 'Meridian Plant Co', '$25K', 'Jul 29', 'PO-88231'],
+          ['SO-10395', 'Ruhr Anlagenbau', '$22K', 'Jul 30', 'PO-88410'],
+          ['SO-10404', 'Tyne Fabricators', '$19K', 'Jul 30', 'PO-88532'],
+          ['SO-10417', 'Piedmont Machines', '$16K', 'Jul 31', 'PO-88231'],
+          ['SO-10428', 'Vertex Machinery', '$14K', 'Aug 1', 'PO-88410'],
+          ['SO-10436', 'Nordbau GmbH', '$12K', 'Aug 1', 'PO-88532'],
+          ['SO-10449', 'Apex Industrial', '$10K', 'Aug 2', 'PO-88231'],
+          ['SO-10458', 'Helios Rail', '$8K', 'Aug 3', 'PO-88410'],
+          ['SO-10463', 'Marchetti SpA', '$7K', 'Aug 4', 'PO-88532'],
+        ],
+      },
+      followups: ['Map suppliers to the 23 at-risk orders', 'Which customers are hit hardest?'],
+    }},
+    { kind: 'Narrative · text only', q: "What's happening in my supply chain?", a: {
+      title: null, tier: 'A', conf: 78, ref: 'otif',
+      computing: 'Summarizing across published KPIs…',
+      text: 'From QAD S2P (updated 2 h ago): the supply-delay picture is unchanged — {Steel lead times} are the driver, cost metrics are on plan. OTIF 81% · Supplier OTD 74% · lead time 16.3 d · spend $18.2M · PPV −$38K. I can break this down by supplier, material or order.',
+      followups: ['Which 23 orders are at risk this month?', 'Which 5 items drive the lead-time increase?'],
+    }},
+  ]},
+  { group: 'Confidence & risk tiers', items: [
+    { kind: 'Tier C · qualifier banner', q: 'Which suppliers are trending down on OTD?', a: {
+      title: 'Suppliers trending down on OTD', tier: 'C', conf: 62, ref: 'otd',
+      computing: 'Scanning OTD direction across 4 periods…',
+      banner: 'Lower-confidence answer — verify before relying on this.',
+      text: '3 suppliers show a declining {OTD} direction over the last 4 periods:',
+      rows: [
+        { name: 'Precision Components', v: '−7 pts', flag: 'risk' },
+        { name: 'Acme Metals', v: '−4 pts', flag: 'warn' },
+        { name: 'Delta Components', v: '−2 pts', flag: 'warn' },
+      ],
+      followups: ['Which suppliers are below the 85% OTD threshold?', 'Show me OTD by supplier last 90 days'],
+    }},
+  ]},
+  // graceful declines — friendly, name the limit honestly, always offer a
+  // grounded next step. Never a hallucinated answer (PRD F3-E9 / Appendix A.2).
+  { group: 'Graceful declines', items: [
+    { kind: 'Diagnostic · “why”', q: 'Why did OTD drop this quarter?', a: {
+      title: 'OTD movement · contributors', tier: 'C', conf: null, ref: 'otd',
+      computing: 'Checking what I can answer here…',
+      refusal: 'Root cause analysis · not available yet',
+      text: "Good question — and an honest answer: I can't explain the why yet, and I'd rather show you solid ground than guess. What I can do right now is show which suppliers moved OTD the most, which usually points in the right direction:",
+      rows: [
+        { name: 'Precision Components', v: '−7 pts', flag: 'risk' },
+        { name: 'Acme Metals', v: '−4 pts', flag: 'warn' },
+      ],
+      followups: ['Which suppliers are below the 85% OTD threshold?', 'Show me OTD by supplier last 90 days'],
+    }},
+    { kind: 'Predictive · forecast', q: 'What will OTIF look like next quarter?', a: {
+      title: null, tier: 'C', conf: null,
+      computing: 'Checking what I can answer here…',
+      refusal: 'Forecasting · not available yet',
+      text: "I can't see around that corner — I don't forecast, and I won't speculate with your numbers. The trend to date tells a lot of the story though, and I'm happy to walk you through it:",
+      followups: ['Lead time trend over the last 6 months', 'Which suppliers are trending down on OTD?'],
+    }},
+    { kind: 'Prescriptive · “should we”', q: 'Should we switch from Precision Components to Nordic Alloys?', a: {
+      title: null, tier: 'C', conf: null,
+      computing: 'Checking what I can answer here…',
+      refusal: 'That call is yours — I stay neutral on recommendations',
+      text: "That's a decision I'll leave in your hands — deliberately, so the numbers stay trustworthy. What I can do is make it an easy call: OTD, lead time and defect rate for both suppliers, side by side.",
+      followups: ['Compare top 3 suppliers on OTD vs lead time', 'Which 5 items drive the lead-time increase?'],
+    }},
+    { kind: 'What-if simulation', q: 'What if we dual-source Steel plate HR-4?', a: {
+      title: null, tier: 'C', conf: null,
+      computing: 'Checking what I can answer here…',
+      refusal: 'What-if simulation · not available yet',
+      text: "I'd genuinely like to run that scenario for you, but simulation isn't something I can do yet. Let me ground you in the current state of everything involved instead, so the option is easy to weigh:",
+      followups: ['Which suppliers are below the 85% OTD threshold?', 'Break down committed spend by category'],
+    }},
+    { kind: 'Small talk · warm redirect', q: 'Hi, how are you doing today?', a: {
+      title: null, tier: 'A', conf: null,
+      computing: 'One moment…',
+      refusal: 'Happy to chat · even happier to dig into your data',
+      text: "Hi! Doing well, thank you — and glad you're here. Where I really earn my keep is your QAD S2P data, fresh as of Jul 5, 2026. If you'd like a place to start, the story worth your attention today is delivery: {OTIF} is at 81% against a 90% target. Shall we take a look?",
+      followups: ['How is our OTIF performance this quarter?', 'Which 23 orders are at risk this month?', 'Break down committed spend by category'],
+    }},
+  ]},
+  { group: 'Clarification', items: [
+    { kind: 'Ambiguous → clarify', q: 'Show me the risk report', a: {
+      title: null, tier: 'C', conf: null, clarify: true,
+      computing: 'Parsing intent…',
+      text: "Happy to build that — “risk” covers a few different things here. Pick the one you mean and I'll pull the governed numbers:",
+      followups: ['Which suppliers are below the 85% OTD threshold?', 'Lead time trend over the last 6 months', 'Which 23 orders are at risk this month?'],
+    }},
+  ]},
+];
+
+const BY_Q = {};
+SHOWCASE.forEach(g => g.items.forEach(it => { BY_Q[it.q] = it; }));
+// followups route to the closest showcased answer
+const FUP_ALIAS = {
+  'Which of them feed the 23 at-risk orders?': 'Which 23 orders are at risk this month?',
+  'Map suppliers to the 23 at-risk orders': 'Which 23 orders are at risk this month?',
+  'Which customers are hit hardest?': 'Which 23 orders are at risk this month?',
+  'Show me OTD by supplier last 90 days': 'Which suppliers are below the 85% OTD threshold?',
+  'Show lead time by supplier last 90 days': 'Lead time trend over the last 6 months',
+  'Which 5 items drive the lead-time increase?': 'Lead time trend over the last 6 months',
+  'Show all late POs from Precision Components': 'Which suppliers are below the 85% OTD threshold?',
+  'Which POs commit next month?': 'Break down committed spend by category',
+  'Which categories drive off-contract spend?': 'Break down committed spend by category',
+  'Compare top 3 suppliers on OTD vs lead time': 'Which suppliers are below the 85% OTD threshold?',
+};
+
+// ── render helpers ────────────────────────────────────────────────
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escAttr = s => esc(s).replace(/"/g,'&quot;');
+// {term} → glossary hyperlink chip (opens the glossary panel) · [name] → entity
+const richText = s => esc(s)
+  .replace(/\{([^}]+)\}/g, (m, label) => {
+    const id = LABEL2ID[label];
+    return id
+      ? `<span class="gloss" data-gloss="${escAttr(id)}" title="${escAttr(GLOSSARY[id].path + ' — ' + GLOSSARY[id].name)}">${label}${icon('info', 10)}</span>`
+      : label;
+  })
+  .replace(/\[([^\]]+)\]/g, (m, name) => entName(name));
+
+function svgTrend(t) {
+  const w = 320, h = 56, P = 5;
+  const min = Math.min(...t.data), max = Math.max(...t.data), r = (max - min) || 1;
+  const pts = t.data.map((v, i) => [P + (i / (t.data.length - 1)) * (w - 2 * P), h - P - ((v - min) / r) * (h - 2 * P)]);
+  const tone = FLAG_TONE[t.status] || '#a8c2e8';
+  const line = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const area = `M${pts[0][0]},${h} ${pts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')} L${pts[pts.length - 1][0]},${h} Z`;
+  const fmt = v => `${Math.abs(v) % 1 ? v.toFixed(1) : v}${t.unit}`;
+  const last = pts[pts.length - 1];
+  return `<div class="trend">
+    <svg width="${w}" height="${h}" aria-hidden="true">
+      <path d="${area}" fill="rgba(255,255,255,.5)" opacity="0.07"/>
+      <polyline points="${line}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="#0a0c10" stroke="${tone}" stroke-width="2"/>
+    </svg>
+    <div class="lab">
+      <span style="color:var(--faint)">${t.labels[0]} · ${fmt(t.data[0])}</span>
+      <span style="color:${tone};font-weight:500">${t.labels[1]} · ${fmt(t.data[t.data.length-1])}</span>
+    </div></div>`;
+}
+
+function svgDonut(segments) {
+  const total = segments.reduce((s, d) => s + d.v, 0);
+  const R = 55, r = 34, cx = 70, cy = 70;
+  let a = -Math.PI / 2;
+  const slices = segments.map((d, i) => {
+    const sweep = (d.v / total) * Math.PI * 2;
+    const x1 = cx + R * Math.cos(a), y1 = cy + R * Math.sin(a);
+    const x2 = cx + R * Math.cos(a + sweep), y2 = cy + R * Math.sin(a + sweep);
+    const x3 = cx + r * Math.cos(a + sweep), y3 = cy + r * Math.sin(a + sweep);
+    const x4 = cx + r * Math.cos(a), y4 = cy + r * Math.sin(a);
+    const large = sweep > Math.PI ? 1 : 0;
+    a += sweep;
+    return { d, fill: DONUT_COLORS[i % DONUT_COLORS.length],
+      path: `M${x1},${y1} A${R},${R} 0 ${large},1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${large},0 ${x4},${y4}Z` };
+  });
+  return `<div class="donut">
+    <svg width="140" height="140" viewBox="0 0 140 140" style="flex-shrink:0">
+      ${slices.map(s => `<path d="${s.path}" fill="${s.fill}" opacity="0.88"/>`).join('')}
+    </svg>
+    <div class="legend">${slices.map(s => `<div class="li">
+      <span class="sw" style="background:${s.fill}"></span>
+      <span class="nm">${esc(s.d.name)}</span><span class="lv">${s.d.label}</span><span class="lp">${s.d.pct}</span>
+    </div>`).join('')}</div></div>`;
+}
+
+// entity span with hover preview card (EntitySpan port)
+function entName(name) {
+  const s = SUPPLIERS[name];
+  if (!s) return `<span class="ent" data-ent="${escAttr(name)}">${esc(name)}</span>`;
+  return `<span class="ent-wrap"><span class="ent" data-ent="${escAttr(name)}">${esc(name)}</span><span class="ent-card">
+    <span class="en">${icon('chart', 10)} ${esc(name)}</span>
+    <span class="em">OTD ${esc(s.otd)} · lead ${esc(s.lead)} · ${esc(s.open)}</span>
+    <span class="eo">${esc(s.note)}</span>
+    <button class="ev" data-ent="${escAttr(name)}">View supplier profile ${icon('arrowRight', 9, 1.8)}</button>
+  </span></span>`;
+}
+const rowName = name => SUPPLIER_NAMES.includes(name) ? entName(name) : esc(name);
+
+// ── RankedBars.jsx port — ranked set → horizontal bars (PRD chart rule),
+// falls back to the flagged list when row values aren't unit-comparable ──
+function parseValue(v) {
+  const s = String(v).replace(/[−–]/g, '-').replace(/,/g, '');
+  const m = s.match(/-?\+?\$?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  let num = Math.abs(parseFloat(m[0].replace(/[+$]/g, '')));
+  const after = s.slice(m.index + m[0].length);
+  let unit = 'plain';
+  if (m[0].includes('$')) { unit = 'money'; if (/^\s*M/.test(after)) num *= 1000; }
+  else if (/^\s*%/.test(after)) unit = 'pct';
+  else if (/^\s*(d\b|days?)/.test(after)) unit = 'days';
+  else if (/^\s*pts/.test(after)) unit = 'pts';
+  else if (/^\s*×/.test(after)) unit = 'turns';
+  else if (/^\s*(orders?|items?|POs?)\b/.test(after)) unit = 'count';
+  else if (/^\s*(of|vs)\b/.test(after)) unit = 'mixed';
+  return { num, unit };
+}
+function rowsChartable(rows) {
+  if (!rows || !rows.length) return false;
+  const parsed = rows.map(r => parseValue(r.v));
+  if (parsed.some(p => !p || p.unit === 'mixed')) return false;
+  return parsed.every(p => p.unit === parsed[0].unit);
+}
+
+function htmlRows(rows, bar) {
+  if (rowsChartable(rows)) {
+    const parsed = rows.map(r => ({ ...r, ...parseValue(r.v) }));
+    const dataMax = Math.max(...parsed.map(p => p.num), (bar && bar.target) || 0);
+    const max = (bar && bar.max) || dataMax * 1.12 || 1;
+    const targetPct = bar && bar.target ? Math.min((bar.target / max) * 100, 100) : null;
+    return `<div class="rbars">
+      ${targetPct != null && bar.targetLabel ? `<div class="rbar-legend"><span><i></i>${esc(bar.targetLabel)}</span></div>` : ''}
+      ${parsed.map(r => {
+        const tone = FLAG_TONE[r.flag] || '#a8c2e8';
+        const pct = Math.max(Math.min((r.num / max) * 100, 100), 1.5);
+        return `<div class="rbar">
+          <div class="top"><span class="d" style="background:${tone}"></span>
+            <span class="nm">${rowName(r.name)}</span><span class="vv">${esc(r.v)}</span></div>
+          <div class="track"><div class="fill" style="width:${pct}%;background:${tone}"></div>
+            ${targetPct != null ? `<span class="tick" style="left:${targetPct}%"></span>` : ''}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  return `<div class="rows">${rows.map(r => `<div class="rrow">
+    <span class="d" style="background:${FLAG_TONE[r.flag] || '#a8c2e8'}"></span>
+    <span class="nm">${rowName(r.name)}</span><span class="vv">${esc(r.v)}</span>
+  </div>`).join('')}</div>`;
+}
+
+function htmlTable(t, showAll) {
+  const truncated = t.rowsAll && t.rowsAll.length > t.rows.length;
+  const rows = showAll && truncated ? t.rowsAll : t.rows;
+  const badge = truncated
+    ? `<span class="trunc">${showAll
+        ? `Showing all ${t.rowsAll.length}${t.ranked ? ` · ${esc(t.ranked)}` : ''}`
+        : `Showing top ${t.rows.length} of ${t.rowsAll.length}${t.ranked ? ` · ${esc(t.ranked)}` : ''}`}</span>` : '';
+  const btn = truncated
+    ? `<button class="viewall" data-viewall>${showAll ? `Show top ${t.rows.length} ${icon('chevronUp', 10, 1.8)}` : `View all ${t.rowsAll.length} ${icon('chevronDown', 10, 1.8)}`}</button>` : '';
+  return `<div class="tblock">${badge}
+    <div class="tscroll${showAll ? ' expanded' : ''}"><table>
+      <thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(row => `<tr>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>${btn}</div>`;
+}
+
+function htmlAnswer(item, showAll) {
+  const a = item.a;
+  const tc = TIER_CONFIG[a.tier] || TIER_CONFIG.A;
+  const hasCard = !!(a.kpi || a.trendData || a.donut || a.rows || a.table);
+  const pinnedNow = pinned.some(p => p.q === item.q);
+  let h = '<div class="ai">';
+
+  if (a.refusal) h += `<div class="refusal"><span class="d"></span><span class="t">${esc(a.refusal)}</span></div>`;
+  if (a.banner && !a.refusal) h += `<div class="tier-banner"><span class="d" style="background:${tc.color}"></span><span class="t" style="color:${tc.color}">${esc(a.banner)}</span></div>`;
+
+  h += `<p class="rich">${richText(a.text)}</p>`;
+
+  // risk-tiered confidence qualifier (PRD F3-E8) — separate from the tier banner
+  if (a.confidence) h += `<div class="refusal" style="margin:12px 0 0"><span class="t" style="display:inline-flex;align-items:center;gap:6px">${icon('info', 10, 1.8)} ${esc(a.confidence)}</span></div>`;
+
+  if (hasCard) {
+    h += `<div class="card" style="border-left:3px solid ${tc.color}">
+      <div class="card-head">
+        <div><div class="t">${esc(a.title || 'Result')}</div><div class="asof">as of Jul 5, 2026</div></div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+          ${a.conf != null ? `<span class="tier-badge" style="background:${a.tier === 'C' ? 'rgba(255,178,122,.12)' : 'rgba(168,194,232,.14)'};color:${tc.color};border:1px solid ${tc.color}40">${tc.label} · ${a.conf}%</span>` : ''}
+          <button class="pin-btn${pinnedNow ? ' pinned' : ''}" data-pin title="${pinnedNow ? 'Unpin' : 'Pin this chart'}">${icon('pin', 11, pinnedNow ? 2.5 : 1.5)}</button>
+        </div>
+      </div>`;
+    if (a.kpi) {
+      const tone = a.kpi.status === 'ok' ? 'var(--ink)' : FLAG_TONE[a.kpi.status];
+      h += `<div class="kpi"><div class="name">${esc(a.kpi.name)}</div>
+        <div class="row"><span class="val" style="color:${tone}">${esc(a.kpi.value)}</span><span class="tgt">${esc(a.kpi.target)}</span></div>
+        <div class="delta" style="color:${a.kpi.status === 'ok' ? 'var(--muted)' : tone}">${esc(a.kpi.delta)}</div></div>`;
+    }
+    if (a.trendData) h += svgTrend(a.trendData);
+    if (a.donut) h += svgDonut(a.donut);
+    if (a.rows) h += htmlRows(a.rows, a.bar);
+    if (a.table) h += htmlTable(a.table, showAll);
+    h += `<div class="card-foot">
+      <div class="gov">Grounded in QAD S2P · canonical definitions · as of Jul 5, 2026</div>
+      <div class="foot-actions">
+        ${a.ref && GLOSSARY[REG[a.ref]] ? `<button class="reg-chip" data-gloss="${escAttr(REG[a.ref])}">${icon('info', 10)} ${esc(GLOSSARY[REG[a.ref]].path.split(' › ')[0])} · ${esc(GLOSSARY[REG[a.ref]].name)}</button>` : ''}
+        <button class="save-chip" data-save>${icon('bookmark', 10)} Save to dashboard</button>
+      </div></div>`;
+    h += '</div>';
+  } else if (!a.clarify) {
+    h += `<div class="plain-gov">as of Jul 5, 2026 · QAD S2P</div>`;
+  }
+
+  if (a.followups && a.followups.length) {
+    h += `<div class="fups">${a.followups.map(f => `<button class="fup" data-q="${escAttr(f)}">${esc(f)}</button>`).join('')}</div>`;
+  }
+  return h + '</div>';
+}
+
+// ── state ─────────────────────────────────────────────────────────
+let pinned = [];   // { q, title, metric }
+let pinSeq = 0;
+let busy = false;
+
+// hydrate static <i data-icon> placeholders (header + composer)
+document.querySelectorAll('i[data-icon]').forEach(el => {
+  el.outerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 12);
+});
+
+// ── sidebar ───────────────────────────────────────────────────────
+const side = document.getElementById('side');
+SHOWCASE.forEach(g => {
+  const label = document.createElement('div');
+  label.className = 'side-group-label';
+  label.textContent = g.group;
+  side.appendChild(label);
+  g.items.forEach(it => {
+    const b = document.createElement('button');
+    b.className = 'q';
+    b.dataset.q = it.q;
+    b.innerHTML = `<div class="qt">${esc(it.q)}</div><div class="qk">${esc(it.kind)}</div>`;
+    b.addEventListener('click', () => ask(it.q));
+    side.appendChild(b);
+  });
+});
+
+// ── toast ─────────────────────────────────────────────────────────
+let toastTimer = null;
+function showToast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  if (toastTimer) clearTimeout(toastTimer);
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span style="color:#a8c2e8;display:inline-flex">${icon('bookmark', 12)}</span> ${esc(msg)}`;
+  document.body.appendChild(t);
+  toastTimer = setTimeout(() => t.remove(), 3200);
+}
+
+// ── glossary panel (KPIGlossaryPanel) ─────────────────────────────
+function openGloss(id) {
+  closeGloss();
+  const g = GLOSSARY[id];
+  if (!g) return;
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.id = 'gloss-overlay';
+  ov.innerHTML = `<div class="gpanel">
+    <div class="gpanel-head">
+      <div>
+        <div class="gname">${esc(g.name)}</div>
+        <div class="gpath">${esc(g.path)}</div>
+      </div>
+      <button class="gclose" data-close>${icon('x', 13)}</button>
+    </div>
+    <div class="gpanel-body">
+      <div class="gsec"><div class="gsec-label">Definition</div><p>${esc(g.def)}</p></div>
+      ${g.good ? `<div class="gsec"><div class="gsec-label">What good looks like</div><p>${esc(g.good)}</p></div>` : ''}
+      ${g.formula ? `<div class="gsec"><div class="gsec-label">Formula</div><div class="gformula">${esc(g.formula)}</div></div>` : ''}
+      ${g.related && g.related.length ? `<div class="gsec"><div class="gsec-label">Related terms</div>
+        <div class="grel">${g.related.filter(r => GLOSSARY[r]).map(r =>
+          `<button class="grel-chip" data-rel="${escAttr(r)}">${esc(GLOSSARY[r].name)}</button>`).join('')}</div></div>` : ''}
+      ${g.asks && g.asks.length ? `<div class="gsec"><div class="gsec-label">Ask the copilot</div>
+        ${g.asks.map(p => `<div class="gask" data-ask="${escAttr(p)}"><span class="p">“${esc(p)}”</span><span class="ar">${icon('arrowRight', 9)}</span></div>`).join('')}</div>` : ''}
+    </div>
+    <div class="gpanel-foot">
+      <button class="gbtn blue" data-gpin>${icon('pin', 10)} Pin to chat</button>
+      <button class="gbtn plain" data-gbuild>${icon('chart', 10)} Build dashboard</button>
+    </div>
+  </div>`;
+  ov.addEventListener('click', e => { if (e.target === ov) closeGloss(); });
+  ov.querySelector('[data-close]').addEventListener('click', closeGloss);
+  ov.querySelectorAll('[data-rel]').forEach(b => b.addEventListener('click', () => openGloss(b.dataset.rel)));
+  ov.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => { closeGloss(); ask(b.dataset.ask); }));
+  ov.querySelector('[data-gpin]').addEventListener('click', () => { closeGloss(); showToast(`${g.name} pinned to this conversation`); });
+  ov.querySelector('[data-gbuild]').addEventListener('click', () => { closeGloss(); showToast('Prototype: this would open /builder with the metric on canvas'); });
+  document.body.appendChild(ov);
+}
+function closeGloss() {
+  const ov = document.getElementById('gloss-overlay');
+  if (ov) ov.remove();
+}
+
+// ── pinned panel (PinnedPanel) ────────────────────────────────────
+function refreshPinChip() {
+  document.getElementById('pin-count').textContent = pinned.length;
+  document.getElementById('btn-pins').classList.toggle('has', pinned.length > 0);
+}
+function openPins() {
+  closePins();
+  const bd = document.createElement('div');
+  bd.className = 'pin-backdrop';
+  bd.id = 'pin-backdrop';
+  bd.addEventListener('click', closePins);
+  const p = document.createElement('div');
+  p.className = 'ppanel';
+  p.id = 'pin-panel';
+  p.innerHTML = `
+    <div class="ppanel-head">
+      <span class="t"><span style="color:#ffb27a;display:inline-flex">${icon('pin', 11, 1.8)}</span> Pinned <span class="n">(${pinned.length})</span></span>
+      <button class="gclose" data-close>${icon('x', 12)}</button>
+    </div>
+    <div class="ppanel-body">
+      ${pinned.length === 0
+        ? '<div class="ppanel-empty">No pinned items yet.<br>Click the pin icon on any response.</div>'
+        : pinned.map(pi => `<div class="pitem">
+            <div style="flex:1;min-width:0"><div class="pt">${esc(pi.title)}</div><div class="pm">${esc(pi.metric)}</div></div>
+            <button class="px" data-unpin="${pi.id}">${icon('x', 11)}</button>
+          </div>`).join('')}
+    </div>
+    ${pinned.length > 0 ? '<div class="ppanel-foot"><button class="build-btn" data-build>Build dashboard</button></div>' : ''}`;
+  p.querySelector('[data-close]').addEventListener('click', closePins);
+  p.querySelectorAll('[data-unpin]').forEach(b => b.addEventListener('click', () => {
+    pinned = pinned.filter(x => String(x.id) !== b.dataset.unpin);
+    refreshPinChip(); syncPinButtons(); openPins();
+  }));
+  const build = p.querySelector('[data-build]');
+  if (build) build.addEventListener('click', () => { closePins(); showToast('Prototype: this would open /builder with the pinned charts'); });
+  document.body.appendChild(bd);
+  document.body.appendChild(p);
+}
+function closePins() {
+  ['pin-backdrop', 'pin-panel'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+}
+function syncPinButtons() {
+  document.querySelectorAll('.ai').forEach(node => {
+    const q = node.dataset.q;
+    const btn = node.querySelector('[data-pin]');
+    if (btn) btn.classList.toggle('pinned', pinned.some(p => p.q === q));
+  });
+}
+
+// ── header controls ───────────────────────────────────────────────
+document.getElementById('btn-pins').addEventListener('click', openPins);
+document.getElementById('btn-new').addEventListener('click', () => {
+  const col = document.getElementById('col');
+  col.innerHTML = `<div class="empty" id="empty"><div class="hd">
+    <div class="t">What do you want to explore today?</div>
+    <div class="s">This showcase plays every PRD response type — grounded visuals, confidence tiers, long-result handling and each guardrail refusal. Pick a question on the left. Glossary terms, pins and the panels are live too.</div>
+  </div></div>`;
+  document.querySelectorAll('.side .q').forEach(b => b.classList.remove('active'));
+});
+document.getElementById('btn-recent').addEventListener('click', () =>
+  showToast('Prototype: conversation history lives on the real /copilot page'));
+
+// ── playback ──────────────────────────────────────────────────────
+const thread = document.getElementById('thread');
+
+function nowTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+function scrollBottom(smooth) {
+  if (smooth && thread.scrollTo) thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' });
+  else thread.scrollTop = thread.scrollHeight;
+}
+
+function ask(q) {
+  const item = BY_Q[q] || BY_Q[FUP_ALIAS[q]];
+  if (!item || busy) return;
+  busy = true;
+  const col = document.getElementById('col');
+  document.querySelectorAll('.side .q').forEach(b =>
+    b.classList.toggle('active', b.dataset.q === item.q));
+  const empty = document.getElementById('empty');
+  if (empty) empty.remove();
+
+  // user prompt — heading + accent rule, same as the page
+  const u = document.createElement('div');
+  u.className = 'msg-user';
+  u.innerHTML = `<div class="row"><span class="qtext">${esc(q)}</span><span class="time">${nowTime()}</span></div><span class="rule"></span>`;
+  col.appendChild(u);
+
+  // typing dots, then the computing chip (450ms in), then the answer
+  const t = document.createElement('div');
+  t.className = 'typing';
+  t.innerHTML = '<span></span><span></span><span></span>';
+  col.appendChild(t);
+  scrollBottom(false);
+
+  let liveComp = t;
+  const compTimer = setTimeout(() => {
+    const c = document.createElement('div');
+    c.className = 'computing';
+    c.innerHTML = `<span class="dot"></span><span class="msg">${esc(item.a.computing || 'Querying QAD S2P data…')}</span>`;
+    t.replaceWith(c);
+    liveComp = c;
+    scrollBottom(false);
+  }, 450);
+
+  setTimeout(() => {
+    clearTimeout(compTimer);
+    liveComp.remove();
+    const wrap = document.createElement('div');
+    wrap.innerHTML = htmlAnswer(item, false);
+    const node = wrap.firstElementChild;
+    node.dataset.q = item.q;
+    col.appendChild(node);
+    wireAnswer(node, item, false);
+    scrollBottom(true);
+    busy = false;
+  }, 1100);
+}
+
+// wire everything interactive inside an answer
+function wireAnswer(node, item, showAll) {
+  const va = node.querySelector('[data-viewall]');
+  if (va) va.addEventListener('click', () => {
+    const w = document.createElement('div');
+    w.innerHTML = htmlAnswer(item, !showAll);
+    const fresh = w.firstElementChild;
+    fresh.dataset.q = item.q;
+    node.replaceWith(fresh);
+    wireAnswer(fresh, item, !showAll);
+  });
+  node.querySelectorAll('.fup').forEach(b =>
+    b.addEventListener('click', () => ask(b.dataset.q)));
+  node.querySelectorAll('[data-gloss]').forEach(el =>
+    el.addEventListener('click', () => openGloss(el.dataset.gloss)));
+  node.querySelectorAll('[data-ent]').forEach(el =>
+    el.addEventListener('click', e => { e.stopPropagation(); showToast(`Prototype: this would open the ${el.dataset.ent} supplier profile sidebar`); }));
+  const pin = node.querySelector('[data-pin]');
+  if (pin) pin.addEventListener('click', () => {
+    const existing = pinned.find(p => p.q === item.q);
+    if (existing) {
+      pinned = pinned.filter(p => p.q !== item.q);
+      showToast('Unpinned');
+    } else {
+      pinned.push({ id: ++pinSeq, q: item.q, title: item.a.title || item.q, metric: GLOSSARY[REG[item.a.ref]]?.name || 'Metric' });
+      showToast(`Pinned — ${pinned.length} in the tray`);
+    }
+    refreshPinChip(); syncPinButtons();
+  });
+  const save = node.querySelector('[data-save]');
+  if (save) save.addEventListener('click', () => showToast('Chart saved to dashboard'));
+}
+</script>
+</body>
+</html>

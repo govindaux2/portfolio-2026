@@ -1,0 +1,58 @@
+{
+  "version": "42.0.0",
+  "font": "IBM Plex Sans",
+  "radius": 4,
+  "lineStroke": 2,
+  "barRadius": 4,
+  "palette": {
+    "primary": "#2563EB",
+    "sky": "#60A5FA",
+    "lightBlue": "#93C5FD",
+    "violet": "#8B5CF6",
+    "cyan": "#22D3EE",
+    "mint": "#34D399",
+    "rose": "#FB7185",
+    "success": "#148567",
+    "danger": "#D92D20",
+    "neutral": "#CBD5E1"
+  },
+  "rules": [
+    "Use brand-compatible blue as the default series.",
+    "Use sky, light blue, violet, cyan, mint and rose only for data differentiation.",
+    "Red is reserved for danger or a real threshold breach.",
+    "Normal chart cards remain white with a subtle blue-silver edge.",
+    "Use 2px lines and readable 12-14px labels.",
+    "Place legends below the graph.",
+    "Constrain SVG and canvas to the chart container.",
+    "Use loading motion for line, bar, point and donut marks.",
+    "Use a table when records matter more than visual shape."
+  ],
+  "families": [
+    "line",
+    "area",
+    "vertical-bar",
+    "horizontal-bar",
+    "grouped-bar",
+    "stacked-bar",
+    "heatmap",
+    "donut",
+    "radar",
+    "scatter",
+    "waterfall",
+    "funnel",
+    "sankey",
+    "treemap",
+    "box-plot",
+    "gantt",
+    "bullet",
+    "histogram",
+    "bubble",
+    "timeline"
+  ],
+  "container": {
+    "desktopHeight": "240-360px",
+    "mobileHeight": "280px",
+    "legend": "below graph",
+    "surface": "white"
+  }
+}

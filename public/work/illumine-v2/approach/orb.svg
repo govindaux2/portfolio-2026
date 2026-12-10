@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="643.259" height="643.259" viewBox="0 0 643.259 643.259" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000002057">
+<g id="Ellipse 739" filter="url(#filter0_d_0_13)">
+<circle cx="321.63" cy="304.489" r="181.988" fill="#1c1917" stroke-width="117.964" stroke="#2a2623"/>
+</g>
+<g id="Ellipse 740">
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_13" x="0" y="1.90735e-06" width="643.259" height="643.259" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="17.1401"/>
+<feGaussianBlur stdDeviation="40.3297"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_13"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_13" result="shape"/>
+</filter>
+</defs>
+</svg>

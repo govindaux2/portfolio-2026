@@ -1,0 +1,118 @@
+{
+  "version": "42.0.0",
+  "theme": "MIP light blue glass",
+  "rules": {
+    "page": "Use mip-page-bg-* with a CSS gradient fallback.",
+    "cards": "Cards are white; bitmap patterns are not used as card fill.",
+    "aiSurface": "White and light blue only; all message text uses readable dark ink.",
+    "gradients": "Subtle blue depth only; primary buttons remain solid blue.",
+    "navigation": "No pattern asset is used in the active left navigation."
+  },
+  "assets": [
+    {
+      "id": "mip-ai-chat-bg-desktop",
+      "path": "assets/patterns/png/mip-ai-chat-bg-desktop.png",
+      "width": 1600,
+      "height": 1100,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-ai-chat-bg-mobile",
+      "path": "assets/patterns/png/mip-ai-chat-bg-mobile.png",
+      "width": 1080,
+      "height": 1920,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-card-edge-lines",
+      "path": "assets/patterns/png/mip-card-edge-lines.png",
+      "width": 1200,
+      "height": 700,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-card-glass-texture",
+      "path": "assets/patterns/png/mip-card-glass-texture.png",
+      "width": 1024,
+      "height": 1024,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-chart-grid-overlay",
+      "path": "assets/patterns/png/mip-chart-grid-overlay.png",
+      "width": 1600,
+      "height": 900,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-circuit-lines",
+      "path": "assets/patterns/png/mip-circuit-lines.png",
+      "width": 1600,
+      "height": 900,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-command-bar-bg",
+      "path": "assets/patterns/png/mip-command-bar-bg.png",
+      "width": 1600,
+      "height": 220,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-dot-mesh-soft",
+      "path": "assets/patterns/png/mip-dot-mesh-soft.png",
+      "width": 1600,
+      "height": 900,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-header-signal",
+      "path": "assets/patterns/png/mip-header-signal.png",
+      "width": 2048,
+      "height": 160,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-left-nav-rail",
+      "path": "assets/patterns/png/mip-left-nav-rail.png",
+      "width": 160,
+      "height": 1800,
+      "usage": "Archived reference only; do not use in active navigation."
+    },
+    {
+      "id": "mip-page-bg-desktop",
+      "path": "assets/patterns/png/mip-page-bg-desktop.png",
+      "width": 2560,
+      "height": 1440,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-page-bg-mobile",
+      "path": "assets/patterns/png/mip-page-bg-mobile.png",
+      "width": 1080,
+      "height": 1920,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-page-bg-tablet",
+      "path": "assets/patterns/png/mip-page-bg-tablet.png",
+      "width": 1600,
+      "height": 1200,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-selected-kpi",
+      "path": "assets/patterns/png/mip-selected-kpi.png",
+      "width": 1200,
+      "height": 600,
+      "usage": "CSS background asset with gradient fallback"
+    },
+    {
+      "id": "mip-onboarding-bg",
+      "path": "assets/patterns/png/mip-onboarding-bg.png",
+      "width": 2195,
+      "height": 1152,
+      "usage": "Onboarding flow (login/sign up/register) form-panel background"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="58.3086" height="44.195" viewBox="0 0 58.3086 44.195" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector 1" filter="url(#filter0_d_0_40)">
+<use xlink:href="#stroke0_0_40" fill="url(#paint0_linear_0_40)"/>
+<use xlink:href="#stroke0_0_40" fill="url(#paint1_linear_0_40)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_40" x="0" y="-1.2666e-07" width="58.3086" height="44.195" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3" dy="-1"/>
+<feGaussianBlur stdDeviation="3.2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_40"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_40" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_40" x1="-4.7934" y1="-13.6669" x2="30.2931" y2="47.0678" gradientUnits="userSpaceOnUse">
+<stop offset="0.192308" stop-color="#CDCDCD"/>
+<stop offset="0.793269" stop-color="#676767"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_40" x1="42.2131" y1="37.7053" x2="6.59861" y2="4.40977" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FD4264" stop-opacity="0"/>
+<stop offset="0.475962" stop-color="#FF3204" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#A10003"/>
+</linearGradient>
+<path id="stroke0_0_40" d="M7.92708 31.8243L3.4 31.3331V9.40002C3.4 8.26967 4.33604 7.36392 5.46579 7.40111L46.9744 8.76725C48.0793 8.80361 48.9451 9.73105 48.9074 10.8359L48.0189 36.8614C47.9816 37.9539 47.0739 38.816 45.9809 38.7946L18.0411 38.2482C17.7583 38.2482 17.529 38.019 17.529 37.7361V37.6232V36.9982V36.3712C17.529 35.9899 17.3121 35.6417 16.9699 35.4736L11.6764 32.8739C11.6212 32.8468 11.5636 32.8248 11.5043 32.8083L8.08794 31.8552C8.03526 31.8405 7.98146 31.8302 7.92708 31.8243Z"/>
+</defs>
+</svg>

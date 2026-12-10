@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Illumine · Case</title>
+  <link rel="stylesheet" href="artifact-nav.css" />
+  <link rel="stylesheet" href="case.css" />
+  <style>
+    .kicker { font-size: 13px; }
+    h1 { font-size: 64px; }
+    h2 { font-size: 36px; }
+    p { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="artifact-nav" aria-label="Artifact">
+      <a href="./">Back</a>
+      <span class="here">Case · writing</span>
+      <a href="emilys_mood_routine_refined-v4.html">Next</a>
+    </nav>
+
+    <!--
+      data-id = a slide the portfolio page can show.
+      data-component = a piece that can move onto that page as-is.
+      The nav stays here. It is not part of a slide.
+    -->
+    <section class="slide" data-id="prototype">
+      <p class="kicker">Prototype</p>
+      <h1>Illumine</h1>
+      <div class="phone" data-component="phone">
+        <div class="phone-screen">
+          <p>Screen goes here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="story">
+      <p class="kicker">Case</p>
+      <h2>Write the story here.</h2>
+      <p class="copy">This section stays in this file until you ask for it as its own slide.</p>
+    </section>
+  </div>
+</body>
+</html>

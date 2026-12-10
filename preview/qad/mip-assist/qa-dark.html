@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+<html data-mip-theme="dark" data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MIP Assist — Design System Aligned Showcase</title>
+<link href="figma-tokens.css" rel="stylesheet"/><link href="animations.css" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<link rel="stylesheet" href="interaction-fixes.css">
+<link rel="stylesheet" href="live-chat-embedded.css">
+<link rel="stylesheet" href="composer-fixes.css">
+<link rel="stylesheet" href="/preview/qad/artifact-nav.css" />
+</head>
+<body>
+<nav class="artifact-nav is-floating" aria-label="Artifact"><a href="/preview/qad/mip-assist/qa-light.html">Back</a><span class="here">8 of 9 · MIP Assist dark</span><a href="/preview/qad/ds/html/header-nav-ai-chat.html">Next</a></nav>
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="showcase-header">
+<div class="showcase-logo"><span class="logo-dot"></span> MIP Assist · Design System Aligned Showcase</div>
+<nav class="showcase-nav">
+<a href="#tokens">Tokens</a>
+<a href="#identity">Identity</a>
+<a href="#inline">Inline</a>
+<a href="#kpi-dark">KPI Dark</a>
+<a href="#trend">Trend</a>
+<a href="#donut">Donut</a>
+<a href="#ranked">Ranked</a>
+<a href="#table">Table</a>
+<a href="#state">State</a>
+<a href="#response">Response</a>
+<a href="#thread">Thread</a>
+<a href="#composer">Composer</a>
+<a href="#panels">Panels</a>
+<a href="#entity">Entity</a>
+<a href="#kpi-light">KPI Light</a>
+<a href="#live-chat">Live Chat</a>
+</nav>
+<button aria-label="Switch to light mode" aria-pressed="true" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" type="button"><span aria-hidden="true" class="mip-icon-mask icon-spark"></span><span data-theme-label="">Dark mode</span></button>
+</header>
+<main class="showcase-main">
+<!-- ============================================================
+     §1  DESIGN TOKENS
+     ============================================================ -->
+<section class="section" id="tokens"><div class="section-title">1 · Design Tokens</div><div class="section-sub">Canonical MIP Figma semantic tokens. The showcase uses aliases only for backward compatibility; figma-tokens.css is the source of truth.</div><p class="label-above">Core surfaces</p><div class="swatch-grid" style="margin-bottom:16px"><div class="swatch"><div class="swatch-color" style="background:var(--mip-surface-page)"></div><div class="swatch-info"><div class="swatch-name">surface/page</div><div class="swatch-value">var(--mip-surface-page)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-surface-card)"></div><div class="swatch-info"><div class="swatch-name">surface/card</div><div class="swatch-value">var(--mip-surface-card)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-surface-raised)"></div><div class="swatch-info"><div class="swatch-name">surface/raised</div><div class="swatch-value">var(--mip-surface-raised)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-border-soft)"></div><div class="swatch-info"><div class="swatch-name">border/soft</div><div class="swatch-value">var(--mip-border-soft)</div></div></div></div><p class="label-above">Brand &amp; status</p><div class="swatch-grid" style="margin-bottom:16px"><div class="swatch"><div class="swatch-color" style="background:var(--mip-signal-accent)"></div><div class="swatch-info"><div class="swatch-name">signal/accent</div><div class="swatch-value">var(--mip-signal-accent)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-signal-accent-soft)"></div><div class="swatch-info"><div class="swatch-name">signal/accent-soft</div><div class="swatch-value">var(--mip-signal-accent-soft)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-signal-risk)"></div><div class="swatch-info"><div class="swatch-name">signal/risk</div><div class="swatch-value">var(--mip-signal-risk)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-signal-success)"></div><div class="swatch-info"><div class="swatch-name">signal/success</div><div class="swatch-value">var(--mip-signal-success)</div></div></div></div><p class="label-above">Chart series</p><div class="swatch-grid" style="margin-bottom:16px"><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-1)"></div><div class="swatch-info"><div class="swatch-name">series-1</div><div class="swatch-value">var(--mip-showcase-chart-series-1)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-2)"></div><div class="swatch-info"><div class="swatch-name">series-2</div><div class="swatch-value">var(--mip-showcase-chart-series-2)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-3)"></div><div class="swatch-info"><div class="swatch-name">series-3</div><div class="swatch-value">var(--mip-showcase-chart-series-3)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-4)"></div><div class="swatch-info"><div class="swatch-name">series-4</div><div class="swatch-value">var(--mip-showcase-chart-series-4)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-5)"></div><div class="swatch-info"><div class="swatch-name">series-5</div><div class="swatch-value">var(--mip-showcase-chart-series-5)</div></div></div><div class="swatch"><div class="swatch-color" style="background:var(--mip-showcase-chart-series-6)"></div><div class="swatch-info"><div class="swatch-name">series-6</div><div class="swatch-value">var(--mip-showcase-chart-series-6)</div></div></div></div></section>
+<div class="divider"></div>
+<!-- ============================================================
+     §2  IDENTITY COMPONENTS
+     ============================================================ -->
+<section class="section" id="identity">
+<div class="section-title">2 · Identity Components</div>
+<div class="section-sub">AiPulse · TypingIndicator · DateSeparator · CardSkeleton</div>
+<!-- AiPulse -->
+<p class="label-above">AiPulse — ring scale + opacity, 3.4 s</p>
+<div class="row" style="margin-bottom:24px; align-items:center">
+<!-- size sm -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div class="ai-pulse" style="width:28px;height:28px">
+<div class="ai-pulse-ring" style="inset:-3px;border-width:1px"></div>
+<div class="ai-pulse-core" style="width:28px;height:28px">
+<svg fill="none" height="12" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<span style="font-size:12px;color:var(--c-faint)">sm 28px</span>
+</div>
+<!-- size default -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div class="ai-pulse">
+<div class="ai-pulse-ring"></div>
+<div class="ai-pulse-core">
+<svg fill="none" height="16" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<span style="font-size:12px;color:var(--c-faint)">default 36px</span>
+</div>
+<!-- size lg -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div class="ai-pulse" style="width:48px;height:48px">
+<div class="ai-pulse-ring" style="inset:-5px;border-width:2px"></div>
+<div class="ai-pulse-core" style="width:48px;height:48px">
+<svg fill="none" height="22" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="22"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<span style="font-size:12px;color:var(--c-faint)">lg 48px</span>
+</div>
+<!-- static (no animation) -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div class="ai-pulse" style="animation:none">
+<div class="ai-pulse-ring" style="animation:none;opacity:0.3"></div>
+<div class="ai-pulse-core" style="animation:none;opacity:0.5">
+<svg fill="none" height="16" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<span style="font-size:12px;color:var(--c-faint)">disabled</span>
+</div>
+</div>
+<!-- TypingIndicator -->
+<p class="label-above">TypingIndicator — dot-wave, 900 ms, 150 ms stagger</p>
+<div class="row" style="margin-bottom:24px;align-items:center">
+<div>
+<div class="typing-indicator">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+<div style="font-size:12px;color:var(--c-faint);margin-top:6px">Loading (no label)</div>
+</div>
+<div>
+<div style="display:flex;align-items:center;gap:10px">
+<div class="typing-indicator">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+<span class="computing-label">Querying ERP…</span>
+</div>
+<div style="font-size:12px;color:var(--c-faint);margin-top:6px">Loading (with label)</div>
+</div>
+</div>
+<!-- DateSeparator -->
+<p class="label-above">DateSeparator</p>
+<div style="max-width:480px;margin-bottom:24px">
+<div class="date-sep"><div class="date-sep-line"></div><span class="date-sep-label">Today · Aug 10</span><div class="date-sep-line"></div></div>
+<div class="date-sep"><div class="date-sep-line"></div><span class="date-sep-label">Yesterday · Aug 9</span><div class="date-sep-line"></div></div>
+</div>
+<!-- CardSkeleton -->
+<p class="label-above">CardSkeleton — shimmer, 2 s linear</p>
+<div class="row">
+<div class="card-skeleton">
+<div class="skel-line wide"></div>
+<div class="skel-line mid"></div>
+<div class="skel-line tall"></div>
+<div class="skel-line short" style="margin-top:8px"></div>
+</div>
+<div class="card-skeleton">
+<div class="skel-line short"></div>
+<div class="skel-line wide"></div>
+<div class="skel-line mid"></div>
+<div class="skel-line wide"></div>
+<div class="skel-line short"></div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §3  INLINE CONTENT
+     ============================================================ -->
+<section class="section" id="inline">
+<div class="section-title">3 · Inline Content</div>
+<div class="section-sub">GlossChip · EntitySpan · RichText (plain / streaming / with markers)</div>
+<p class="label-above">GlossChip — clickable term, sidebar opens on click</p>
+<div class="chip-row" style="margin-bottom:24px">
+<span class="gloss-chip"><span class="gloss-chip-dot"></span>On-Time Delivery</span>
+<span class="gloss-chip"><span class="gloss-chip-dot"></span>Defect Rate</span>
+<span class="gloss-chip"><span class="gloss-chip-dot"></span>Supplier Lead Time</span>
+<span class="gloss-chip"><span class="gloss-chip-dot"></span>Spend Utilization</span>
+</div>
+<p class="label-above">EntitySpan — dashed underline, popover on click</p>
+<div style="font-size:14px;color:var(--c-text);line-height:1.68;margin-bottom:24px;max-width:520px">
+    The highest defect contribution comes from
+    <span class="entity-span" onclick="showEntityPopover(event)">Precision Parts Co.</span>,
+    which accounts for 38% of all rejected incoming lots. This supplier is also linked to
+    <span class="entity-span">PO-2026-08812</span>
+    currently 14 days past expected receipt.
+  </div>
+<p class="label-above">RichText — plain (complete)</p>
+<div class="card" style="padding:20px;max-width:520px;margin-bottom:16px">
+<div class="rich-text">
+<p>Three suppliers account for <strong>84%</strong> of the defect rate breach this quarter. Precision Parts Co. leads at 1.42% — well above the 2.5% threshold.</p>
+<p>Root cause analysis flagged incoming material certificate mismatches on two part families. Corrective action request CR-2026-041 is open and assigned to the supplier quality team.</p>
+</div>
+<div class="evidence-row">
+<div class="evidence-dot"></div>
+<span class="evidence-text">QAD ERP · Quality Module · Supplier Scorecard</span>
+<span class="evidence-ts">Updated 8 min ago</span>
+</div>
+<div class="confidence-wrap">
+<span class="confidence-label">Confidence</span>
+<div class="confidence-track"><div class="confidence-fill" style="width:91%"></div></div>
+<span class="confidence-pct">91%</span>
+</div>
+</div>
+<p class="label-above">RichText — streaming (cursor visible)</p>
+<div class="card" style="padding:20px;max-width:520px;margin-bottom:16px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+<div class="typing-indicator" style="padding:6px 10px">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+<span class="computing-label">Querying supplier scorecard…</span>
+</div>
+<div class="rich-text">
+<p>Apex Components Ltd shows strong performance with a 96.1% on-time delivery rate<span class="stream-cursor"></span></p>
+</div>
+</div>
+<p class="label-above">RichText — with GlossChips and EntitySpans inline</p>
+<div class="card" style="padding:20px;max-width:520px">
+<div class="rich-text">
+<p>The <span class="gloss-chip" style="font-size:12px;padding:1px 6px 1px 4px"><span class="gloss-chip-dot"></span>Defect Rate</span> for <span class="entity-span">Precision Parts Co.</span> exceeded threshold by 52% in Q3. The <span class="gloss-chip" style="font-size:12px;padding:1px 6px 1px 4px"><span class="gloss-chip-dot"></span>On-Time Delivery</span> metric remains within tolerance at 88.4%.</p>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §4  KPI CARD — DARK SURFACE
+     ============================================================ -->
+<section class="section" id="kpi-dark">
+<div class="section-title">4 · KPI Card — Dark Surface</div>
+<div class="section-sub">Used in Monitor, ResponseCard, and Copilot thread. Row 1: value + trend + status label. Row 2: name + info. Hairline. Row 3: delta + timestamp. No sparkline.</div>
+<div class="row">
+<!-- OK -->
+<div>
+<p class="label-above">status: ok — On track</p>
+<div class="kpi-card status-ok">
+<div class="kpi-row1">
+<span class="kpi-value">94.2%</span>
+<div class="kpi-status-grp">
+<svg class="kpi-trend-arrow" fill="none" stroke="#5fc79a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<span class="kpi-status-label" style="color:#5fc79a">On track</span>
+</div>
+</div>
+<div class="kpi-row2">
+<span class="kpi-name">On-Time Delivery</span>
+<button class="kpi-info-btn">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+</button>
+</div>
+<div class="kpi-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-delta">+2.1% vs last period</span>
+<span class="kpi-updated">GOV · 15 min</span>
+</div>
+</div>
+</div>
+<!-- WARN → Critical -->
+<div>
+<p class="label-above">status: warn — Critical</p>
+<div class="kpi-card status-warn">
+<div class="kpi-row1">
+<span class="kpi-value">18.4d</span>
+<div class="kpi-status-grp">
+<svg class="kpi-trend-arrow" fill="none" stroke="#D92D20" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+<span class="kpi-status-label" style="color:#D92D20">Critical</span>
+</div>
+</div>
+<div class="kpi-row2">
+<span class="kpi-name">Supplier Lead Time</span>
+<button class="kpi-info-btn">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+</button>
+</div>
+<div class="kpi-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-delta">+3.2d vs target</span>
+<span class="kpi-updated">GOV · 32 min</span>
+</div>
+</div>
+</div>
+<!-- RISK → Critical -->
+<div>
+<p class="label-above">status: risk — Critical</p>
+<div class="kpi-card status-risk">
+<div class="kpi-row1">
+<span class="kpi-value">3.8%</span>
+<div class="kpi-status-grp">
+<svg class="kpi-trend-arrow" fill="none" stroke="#D92D20" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+<span class="kpi-status-label" style="color:#D92D20">Critical</span>
+</div>
+</div>
+<div class="kpi-row2">
+<span class="kpi-name">Defect Rate</span>
+<button class="kpi-info-btn">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+</button>
+</div>
+<div class="kpi-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-delta">+1.4% above threshold</span>
+<span class="kpi-updated">GOV · 8 min</span>
+</div>
+</div>
+</div>
+<!-- Skeleton -->
+<div>
+<p class="label-above">skeleton / loading</p>
+<div class="kpi-card" style="width:220px">
+<div class="skel-line short" style="height:28px;margin-bottom:8px"></div>
+<div class="skel-line mid" style="margin-bottom:12px"></div>
+<div class="kpi-hairline"></div>
+<div class="skel-line wide" style="height:8px"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §5  TREND LINE CARD
+     ============================================================ -->
+<section class="section" id="trend">
+<div class="section-title">5 · TrendLine Card</div>
+<div class="section-sub">Inline SVG area chart. Stroke rgba(248,36,8,0.55), fill opacity 0.07. Dot: white, strokeWidth 2.</div>
+<div class="row" id="trend-cards">
+<!-- JS renders these -->
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §6  DONUT CHART
+     ============================================================ -->
+<section class="section" id="donut">
+<div class="section-title">6 · DonutChart</div>
+<div class="section-sub">SVG conic-gradient donut. Center: value + sub-label. Legend inline.</div>
+<div class="row" id="donut-cards">
+<!-- JS renders these -->
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §7  RANKED ROWS
+     ============================================================ -->
+<section class="section" id="ranked">
+<div class="section-title">7 · RankedRows</div>
+<div class="section-sub">Horizontal bar + label + value. Used inside ResponseCards for top-N lists.</div>
+<div class="row">
+<div>
+<p class="label-above">Defect contribution</p>
+<div class="ranked-card" id="ranked-defect"></div>
+</div>
+<div>
+<p class="label-above">Spend by supplier</p>
+<div class="ranked-card" id="ranked-spend"></div>
+</div>
+<div>
+<p class="label-above">Plain list (no bar)</p>
+<div class="ranked-card" id="ranked-plain"></div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §8  ANSWER TABLE
+     ============================================================ -->
+<section class="section" id="table">
+<div class="section-title">8 · AnswerTable</div>
+<div class="section-sub">Compact data table inside ResponseCard. Truncated (5 rows default) + expanded state.</div>
+<div class="row">
+<div>
+<p class="label-above">Truncated (5 rows + "Show all")</p>
+<div class="answer-table-card" id="table-truncated"></div>
+</div>
+<div>
+<p class="label-above">Expanded (all rows, no footer)</p>
+<div class="answer-table-card" id="table-expanded"></div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §9  STATE CARDS
+     ============================================================ -->
+<section class="section" id="state">
+<div class="section-title">9 · StateCard</div>
+<div class="section-sub">Rendered instead of visualization when data cannot be shown. Four variants: restricted / unavailable / empty / limit.</div>
+<div class="row">
+<!-- restricted -->
+<div>
+<p class="label-above">restricted</p>
+<div class="state-card sc-restricted">
+<div class="state-icon-wrap">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+</div>
+<div class="state-body">
+<div class="state-label">Access restricted</div>
+<div class="state-desc">You do not have permission to view supplier financial data.</div>
+<button class="state-cta sc-restricted">Request access</button>
+</div>
+</div>
+</div>
+<!-- unavailable -->
+<div>
+<p class="label-above">unavailable</p>
+<div class="state-card sc-unavailable">
+<div class="state-icon-wrap">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line><line x1="10" x2="14" y1="14" y2="18"></line><line x1="14" x2="10" y1="14" y2="18"></line></svg>
+</div>
+<div class="state-body">
+<div class="state-label">Data unavailable</div>
+<div class="state-desc">Supplier lead-time data is not available for the selected period.</div>
+</div>
+</div>
+</div>
+<!-- empty / all clear -->
+<div>
+<p class="label-above">empty</p>
+<div class="state-card sc-empty">
+<div class="state-icon-wrap">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<div class="state-body">
+<div class="state-label">All clear</div>
+<div class="state-desc">No exceptions found for this supplier group in the selected period.</div>
+</div>
+</div>
+</div>
+<!-- daily limit -->
+<div>
+<p class="label-above">limit (with CTA)</p>
+<div class="state-card sc-limit">
+<div class="state-icon-wrap">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+</div>
+<div class="state-body">
+<div class="state-label">Daily limit reached</div>
+<div class="state-desc">You have used all 40 daily queries. Resets at midnight UTC.</div>
+<button class="state-cta sc-limit">Upgrade plan</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §10  RESPONSE CARD — VARIANTS
+     ============================================================ -->
+<section class="section" id="response">
+<div class="section-title">10 · ResponseCard — Variants</div>
+<div class="section-sub">Top-level answer wrapper. Orchestrates body text, visualization, evidence, confidence, refusal note, and follow-up chips.</div>
+<div class="col">
+<!-- Variant A: KPI + followups -->
+<div>
+<p class="label-above">A · KPI visualization + follow-ups</p>
+<div class="response-card">
+<div class="rc-meta">
+<div class="rc-avatar">
+<svg fill="none" height="14" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+<span class="rc-label">MIP Assist · Supply Chain</span>
+</div>
+<div class="rc-body">On-time delivery is currently at <strong>94.2%</strong>, up 2.1 points from the previous period. The metric remains 0.8 points below the target of 95%.</div>
+<div class="rc-viz">
+<div class="kpi-card status-ok" style="width:100%">
+<div class="kpi-row1">
+<span class="kpi-value">94.2%</span>
+<div class="kpi-status-grp">
+<svg class="kpi-trend-arrow" fill="none" stroke="#5fc79a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<span class="kpi-status-label" style="color:#5fc79a">On track</span>
+</div>
+</div>
+<div class="kpi-row2"><span class="kpi-name">On-Time Delivery</span></div>
+<div class="kpi-hairline"></div>
+<div class="kpi-row3"><span class="kpi-delta">+2.1% vs last period</span><span class="kpi-updated">GOV · 15 min</span></div>
+</div>
+</div>
+<div class="evidence-row">
+<div class="evidence-dot"></div>
+<span class="evidence-text">QAD ERP · Shipping Module</span>
+<span class="evidence-ts">Updated 15 min ago</span>
+</div>
+<div class="confidence-wrap">
+<span class="confidence-label">Confidence</span>
+<div class="confidence-track"><div class="confidence-fill" style="width:94%"></div></div>
+<span class="confidence-pct">94%</span>
+</div>
+<div class="rc-followups">
+<button class="followup-chip">Show trend over last 6 months</button>
+<button class="followup-chip">Compare by supplier</button>
+<button class="followup-chip">What is dragging OTD down?</button>
+</div>
+</div>
+</div>
+<!-- Variant B: Ranked rows -->
+<div>
+<p class="label-above">B · Ranked visualization</p>
+<div class="response-card">
+<div class="rc-meta">
+<div class="rc-avatar"><svg fill="none" height="14" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+<span class="rc-label">MIP Assist · Quality</span>
+</div>
+<div class="rc-body">Three suppliers account for <strong>84%</strong> of the defect rate breach. Precision Parts Co. leads at 1.42%.</div>
+<div class="rc-viz" id="rc-ranked-viz"></div>
+<div class="evidence-row">
+<div class="evidence-dot"></div>
+<span class="evidence-text">QAD ERP · Quality Module · Incoming Inspection</span>
+<span class="evidence-ts">Updated 8 min ago</span>
+</div>
+<div class="confidence-wrap">
+<span class="confidence-label">Confidence</span>
+<div class="confidence-track"><div class="confidence-fill" style="width:91%"></div></div>
+<span class="confidence-pct">91%</span>
+</div>
+<div class="rc-followups">
+<button class="followup-chip">Show corrective actions for Precision Parts</button>
+<button class="followup-chip">Compare to Q2</button>
+</div>
+</div>
+</div>
+<!-- Variant C: With refusal note -->
+<div>
+<p class="label-above">C · With refusal note (scope boundary)</p>
+<div class="response-card">
+<div class="rc-meta">
+<div class="rc-avatar"><svg fill="none" height="14" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+<span class="rc-label">MIP Assist</span>
+</div>
+<div class="rc-body">Supplier spend data for Q3 is available. However, detailed margin analysis is not within the current scope of this assistant.</div>
+<div class="rc-refusal">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="flex-shrink:0;margin-top:1px" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+          Margin and profitability data requires access to Financial Reporting — not available in this context.
+        </div>
+<div class="rc-followups">
+<button class="followup-chip">Show spend by category instead</button>
+<button class="followup-chip">Who can grant access?</button>
+</div>
+</div>
+</div>
+<!-- Variant D: Table response -->
+<div>
+<p class="label-above">D · Table visualization</p>
+<div class="response-card">
+<div class="rc-meta">
+<div class="rc-avatar"><svg fill="none" height="14" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+<span class="rc-label">MIP Assist · Procurement</span>
+</div>
+<div class="rc-body">Here is the supplier performance summary for the top 5 suppliers by spend this quarter.</div>
+<div class="rc-viz" id="rc-table-viz"></div>
+<div class="evidence-row">
+<div class="evidence-dot"></div>
+<span class="evidence-text">QAD ERP · Supplier Scorecard</span>
+<span class="evidence-ts">Updated 4 min ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §11  MESSAGE THREAD
+     ============================================================ -->
+<section class="section" id="thread">
+<div class="section-title">11 · Message Thread</div>
+<div class="section-sub">Full conversation view: date separator / user / loading / streaming / complete / error states.</div>
+<div class="msg-thread" style="max-width:640px">
+<!-- Date separator -->
+<div class="date-sep"><div class="date-sep-line"></div><span class="date-sep-label">Today · Aug 10</span><div class="date-sep-line"></div></div>
+<!-- User message -->
+<div class="msg-user">Which suppliers are driving the defect rate above threshold?</div>
+<!-- AI — complete -->
+<div class="msg-ai-wrap">
+<div class="ai-pulse" style="width:28px;height:28px;flex-shrink:0;margin-top:2px">
+<div class="ai-pulse-ring" style="inset:-3px;border-width:1px"></div>
+<div class="ai-pulse-core" style="width:28px;height:28px">
+<svg fill="none" height="12" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<div class="msg-ai-body">
+<div class="response-card" style="max-width:none">
+<div class="rc-body">Three suppliers account for <strong>84%</strong> of the defect rate breach. Precision Parts Co. leads at 1.42%.</div>
+<div class="rc-viz" id="thread-ranked-viz" style="margin-top:12px"></div>
+<div class="rc-followups">
+<button class="followup-chip">Show corrective actions</button>
+<button class="followup-chip">Compare to Q2</button>
+</div>
+</div>
+</div>
+</div>
+<!-- User message -->
+<div class="msg-user">Show me the PO history for Precision Parts Co.</div>
+<!-- AI — loading with label -->
+<div class="msg-ai-wrap">
+<div class="ai-pulse" style="width:28px;height:28px;flex-shrink:0;margin-top:2px">
+<div class="ai-pulse-ring" style="inset:-3px;border-width:1px"></div>
+<div class="ai-pulse-core" style="width:28px;height:28px">
+<svg fill="none" height="12" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0">
+<div class="typing-indicator">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+<span class="computing-label">Querying ERP purchasing records…</span>
+</div>
+</div>
+<!-- AI — streaming -->
+<div class="msg-ai-wrap" id="streaming-example" style="display:none">
+<div class="ai-pulse" style="width:28px;height:28px;flex-shrink:0;margin-top:2px">
+<div class="ai-pulse-ring" style="inset:-3px;border-width:1px"></div>
+<div class="ai-pulse-core" style="width:28px;height:28px"><svg fill="none" height="12" stroke="rgba(255,134,97,0.9)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+</div>
+<div class="rich-text">Precision Parts Co. has <strong>8 open POs</strong> with total exposure of $312K<span class="stream-cursor"></span></div>
+</div>
+<!-- Error state -->
+<div class="msg-error">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span>Could not connect to ERP. Check network and try again.</span>
+<span class="msg-error-retry">Retry</span>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §12  ASSIST COMPOSER
+     ============================================================ -->
+<section class="section" id="composer">
+<div class="section-title">12 · AssistComposer — All States</div>
+<div class="section-sub">Height 46px, radius 4px. Border: red-tinted default, bright focused, quiet (white 13%) when in quiet contexts. Usage pill: normal / low / exhausted.</div>
+<div class="col" style="gap:20px;max-width:560px">
+<div>
+<p class="label-above">default (empty, unfocused)</p>
+<div class="composer">
+<input class="composer-input" placeholder="Ask about your supply chain…" readonly=""/>
+<span class="composer-usage usage-normal">40 / 40</span>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">focused (empty)</p>
+<div class="composer focused">
+<input class="composer-input" placeholder="Ask about your supply chain…" readonly=""/>
+<span class="composer-usage usage-normal">40 / 40</span>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">with-text (send active)</p>
+<div class="composer focused">
+<input class="composer-input" readonly="" value="Which suppliers have the highest defect rate?"/>
+<span class="composer-usage usage-normal">40 / 40</span>
+<div class="composer-send active">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">disabled (loading / streaming)</p>
+<div class="composer disabled">
+<input class="composer-input" placeholder="Ask about your supply chain…" readonly=""/>
+<span class="composer-usage usage-normal">40 / 40</span>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">low-usage warning</p>
+<div class="composer">
+<input class="composer-input" placeholder="Ask about your supply chain…" readonly=""/>
+<span class="composer-usage usage-low">5 left</span>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">exhausted (0 queries remaining)</p>
+<div class="composer disabled">
+<input class="composer-input" placeholder="Daily limit reached" readonly=""/>
+<span class="composer-usage usage-exhausted">0 left</span>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+<div>
+<p class="label-above">quiet (embedded in dashboard tile)</p>
+<div class="composer quiet">
+<input class="composer-input" placeholder="Ask about this KPI…" readonly=""/>
+<div class="composer-send idle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §13  SIDEBAR PANELS
+     ============================================================ -->
+<section class="section" id="panels">
+<div class="section-title">13 · QuestionBankPanel + PinnedPanel</div>
+<div class="section-sub">Width 400px. glossaryIn animation 220ms. Header 56px. Two states: with items / empty.</div>
+<div class="row" style="align-items:flex-start">
+<!-- QuestionBankPanel — with items -->
+<div>
+<p class="label-above">QuestionBankPanel — with questions</p>
+<div class="sidebar-panel" style="width:360px">
+<div class="sidebar-header">
+<span class="sidebar-header-title">Question bank</span>
+<button class="sidebar-close">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<div class="sidebar-body">
+<div class="qbank-section">
+<div class="qbank-section-title">Supply Chain</div>
+<div class="qbank-item">
+<svg class="qbank-item-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span class="qbank-item-text">Which suppliers are driving the highest defect rate this quarter?</span>
+</div>
+<div class="qbank-item">
+<svg class="qbank-item-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span class="qbank-item-text">What is the on-time delivery trend for our top 10 suppliers?</span>
+</div>
+</div>
+<div class="qbank-section">
+<div class="qbank-section-title">Procurement</div>
+<div class="qbank-item">
+<svg class="qbank-item-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span class="qbank-item-text">Summarize open purchase orders exceeding 30 days lead time.</span>
+</div>
+<div class="qbank-item">
+<svg class="qbank-item-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span class="qbank-item-text">Compare spend by category vs same period last year.</span>
+</div>
+</div>
+<div class="qbank-section">
+<div class="qbank-section-title">Risk</div>
+<div class="qbank-item">
+<svg class="qbank-item-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span class="qbank-item-text">Which regions have the highest supplier concentration risk?</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- QuestionBankPanel — empty -->
+<div>
+<p class="label-above">QuestionBankPanel — empty</p>
+<div class="sidebar-panel" style="width:320px">
+<div class="sidebar-header">
+<span class="sidebar-header-title">Question bank</span>
+<button class="sidebar-close">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<div class="panel-empty">
+<svg class="panel-empty-icon" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="28"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<div class="panel-empty-title">No questions yet</div>
+<div class="panel-empty-sub">Starter questions appear here once configured by your administrator.</div>
+</div>
+</div>
+</div>
+<!-- PinnedPanel — with items -->
+<div>
+<p class="label-above">PinnedPanel — with pinned answers</p>
+<div class="sidebar-panel" style="width:340px">
+<div class="sidebar-header">
+<span class="sidebar-header-title">Pinned answers</span>
+<button class="sidebar-close">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<div class="sidebar-body">
+<div class="pinned-item">
+<div style="flex:1">
+<div class="pinned-q">Which suppliers are driving the highest defect rate this quarter?</div>
+<div class="pinned-meta">3 suppliers · 84% of breach · Precision Parts Co. 1.42%</div>
+<div class="pinned-meta" style="margin-top:2px">Pinned Aug 10 · 09:14</div>
+</div>
+<button class="pinned-unpin">
+<svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<div class="pinned-item">
+<div style="flex:1">
+<div class="pinned-q">Summarize open POs exceeding 30 days lead time.</div>
+<div class="pinned-meta">14 POs · avg 37d · Eastern Fab $312K</div>
+<div class="pinned-meta" style="margin-top:2px">Pinned Aug 9 · 14:22</div>
+</div>
+<button class="pinned-unpin">
+<svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="12"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- PinnedPanel — empty -->
+<div>
+<p class="label-above">PinnedPanel — empty</p>
+<div class="sidebar-panel" style="width:300px">
+<div class="sidebar-header">
+<span class="sidebar-header-title">Pinned answers</span>
+<button class="sidebar-close"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+</div>
+<div class="panel-empty">
+<svg class="panel-empty-icon" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="28"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div class="panel-empty-title">No pinned answers</div>
+<div class="panel-empty-sub">Pin any answer to save it here for quick reference.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §14  DEEP-DIVE PANELS
+     ============================================================ -->
+<section class="section" id="entity">
+<div class="section-title">14 · Deep-Dive Panels</div>
+<div class="section-sub">KPIGlossaryPanel (term definition + formula) · EntityPanel (supplier/PO popover). panelIn 220ms animation.</div>
+<div class="row" style="align-items:flex-start">
+<!-- KPIGlossaryPanel -->
+<div>
+<p class="label-above">KPIGlossaryPanel — term definition</p>
+<div class="entity-popover" style="width:340px">
+<div class="ep-header">
+<div class="ep-name">On-Time Delivery</div>
+<div class="ep-type">KPI Definition · abbr: OTD</div>
+</div>
+<div class="ep-body">
+<div style="font-size:13px;color:var(--c-text);line-height:1.55;margin-bottom:16px">
+            Percentage of customer orders delivered on or before the confirmed ship date.
+          </div>
+<div class="ep-row"><span class="ep-key">Formula</span><span class="ep-val" style="font-family:'IBM Plex Mono',monospace;font-size:12px">(On-time / Total) × 100</span></div>
+<div class="ep-row"><span class="ep-key">Source</span><span class="ep-val">QAD ERP · Shipping</span></div>
+<div class="ep-row"><span class="ep-key">Last updated</span><span class="ep-val">2026-08-01</span></div>
+<div class="ep-row"><span class="ep-key">Owner</span><span class="ep-val">Supply Chain Ops</span></div>
+</div>
+<div class="ep-footer">
+<button class="ep-action">View history</button>
+<button class="ep-action primary">Ask about OTD</button>
+</div>
+</div>
+</div>
+<!-- KPIGlossaryPanel — Defect Rate -->
+<div>
+<p class="label-above">KPIGlossaryPanel — Defect Rate</p>
+<div class="entity-popover" style="width:320px">
+<div class="ep-header">
+<div class="ep-name">Defect Rate</div>
+<div class="ep-type">KPI Definition · abbr: DR</div>
+</div>
+<div class="ep-body">
+<div style="font-size:13px;color:var(--c-text);line-height:1.55;margin-bottom:16px">
+            Percentage of received goods failing incoming quality inspection.
+          </div>
+<div class="ep-row"><span class="ep-key">Formula</span><span class="ep-val" style="font-family:'IBM Plex Mono',monospace;font-size:12px">(Rejected / Total) × 100</span></div>
+<div class="ep-row"><span class="ep-key">Threshold</span><span class="ep-val" style="color:var(--status-risk-color)">2.5%</span></div>
+<div class="ep-row"><span class="ep-key">Current</span><span class="ep-val" style="color:var(--status-risk-color)">3.8% ↑</span></div>
+</div>
+<div class="ep-footer">
+<button class="ep-action primary">Ask about Defect Rate</button>
+</div>
+</div>
+</div>
+<!-- EntityPanel — Supplier -->
+<div>
+<p class="label-above">EntityPanel — Supplier deep-dive</p>
+<div class="entity-popover" style="width:340px">
+<div class="ep-header">
+<div class="ep-name">Apex Components Ltd</div>
+<div class="ep-type">Tier 1 Supplier · SUP-0042</div>
+</div>
+<div class="ep-body">
+<div class="ep-row"><span class="ep-key">OTD (90d)</span><span class="ep-val" style="color:var(--status-ok-color)">96.1%</span></div>
+<div class="ep-row"><span class="ep-key">Defect rate</span><span class="ep-val">1.2%</span></div>
+<div class="ep-row"><span class="ep-key">Avg lead time</span><span class="ep-val">14d</span></div>
+<div class="ep-row"><span class="ep-key">Open POs</span><span class="ep-val">12 orders</span></div>
+<div class="ep-row"><span class="ep-key">YTD spend</span><span class="ep-val">$1.2M</span></div>
+<div class="ep-row"><span class="ep-key">Risk rating</span><span class="ep-val" style="color:var(--status-ok-color)">Low</span></div>
+<div class="ep-row"><span class="ep-key">Contract expiry</span><span class="ep-val">2027-03-31</span></div>
+</div>
+<div class="ep-footer">
+<button class="ep-action">Open scorecard</button>
+<button class="ep-action primary">Ask about supplier</button>
+</div>
+</div>
+</div>
+<!-- EntityPanel — PO -->
+<div>
+<p class="label-above">EntityPanel — Purchase Order</p>
+<div class="entity-popover" style="width:300px">
+<div class="ep-header">
+<div class="ep-name">PO-2026-08812</div>
+<div class="ep-type">Purchase Order · Open</div>
+</div>
+<div class="ep-body">
+<div class="ep-row"><span class="ep-key">Supplier</span><span class="ep-val">Precision Parts Co.</span></div>
+<div class="ep-row"><span class="ep-key">Value</span><span class="ep-val">$84,500</span></div>
+<div class="ep-row"><span class="ep-key">Due date</span><span class="ep-val" style="color:var(--status-risk-color)">Jul 27 · 14d late</span></div>
+<div class="ep-row"><span class="ep-key">Part family</span><span class="ep-val">Precision castings</span></div>
+<div class="ep-row"><span class="ep-key">Buyer</span><span class="ep-val">R. Montoya</span></div>
+</div>
+<div class="ep-footer">
+<button class="ep-action primary">Ask about this PO</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- ============================================================
+     §15  KPI CARD — LIGHT SURFACE (dashboard / DashboardView)
+     ============================================================ -->
+<section class="section" id="kpi-light">
+<div class="section-title">15 · KPI Card — Light Surface</div>
+<div class="section-sub">Dashboard KPI card rendered with the same semantic Metric tokens in both Light and Dark modes; status color is never the only status cue.</div>
+<div style="background:var(--mip-surface-page);padding:24px;border-radius:var(--mip-radius-component);border:1px solid var(--mip-border-soft)">
+<div class="row">
+<!-- On track -->
+<div class="kpi-card-light status-ok">
+<div class="kpi-row1" style="margin-bottom:2px">
+<span class="kpi-light-value">94.2%</span>
+<div class="kpi-light-status-grp">
+<svg fill="none" height="13" stroke="#148567" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="13"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<span style="font-size:12px;font-weight:500;color:#148567">On track</span>
+</div>
+</div>
+<div class="kpi-row2" style="margin-bottom:0">
+<span class="kpi-light-name">On-Time Delivery</span>
+</div>
+<div class="kpi-light-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-light-delta">+2.1% vs target</span>
+<span class="kpi-light-ts">15 min ago</span>
+</div>
+</div>
+<!-- Critical (amber deltaDir) -->
+<div class="kpi-card-light status-risk">
+<div class="kpi-row1" style="margin-bottom:2px">
+<span class="kpi-light-value">18.4d</span>
+<div class="kpi-light-status-grp">
+<svg fill="none" height="13" stroke="#D92D20" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="13"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+<span style="font-size:12px;font-weight:500;color:#D92D20">Critical</span>
+</div>
+</div>
+<div class="kpi-row2" style="margin-bottom:0">
+<span class="kpi-light-name">Supplier Lead Time</span>
+</div>
+<div class="kpi-light-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-light-delta">+3.2d vs target</span>
+<span class="kpi-light-ts">32 min ago</span>
+</div>
+</div>
+<!-- Critical (red deltaDir) -->
+<div class="kpi-card-light status-risk">
+<div class="kpi-row1" style="margin-bottom:2px">
+<span class="kpi-light-value">3.8%</span>
+<div class="kpi-light-status-grp">
+<svg fill="none" height="13" stroke="#D92D20" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="13"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+<span style="font-size:12px;font-weight:500;color:#D92D20">Critical</span>
+</div>
+</div>
+<div class="kpi-row2" style="margin-bottom:0">
+<span class="kpi-light-name">Defect Rate</span>
+</div>
+<div class="kpi-light-hairline"></div>
+<div class="kpi-row3">
+<span class="kpi-light-delta">+1.4% above threshold</span>
+<span class="kpi-light-ts">8 min ago</span>
+</div>
+</div>
+<!-- Skeleton light -->
+<div class="kpi-card-light" style="border:1px solid rgba(0,0,0,0.08)">
+<div style="height:28px;background:rgba(0,0,0,0.06);border-radius:4px;margin-bottom:8px;animation:pulse 1.4s ease-in-out infinite"></div>
+<div style="height:10px;width:60%;background:rgba(0,0,0,0.06);border-radius:4px;margin-bottom:12px;animation:pulse 1.4s ease-in-out infinite 0.2s"></div>
+<div class="kpi-light-hairline"></div>
+<div style="height:8px;background:rgba(0,0,0,0.05);border-radius:4px;animation:pulse 1.4s ease-in-out infinite 0.4s"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="live-chat">
+<div class="section-title">16 - Live Chat</div>
+<div class="section-sub">Interactive MIP Assist conversation built from the same design-system components. Type and send messages, run the complete demo flow, expand tool calls, approve or reject actions, retry failures, and inject every tracked agentic edge case without leaving the component catalogue.</div>
+<div class="mip-live-shell">
+  <div class="mip-live-main">
+    <div class="mip-live-head">
+      <span class="mip-icon-mask icon-chat" aria-hidden="true"></span>
+      <div class="mip-live-title"><b>Operations investigation</b><span>Live component behavior - messages, reasoning, tools, approvals, evidence and recovery states.</span></div>
+      <span class="mip-live-status" data-live-status>Ready</span>
+      <div class="mip-live-actions"><button type="button" data-live-demo>Run demo</button><button type="button" data-live-reset>Reset</button></div>
+    </div>
+    <div class="mip-live-stream" data-live-stream role="log" aria-live="polite" aria-label="MIP Assist conversation"></div>
+    <div class="mip-live-composer-wrap" data-state="default">
+      <div class="mip-live-suggestions" aria-label="Suggested prompts">
+        <button type="button" data-live-suggestion>Last 24 hours</button>
+        <button type="button" data-live-suggestion>Compare Line 2</button>
+        <button type="button" data-live-suggestion>Prepare handoff</button>
+        <button type="button" data-live-suggestion>Show verified evidence</button>
+      </div>
+      <div class="composer mip-live-composer" data-live-composer>
+        <input class="composer-input mip-live-input" data-live-input type="text" aria-label="Ask MIP Assist" placeholder="Ask MIP Assist about operations, risk or root cause..." autocomplete="off" />
+        <span class="composer-usage usage-normal" data-live-usage>40 / 40</span>
+        <button class="composer-send idle mip-live-send" data-live-send type="button" aria-label="Send message" disabled><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14" aria-hidden="true"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+      </div>
+    </div>
+  </div>
+  <aside class="mip-live-side" aria-label="Live chat edge case launcher">
+    <div class="mip-live-side-head"><b>Component state launcher</b><span>Inject any tracked edge case into the same live conversation. These are not separate showcase pages.</span></div>
+    <div class="mip-live-case-scroll">
+      <div class="mip-live-case-group"><p class="mip-live-case-label">Canonical Assist variants</p><div class="mip-live-case-grid">
+        <button class="mip-live-case" data-live-core="User neutral">User neutral</button><button class="mip-live-case" data-tone="accent" data-live-core="User risk">User risk</button>
+        <button class="mip-live-case" data-live-core="Assistant neutral">Assistant</button><button class="mip-live-case" data-tone="accent" data-live-core="Assistant risk">Assistant risk</button>
+        <button class="mip-live-case" data-live-core="Thinking neutral">Thinking</button><button class="mip-live-case" data-tone="accent" data-live-core="Thinking risk">Thinking risk</button>
+        <button class="mip-live-case" data-live-core="System neutral">System</button><button class="mip-live-case" data-tone="accent" data-live-core="System risk">System risk</button>
+        <button class="mip-live-case" data-live-core="Mobile user neutral">Mobile user</button><button class="mip-live-case" data-tone="accent" data-live-core="Mobile user risk">Mobile risk</button>
+        <button class="mip-live-case" data-live-core="Evidence summary">Evidence summary</button><button class="mip-live-case" data-live-core="Evidence sources">Evidence sources</button>
+        <button class="mip-live-case" data-live-core="Evidence metric">Evidence metric</button><button class="mip-live-case" data-live-core="Recommendation neutral">Recommendation</button>
+        <button class="mip-live-case" data-tone="accent" data-live-core="Recommendation risk">Rec. risk</button><button class="mip-live-case" data-live-core="Composer default">Composer default</button>
+        <button class="mip-live-case" data-live-core="Composer focused">Composer focused</button><button class="mip-live-case" data-live-core="Composer loading">Composer loading</button>
+        <button class="mip-live-case" data-live-core="Composer disabled">Composer disabled</button><button class="mip-live-case" data-live-core="Thinking live">Thinking live</button>
+      </div></div>
+      <div class="mip-live-case-group"><p class="mip-live-case-label">Message and reasoning</p><div class="mip-live-case-grid">
+        <button class="mip-live-case" data-live-case="With attachments">Attachments</button><button class="mip-live-case" data-live-case="Edited message">Edited</button>
+        <button class="mip-live-case" data-live-case="Streaming reply">Streaming</button><button class="mip-live-case" data-live-case="Skeleton">Skeleton</button>
+        <button class="mip-live-case" data-live-case="Thought - collapsed">Thought</button><button class="mip-live-case" data-live-case="Plan">Plan</button>
+        <button class="mip-live-case" data-live-case="Fan-out">Fan-out</button><button class="mip-live-case" data-live-case="Rich prose">Rich prose</button>
+        <button class="mip-live-case" data-live-case="Citations">Citations</button><button class="mip-live-case" data-live-case="Stopped">Stopped</button>
+      </div></div>
+      <div class="mip-live-case-group"><p class="mip-live-case-label">Permission and commands</p><div class="mip-live-case-grid">
+        <button class="mip-live-case" data-tone="accent" data-live-case="Command - asking">Ask permission</button><button class="mip-live-case" data-tone="risk" data-live-case="Command - destructive">Destructive</button>
+        <button class="mip-live-case" data-live-case="Command - running">Running</button><button class="mip-live-case" data-live-case="Command - done">Done</button>
+        <button class="mip-live-case" data-tone="risk" data-live-case="Command - failed">Failed</button><button class="mip-live-case" data-live-case="Command - rejected">Rejected</button>
+        <button class="mip-live-case" data-live-case="Commands">Slash menu</button><button class="mip-live-case" data-live-case="This run will be expensive">High cost</button>
+      </div></div>
+      <div class="mip-live-case-group"><p class="mip-live-case-label">Edits and tools</p><div class="mip-live-case-grid">
+        <button class="mip-live-case" data-live-case="Edit - review">Edit review</button><button class="mip-live-case" data-live-case="Edit - applied">Edit applied</button>
+        <button class="mip-live-case" data-live-case="Read">Read</button><button class="mip-live-case" data-live-case="Search">Search</button>
+        <button class="mip-live-case" data-live-case="Search running">Search running</button><button class="mip-live-case" data-live-case="MCP call">MCP call</button>
+        <button class="mip-live-case" data-tone="accent" data-live-case="MCP needs auth">MCP auth</button><button class="mip-live-case" data-live-case="Parallel group">Parallel tools</button>
+        <button class="mip-live-case" data-live-case="Long-running">Long running</button><button class="mip-live-case" data-live-case="Code">Code</button>
+        <button class="mip-live-case" data-live-case="Terminal running">Terminal running</button><button class="mip-live-case" data-tone="risk" data-live-case="Terminal failed">Terminal failed</button>
+        <button class="mip-live-case" data-live-case="Diff">Diff</button><button class="mip-live-case" data-live-case="Truncated">Truncated</button>
+      </div></div>
+      <div class="mip-live-case-group"><p class="mip-live-case-label">Escalation and limits</p><div class="mip-live-case-grid">
+        <button class="mip-live-case" data-tone="accent" data-live-case="Escalation">Escalation</button><button class="mip-live-case" data-tone="risk" data-live-case="Unrecoverable">Unrecoverable</button>
+        <button class="mip-live-case" data-live-case="Hit the length limit">Length limit</button><button class="mip-live-case" data-live-case="92% of the context window used">Context 92%</button>
+        <button class="mip-live-case" data-tone="risk" data-live-case="Rate limit reached">Rate limit</button><button class="mip-live-case" data-tone="risk" data-live-case="The model returned an error">Model error</button>
+        <button class="mip-live-case" data-live-case="You are offline">Offline</button><button class="mip-live-case" data-live-case="I wont run that">Safe refusal</button>
+        <button class="mip-live-case" data-live-case="Im not certain about this one">Uncertain</button>
+      </div></div>
+    </div>
+  </aside>
+</div>
+</section></main>
+<!-- Entity popover demo -->
+<div id="entity-demo-popover" onclick="event.stopPropagation()" style="display:none;position:fixed;z-index:200;pointer-events:auto">
+<div class="entity-popover">
+<div class="ep-header">
+<div class="ep-name">Precision Parts Co.</div>
+<div class="ep-type">Tier 2 Supplier · SUP-0017</div>
+</div>
+<div class="ep-body">
+<div class="ep-row"><span class="ep-key">OTD (90d)</span><span class="ep-val" style="color:var(--status-warn-color)">88.4%</span></div>
+<div class="ep-row"><span class="ep-key">Defect rate</span><span class="ep-val" style="color:var(--status-risk-color)">3.8%</span></div>
+<div class="ep-row"><span class="ep-key">Open POs</span><span class="ep-val">3 orders</span></div>
+<div class="ep-row"><span class="ep-key">Risk rating</span><span class="ep-val" style="color:var(--status-risk-color)">High</span></div>
+</div>
+<div class="ep-footer">
+<button class="ep-action" onclick="hideEntityPopover()">Close</button>
+<button class="ep-action primary">Ask about supplier</button>
+</div>
+</div>
+</div>
+<script src="data.js"></script>
+<script>
+/* ── Theme controller — canonical MIP contract ───────────── */
+function applyTheme(theme, persist = true) {
+  const value = theme === 'dark' ? 'dark' : 'light';
+  const html = document.documentElement;
+  html.dataset.theme = value; // compatibility for original repo selectors
+  html.dataset.mipTheme = value;
+  html.style.colorScheme = value;
+  if (persist) { try { localStorage.setItem('mip-assist-theme', value); } catch (_) {} }
+  const button = document.getElementById('theme-toggle');
+  if (button) {
+    const isDark = value === 'dark';
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    const label = button.querySelector('[data-theme-label]');
+    if (label) label.textContent = isDark ? 'Dark mode' : 'Light mode';
+  }
+  window.dispatchEvent(new CustomEvent('mip-theme-change', { detail: { theme: value } }));
+}
+function toggleTheme() {
+  applyTheme(document.documentElement.dataset.mipTheme === 'dark' ? 'light' : 'dark');
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem('mip-assist-theme'); } catch (_) {}
+  const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(saved || document.documentElement.dataset.mipTheme || system, false);
+})();
+
+/* ── Entity popover ───────────────────────────────────────── */
+function showEntityPopover(e) {
+  const pop = document.getElementById('entity-demo-popover');
+  pop.style.display = 'block';
+  const x = Math.min(e.clientX + 12, window.innerWidth - 360);
+  const y = Math.min(e.clientY + 12, window.innerHeight - 260);
+  pop.style.left = x + 'px';
+  pop.style.top  = y + 'px';
+  e.stopPropagation();
+}
+
+function hideEntityPopover() {
+  document.getElementById('entity-demo-popover').style.display = 'none';
+}
+
+document.addEventListener('click', hideEntityPopover);
+
+/* ── SVG helpers ──────────────────────────────────────────── */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function makeSvg(w, h) {
+  const el = document.createElementNS(SVG_NS, 'svg');
+  el.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  el.setAttribute('width', '100%');
+  el.setAttribute('height', h);
+  el.setAttribute('preserveAspectRatio', 'none');
+  return el;
+}
+
+function polyPoints(pts, w, h, padY = 4) {
+  const min = Math.min(...pts), max = Math.max(...pts);
+  const range = (max - min) || 1;
+  const xs = pts.map((_, i) => (i / (pts.length - 1)) * w);
+  const ys = pts.map(p => h - padY - ((p - min) / range) * (h - 2 * padY));
+  return { xs, ys, pairs: xs.map((x, i) => `${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' ') };
+}
+
+/* ── TrendLine cards ──────────────────────────────────────── */
+function buildTrendCard(data, containerId) {
+  const W = 228, H = 72;
+  const svg = makeSvg(W, H);
+
+  const { xs, ys, pairs } = polyPoints(data.points, W, H);
+
+  // target line
+  const min = Math.min(...data.points), max = Math.max(...data.points);
+  const range = (max - min) || 1;
+  const targetY = H - 4 - ((data.target - min) / range) * (H - 8);
+  if (data.target >= min && data.target <= max + (max - min) * 0.3) {
+    const tl = document.createElementNS(SVG_NS, 'line');
+    tl.setAttribute('x1', 0); tl.setAttribute('x2', W);
+    tl.setAttribute('y1', targetY); tl.setAttribute('y2', targetY);
+    tl.setAttribute('stroke', 'rgba(255,255,255,0.16)');
+    tl.setAttribute('stroke-width', '1');
+    tl.setAttribute('stroke-dasharray', '3,3');
+    svg.appendChild(tl);
+  }
+
+  // area fill
+  const fillPoly = document.createElementNS(SVG_NS, 'polygon');
+  const fillPts = `0,${H} ${pairs} ${W},${H}`;
+  fillPoly.setAttribute('points', fillPts);
+  fillPoly.setAttribute('fill', 'rgba(248,36,8,0.07)');
+  svg.appendChild(fillPoly);
+
+  // stroke line
+  const poly = document.createElementNS(SVG_NS, 'polyline');
+  poly.setAttribute('points', pairs);
+  poly.setAttribute('fill', 'none');
+  poly.setAttribute('stroke', 'var(--mip-showcase-chart-series-1)');
+  poly.setAttribute('stroke-width', '1.5');
+  poly.setAttribute('stroke-linecap', 'round');
+  poly.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(poly);
+
+  // dots
+  xs.forEach((x, i) => {
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1));
+    c.setAttribute('cy', ys[i].toFixed(1));
+    c.setAttribute('r', i === xs.length - 1 ? '3.5' : '2.5');
+    c.setAttribute('fill', '#ffffff');
+    c.setAttribute('stroke', 'rgba(248,36,8,0.55)');
+    c.setAttribute('stroke-width', '2');
+    svg.appendChild(c);
+  });
+
+  const STATUS_COLOR = { ok: '#5fc79a', warn: '#e0a44a', risk: '#ff6a4d' };
+  const statusColor = STATUS_COLOR[data.status] || '#e0a44a';
+
+  const card = document.createElement('div');
+  card.className = 'trend-card';
+  card.innerHTML = `
+    <div class="trend-header">
+      <span class="trend-title">${data.title}</span>
+      <span class="trend-badge ${data.status}">${data.label}</span>
+    </div>
+    <div class="trend-svg-wrap"></div>
+    <div class="trend-footer">
+      <span class="trend-foot-label">${data.months[0]}</span>
+      <span class="trend-foot-label" style="color:${statusColor};font-weight:500">${data.points.at(-1)}${data.unit}</span>
+      <span class="trend-foot-label">${data.months.at(-1)}</span>
+    </div>
+  `;
+  card.querySelector('.trend-svg-wrap').appendChild(svg);
+  return card;
+}
+
+const trendContainer = document.getElementById('trend-cards');
+const D = window.SHOWCASE_DATA;
+[D.TREND_SAMPLES.onTime, D.TREND_SAMPLES.leadTime, D.TREND_SAMPLES.defectRate].forEach(t => {
+  const wrap = document.createElement('div');
+  const label = document.createElement('p');
+  label.className = 'label-above';
+  label.textContent = `status: ${t.status}`;
+  wrap.appendChild(label);
+  wrap.appendChild(buildTrendCard(t));
+  trendContainer.appendChild(wrap);
+});
+
+/* ── DonutChart ───────────────────────────────────────────── */
+function buildDonut(data) {
+  const R = 38, STROKE = 14, CX = 48, CY = 48;
+  const circ = 2 * Math.PI * R;
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 96 96');
+  svg.setAttribute('width', '96');
+  svg.setAttribute('height', '96');
+
+  // background circle
+  const bg = document.createElementNS(SVG_NS, 'circle');
+  bg.setAttribute('cx', CX); bg.setAttribute('cy', CY); bg.setAttribute('r', R);
+  bg.setAttribute('fill', 'none');
+  bg.setAttribute('stroke', 'rgba(255,255,255,0.06)');
+  bg.setAttribute('stroke-width', STROKE);
+  svg.appendChild(bg);
+
+  let offset = 0;
+  data.segments.forEach(seg => {
+    const dash = (seg.pct / 100) * circ;
+    const gap  = circ - dash;
+    const arc = document.createElementNS(SVG_NS, 'circle');
+    arc.setAttribute('cx', CX); arc.setAttribute('cy', CY); arc.setAttribute('r', R);
+    arc.setAttribute('fill', 'none');
+    arc.setAttribute('stroke', seg.color);
+    arc.setAttribute('stroke-width', STROKE);
+    arc.setAttribute('stroke-dasharray', `${dash.toFixed(2)} ${gap.toFixed(2)}`);
+    arc.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+    arc.setAttribute('transform', `rotate(-90 ${CX} ${CY})`);
+    arc.setAttribute('stroke-linecap', 'butt');
+    svg.appendChild(arc);
+    offset += dash;
+  });
+
+  const legendHtml = data.segments.map(s => `
+    <div class="donut-legend-item">
+      <span class="donut-legend-dot" style="background:${s.color}"></span>
+      <span style="flex:1">${s.label}</span>
+      <span class="donut-legend-pct">${s.pct}%</span>
+    </div>
+  `).join('');
+
+  const card = document.createElement('div');
+  card.className = 'donut-card';
+  card.innerHTML = `
+    <div class="donut-title">${data.title}</div>
+    <div class="donut-body">
+      <div class="donut-svg-wrap">
+        <div class="donut-center">
+          <span class="donut-center-val">${data.center.value}</span>
+          <span class="donut-center-sub">${data.center.sub}</span>
+        </div>
+      </div>
+      <div class="donut-legend">${legendHtml}</div>
+    </div>
+  `;
+  card.querySelector('.donut-svg-wrap').prepend(svg);
+  return card;
+}
+
+const donutContainer = document.getElementById('donut-cards');
+[
+  { data: D.DONUT_SUPPLIER, label: '4-segment (spend)' },
+  { data: D.DONUT_REGIONAL, label: '4-segment (region)' },
+].forEach(({ data, label }) => {
+  const wrap = document.createElement('div');
+  const p = document.createElement('p');
+  p.className = 'label-above'; p.textContent = label;
+  wrap.appendChild(p);
+  wrap.appendChild(buildDonut(data));
+  donutContainer.appendChild(wrap);
+});
+
+/* ── RankedRows ───────────────────────────────────────────── */
+function buildRanked(data, el, showBar = true) {
+  el.innerHTML = `<div class="ranked-title">${data.title}</div>` +
+    data.rows.map(r => `
+      <div class="ranked-row">
+        <span class="ranked-rank">${r.rank}</span>
+        <span class="ranked-label">${r.label}</span>
+        ${showBar ? `<div class="ranked-bar-wrap"><div class="ranked-bar" style="width:${r.pct}%"></div></div>` : ''}
+        <span class="ranked-val">${r.val}</span>
+      </div>
+    `).join('');
+}
+
+buildRanked(D.RANKED_DEFECT, document.getElementById('ranked-defect'), true);
+buildRanked(D.RANKED_SPEND,  document.getElementById('ranked-spend'),  true);
+buildRanked(D.RANKED_DEFECT, document.getElementById('ranked-plain'),  false);
+
+/* ── AnswerTable ──────────────────────────────────────────── */
+const STATUS_CLASS = { ok: 'td-ok', warn: 'td-warn', risk: 'td-risk' };
+const STATUS_TEXT  = { ok: 'On track', warn: 'Critical', risk: 'Critical' };
+
+function buildTable(data, el, showAll = false) {
+  const rows = showAll ? data.rows : data.rows.slice(0, 5);
+  const header = `
+    <div class="answer-table-header">
+      <span class="answer-table-title">${data.title}</span>
+      ${!showAll ? '<span class="answer-table-expand">Show all</span>' : ''}
+    </div>`;
+  const tHead = `<thead><tr>${data.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+  const tBody = `<tbody>${rows.map(r => `
+    <tr>
+      ${r.cols.map((c, i) => `<td class="${i > 0 ? 'td-num' : ''}">${c}</td>`).join('')}
+      <td class="td-status ${STATUS_CLASS[r.status]}">${STATUS_TEXT[r.status]}</td>
+    </tr>`).join('')}
+  </tbody>`;
+  el.innerHTML = `${header}<div class="answer-table"><table>${tHead}${tBody}</table></div>`;
+}
+
+buildTable(D.TABLE_SUPPLIER, document.getElementById('table-truncated'), false);
+buildTable(D.TABLE_SUPPLIER, document.getElementById('table-expanded'),  true);
+
+/* ── ResponseCard ranked viz ─────────────────────────────── */
+buildRanked(D.RANKED_DEFECT, document.getElementById('rc-ranked-viz'), true);
+buildTable(D.TABLE_SUPPLIER,  document.getElementById('rc-table-viz'),  false);
+
+/* ── Thread ranked viz ───────────────────────────────────── */
+buildRanked(D.RANKED_DEFECT, document.getElementById('thread-ranked-viz'), true);
+</script>
+<script src="live-chat-embedded.js"></script>
+<script src="interaction-fixes.js"></script>
+</body>
+</html>

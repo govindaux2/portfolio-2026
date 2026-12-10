@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@ncdai/react-wheel-picker": "^1.2.3",
     "@react-three/fiber": "^9.6.1",
+    "@rive-app/react-canvas": "^4.42.0",
     "@xyflow/react": "^12.11.3",
     "gsap": "^3.15.0",
     "lottie-react": "^2.4.1",

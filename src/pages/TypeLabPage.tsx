@@ -4,7 +4,7 @@ import './type-lab.css';
 
 type FontId = 'editorial' | 'literary' | 'studio';
 type ThemeId = 'dark' | 'light';
-type SlideId = 'name' | 'essay' | 'manufacturing' | 'nile' | 'banking';
+type SlideId = 'name' | 'essay' | 'manufacturing' | 'illumine' | 'banking';
 
 const fonts: { id: FontId; name: string; note: string }[] = [
   { id: 'editorial', name: 'Editorial', note: 'Crimson Pro + DM Sans' },
@@ -20,10 +20,10 @@ const works = [
     alt: 'A manufacturing worker holding a tablet in a factory',
   },
   {
-    id: 'nile' as const,
-    title: 'Nile AI Assistant',
-    image: '/work/nile.jpg?v=14',
-    alt: 'An engineer looking at a tablet between server racks',
+    id: 'illumine' as const,
+    title: 'Illumine AI Assistant',
+    image: '/work/illumine.jpg?v=15',
+    alt: 'A teacher with a phone, sitting with young children in a preschool',
   },
   {
     id: 'banking' as const,
@@ -33,7 +33,7 @@ const works = [
   },
 ];
 
-const slides: SlideId[] = ['name', 'essay', 'manufacturing', 'nile', 'banking'];
+const slides: SlideId[] = ['name', 'essay', 'manufacturing', 'illumine', 'banking'];
 
 export function TypeLabPage() {
   const [font, setFont] = useState<FontId>('editorial');

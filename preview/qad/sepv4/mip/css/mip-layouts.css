@@ -1,0 +1,34 @@
+@import url("./mip-design-system.css");
+
+/* MIP screen archetype layouts. These classes encode spacing and hierarchy so
+   generated screens do not collapse into a generic card wall. */
+.mip-app-shell{min-height:100vh;padding-top:56px;padding-left:56px}
+.mip-content{width:min(1600px,100%);margin:0 auto;padding:32px;display:grid;gap:32px}
+.mip-page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.mip-page-header__copy{max-width:760px}.mip-page-header__copy p{margin:10px 0 0;color:var(--mip-slate);font-size:16px}
+.mip-page-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.mip-context-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mip-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mip-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.75fr);gap:24px;align-items:start}
+.mip-analysis-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.mip-analysis-main{display:grid;gap:24px;min-width:0}.mip-analysis-rail{display:grid;gap:16px;position:sticky;top:80px}
+.mip-table-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.mip-onboarding-shell{width:min(1080px,100%);margin:0 auto;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+.mip-onboarding-main{display:grid;gap:24px}.mip-onboarding-summary{display:grid;gap:16px;position:sticky;top:32px}
+.mip-form-section{display:grid;gap:20px;padding-block:4px}.mip-form-section+.mip-form-section{border-top:1px solid var(--mip-line);padding-top:24px}
+.mip-ai-layout{width:min(980px,100%);margin:0 auto;padding:32px;display:grid;gap:20px}
+.mip-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mip-toolbar__group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mip-section-header{display:flex;align-items:end;justify-content:space-between;gap:20px}.mip-section-header p{margin:6px 0 0;color:var(--mip-slate)}
+.mip-empty-region{min-height:240px;display:grid;place-items:center;text-align:center;padding:32px}
+
+@media(max-width:1060px){
+  .mip-content{padding:24px;gap:24px}.mip-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .mip-dashboard-grid,.mip-analysis-layout{grid-template-columns:1fr}.mip-analysis-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mip-onboarding-shell{padding:24px;grid-template-columns:1fr}.mip-onboarding-summary{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .mip-app-shell{padding-left:0}.mip-content,.mip-ai-layout,.mip-onboarding-shell{padding:16px;gap:20px}
+  .mip-page-header{display:grid}.mip-page-actions{justify-content:flex-start}.mip-kpi-grid{grid-template-columns:1fr}
+  .mip-analysis-rail,.mip-onboarding-summary{grid-template-columns:1fr}.mip-section-header{display:grid;align-items:start}
+}

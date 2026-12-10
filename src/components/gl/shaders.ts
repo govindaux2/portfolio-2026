@@ -36,6 +36,36 @@ void main() {
 }
 `;
 
+// Case index. Same streak, split into red, green, and blue.
+export const casesHomeFrag = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform float uTime;
+uniform vec2 uMouse;
+uniform float uAspect;
+
+void main() {
+  vec2 p = vUv * 2.0 - 1.0;
+  p.x *= uAspect;
+
+  float travel = uTime * 0.35;
+  float r = 0.028 / abs(p.y + sin((p.x + 0.018 + travel) * 1.05) * 0.42);
+  float g = 0.028 / abs(p.y + sin((p.x + travel) * 1.05) * 0.42);
+  float b = 0.028 / abs(p.y + sin((p.x - 0.018 + travel) * 1.05) * 0.42);
+  float gold = 0.02 / abs(p.y + sin((p.x + travel) * 1.05) * 0.42);
+  vec3 lines = vec3(r, g, b);
+  lines = lines / (1.0 + lines);
+  lines *= vec3(0.92, 0.62, 0.34);
+  vec3 gilt = vec3(0.78, 0.52, 0.22) * (gold / (1.0 + gold));
+
+  float dist = length(p);
+  float presence = mix(0.45, 1.0, smoothstep(0.15, 1.2, dist));
+  vec3 bg = vec3(0.055, 0.047, 0.043);
+  vec3 col = bg + (lines + gilt * 0.55) * presence;
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
 // Gallery pieces. Each is intentionally distinct.
 export const ribbonFrag = /* glsl */ `
 precision highp float;

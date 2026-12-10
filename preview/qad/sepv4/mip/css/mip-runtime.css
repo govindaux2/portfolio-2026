@@ -1,0 +1,176 @@
+@import url("./mip-fonts.css");
+@import url("./mip-design-system.css");
+@import url("./mip-components.css");
+@import url("./mip-chart-components.css");
+@import url("./mip-responsive.css");
+@import url("./mip-layouts.css");
+@import url("./mip-motion.css");
+
+/* Typography correction for source pages */
+html,body{font-family:var(--mip-font)!important;font-size:14px!important;color:var(--mip-ink)!important}
+body{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(242,247,253,.86)),url("../patterns/png/mip-page-bg-desktop.png") center top/cover fixed no-repeat!important}
+body::before{background-image:url("../patterns/png/mip-dot-mesh-soft.png")!important;background-size:cover!important;opacity:.35!important}
+h1,.h1{font-size:32px!important;font-weight:500!important}h2,.h2,.title{font-size:24px!important;font-weight:500!important}h3,.h3{font-size:16px!important;font-weight:500!important}
+p,.body,.lead,.hint,.caption,.tiny,.label,.kicker,.eyebrow,.field-label,.event-desc,.card-copy{font-size:14px!important;line-height:1.5!important}
+small,.field-help,.error-text{font-size:12px!important}.label,.kicker,.eyebrow{text-transform:none!important;letter-spacing:.02em!important;color:var(--mip-slate)!important}
+b,strong{font-weight:500!important}
+
+/* Source-page card aliases */
+.card,.panel,.soft-section,.source-panel,.source-header,.foundation-panel,.module-card,.chart-card,.control-card,.field-card,.stage-card,.state-tile,.mini,.detail,.event-card,.prompt-row,.answer-row,.ai-thread,.screen{
+  border-radius:4px!important;border:1px solid transparent!important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,249,255,.80)) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,1),rgba(130,166,217,.44),rgba(255,255,255,.90)) border-box!important;
+  box-shadow:var(--mip-shadow-card)!important;backdrop-filter:blur(22px) saturate(138%)!important;-webkit-backdrop-filter:blur(22px) saturate(138%)!important
+}
+.card::after,.screen::before,.ribbon-bg,.divider-ribbon{display:none!important}
+.panel,.source-panel,.source-header,.control-card,.field-card,.stage-card{padding:24px!important}
+
+/* Buttons: retain legacy markup, enforce solid blue and animation. */
+.btn,.qad-btn{
+  position:relative!important;min-height:40px!important;border-radius:4px!important;border:1px solid transparent!important;background:var(--mip-blue)!important;color:#fff!important;
+  font:500 14px/1 var(--mip-font)!important;box-shadow:0 12px 26px rgba(20,87,217,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;overflow:hidden!important
+}
+.btn:hover,.qad-btn:hover{background:var(--mip-blue-hover)!important}.btn:active,.btn.is-running,.btn.is-animating,.qad-btn:active,.qad-btn.is-running{background:var(--mip-blue-pressed)!important}
+.btn.secondary,.qad-btn--secondary{background:#fff!important;color:var(--mip-ink)!important;border-color:var(--mip-ink)!important;box-shadow:0 8px 18px rgba(48,83,132,.08)!important}
+.btn.ghost,.qad-btn--ghost{background:transparent!important;color:var(--mip-blue)!important;border-color:transparent!important;box-shadow:none!important}
+.link-action,.btn.link{color:var(--mip-blue)!important}
+.btn .bits i,.qad-btn .data-dash{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),rgba(190,215,255,.96),transparent)!important;
+  border-radius:4px!important
+}
+.btn.is-running .bits i,.btn.is-animating .bits i,.btn:hover .bits i{animation:bitRun .82s var(--mip-ease) forwards!important}
+.qad-btn.is-running .data-dash,.qad-btn:hover .data-dash{animation:qadDataDashSweep .76s var(--mip-ease) forwards!important}
+
+.btn.danger,.qad-btn--danger,.mip-btn--danger{background:var(--mip-danger)!important;color:#fff!important;border-color:var(--mip-danger)!important}
+.btn.danger:hover,.qad-btn--danger:hover,.mip-btn--danger:hover{background:#B42318!important}
+
+.btn.link,.btn.ghost,.qad-btn--ghost,.qad-btn--link{background:transparent!important;color:var(--mip-blue)!important;border-color:transparent!important;box-shadow:none!important;padding-left:2px!important;padding-right:2px!important}
+.btn.link:hover,.btn.ghost:hover,.qad-btn--ghost:hover,.qad-btn--link:hover{background:transparent!important;text-decoration:underline;text-underline-offset:3px}
+.state-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+/* White/light-blue navigation only */
+.nav-shell,.nav-rail,.rail,.left-nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(237,246,255,.92)),url("../patterns/png/mip-left-nav-rail.png") center top/100% auto no-repeat!important;
+  border-color:rgba(104,139,187,.20)!important;box-shadow:10px 0 30px rgba(48,83,132,.07)!important;color:var(--mip-slate)!important
+}
+.nav-item{color:var(--mip-slate)!important;background:transparent!important;border-radius:4px!important}
+.nav-item:hover{color:var(--mip-ink)!important;background:rgba(20,87,217,.07)!important}
+.nav-item.active,.nav-item.is-active{color:var(--mip-blue)!important;background:rgba(230,240,255,.96)!important;box-shadow:inset 0 0 0 1px rgba(20,87,217,.16),0 10px 24px rgba(20,87,217,.10)!important}
+.active-lens{background:rgba(230,240,255,.92)!important;box-shadow:inset 0 0 0 1px rgba(20,87,217,.15),0 12px 28px rgba(20,87,217,.10)!important}
+.active-lens::before{background:var(--mip-blue)!important}
+
+/* Header and light AI chat */
+.app-header,.topbar,.viewer-bar,.chat-header{
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(235,245,255,.90)),url("../patterns/png/mip-header-signal.png") center/cover no-repeat!important;
+  color:var(--mip-ink)!important;border-color:rgba(104,139,187,.20)!important;box-shadow:0 12px 34px rgba(48,83,132,.10)!important
+}
+.source-stage,.chat-shell,.chat-body,.thread,.ai-thread,.conversation{
+  color:var(--mip-ink)!important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(230,241,255,.89)),url("../patterns/png/mip-ai-chat-bg-desktop.png") center/cover no-repeat!important
+}
+.chat-shell{border:1px solid rgba(104,139,187,.28)!important;box-shadow:var(--mip-shadow-float)!important}
+.chat-shell *{color:inherit}
+.chat-title p,.chat-state,.chat-meta,.answer-copy,.message-meta{color:var(--mip-slate)!important}
+.prompt-row,.user-message,.message.user{background:#EAF2FF!important;border-color:rgba(20,87,217,.14)!important;color:var(--mip-ink)!important}
+.answer-row,.ai-message,.message.ai{background:transparent!important;border:0!important;color:var(--mip-ink)!important}
+.composer,.ai-command-bar,.command-bar{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(232,242,255,.92)),url("../patterns/png/mip-command-bar-bg.png") center/cover no-repeat!important;
+  border:1px solid rgba(20,87,217,.20)!important;color:var(--mip-ink)!important;box-shadow:0 14px 34px rgba(48,83,132,.12)!important
+}
+.unique-note,.demo-cell.dark,.merge-note{background:linear-gradient(145deg,#F7FBFF,#E7F1FF)!important;color:var(--mip-ink)!important;border-color:rgba(104,139,187,.24)!important}
+.unique-note p,.demo-cell.dark small,.merge-note p{color:var(--mip-slate)!important}
+
+/* Forms, tabs and status */
+.input,.field-control,select,input,textarea{border-radius:4px!important;font-size:14px!important;color:var(--mip-ink)!important}
+.tabs{border-radius:4px!important;background:#F2F7FD!important}.tab{border-radius:4px!important;font-size:14px!important}.tab.active{background:#fff!important;color:var(--mip-blue)!important;box-shadow:0 8px 20px rgba(48,83,132,.10)!important}
+.check.on,.radio.on,.control-checkbox.is-checked,.control-radio.is-checked{border-color:var(--mip-blue)!important;box-shadow:0 0 0 4px rgba(20,87,217,.08)!important}
+.check.on::after,.control-checkbox svg{border-color:var(--mip-blue)!important;stroke:var(--mip-blue)!important}.radio.on::after,.control-radio.is-checked::after{background:var(--mip-blue)!important}
+.toggle.on,.qad-toggle.is-on{background:var(--mip-blue)!important}
+.status-text.risk{color:var(--mip-danger)!important}.status-text.ok{color:var(--mip-success)!important}.status-text.watch{color:var(--mip-blue)!important}
+
+/* Stepper: no black completed state */
+.step.completed .step-node,.state-tile.completed .step-node{background:var(--mip-blue)!important;border-color:var(--mip-blue)!important;color:#fff!important}
+.step.active .step-node,.state-tile.active .step-node{color:var(--mip-blue)!important;border-color:rgba(20,87,217,.34)!important;box-shadow:0 0 0 6px rgba(20,87,217,.065),0 10px 24px rgba(20,87,217,.10)!important}
+.stepper-fill,.progress-meter i{background:var(--mip-blue)!important}
+
+/* Modern charts, controlled width */
+.chart-grid{gap:24px!important}.chart-card{min-width:0!important;min-height:340px!important;padding:0!important}
+.chart-inner{padding:20px!important}.chart-area{min-height:240px!important;height:clamp(240px,26vw,340px)!important}
+.chart-area::before,.chartbox::before{content:"";position:absolute;inset:0;background:url("../patterns/png/mip-chart-grid-overlay.png") center/cover no-repeat;opacity:.45;pointer-events:none}
+.chart-area svg,.chartbox svg{position:relative;z-index:1;width:100%!important;height:100%!important;display:block!important;overflow:visible!important}
+.gridline{stroke:#D9E4F0!important}.axis text,.axis-label{fill:#53657C!important;font-size:12px!important}
+.line-blue{stroke:#2563EB!important;fill:none!important}.bar-actual{fill:#2563EB!important;stroke:none!important}.line-teal{stroke:#60A5FA!important}.bar-plan{fill:#CBD5E1!important}.line-target{stroke:#34D399!important}
+.legend,.footer-line{font-size:14px!important;color:var(--mip-slate)!important}
+
+/* Remove old red/orange decoration, retain semantic danger only. */
+.kicker::after,.eyebrow::after,.source-note i,.brand-note i,.system-chip i,.meta-dot,.card-foot i,.loader-card i,.dot{background:var(--mip-blue)!important;box-shadow:0 0 12px rgba(20,87,217,.34)!important}
+.red:not(.danger):not(.error),.up{color:var(--mip-blue)!important}
+
+/* Placeholder brand geometry only; final logo replaces it later. */
+.qad-mark,.mark-small,.dock-mark,.story-mark,.app-logo svg,.ai-mark svg{filter:none!important}
+@media(max-width:1060px){body{background-image:linear-gradient(135deg,rgba(255,255,255,.96),rgba(242,247,253,.86)),url("../patterns/png/mip-page-bg-tablet.png")!important}}
+@media(max-width:680px){body{background-image:linear-gradient(135deg,rgba(255,255,255,.96),rgba(242,247,253,.86)),url("../patterns/png/mip-page-bg-mobile.png")!important}.panel,.source-panel,.source-header,.control-card,.field-card,.stage-card{padding:16px!important}}
+
+/* MIP v42 source-page corrections */
+.card,.panel,.soft-section,.source-panel,.source-header,.foundation-panel,.module-card,.chart-card,.control-card,.field-card,.stage-card,.state-tile,.mini,.detail,.event-card,.prompt-row,.answer-row,.ai-thread,.screen{
+  background:rgba(255,255,255,.94) padding-box,
+             linear-gradient(135deg,rgba(255,255,255,1),rgba(176,193,216,.64) 56%,rgba(231,238,247,.90)) border-box!important;
+}
+
+/* Navigation is deliberately quiet: no PNG, grid, circuit or noise. */
+.nav-shell,.nav-rail,.rail,.left-nav{
+  background:rgba(255,255,255,.96)!important;background-image:none!important;
+  box-shadow:8px 0 28px rgba(48,83,132,.06)!important;
+}
+.nav-item{position:relative!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.nav-item:hover{background:transparent!important}
+.nav-item.active,.nav-item.is-active{background:transparent!important;box-shadow:none!important;color:var(--mip-blue)!important}
+.nav-item.active::after,.nav-item.is-active::after{
+  content:""!important;position:absolute!important;left:50%!important;bottom:2px!important;width:6px!important;height:6px!important;
+  border-radius:50%!important;background:var(--mip-blue)!important;transform:translateX(-50%)!important;
+  box-shadow:0 0 0 3px rgba(20,87,217,.08),0 4px 10px rgba(20,87,217,.18)!important;
+}
+.nav-item.is-settling svg,.nav-item.is-settling [data-icon]{animation:mipNavIconSettle .34s var(--mip-ease)!important}
+
+/* AI chat readability: no white text and no dark surface. */
+.mip-ai-reference-page,.mip-ai-reference-page body{background:linear-gradient(135deg,#FFFFFF,#F2F6FC)!important}
+.mip-ai-reference-page body::before,.mip-ai-reference-page body::after{display:none!important}
+.mip-ai-reference-page .source-stage{position:relative!important;inset:auto!important;min-height:100vh!important;padding:40px!important;display:grid!important;place-items:center!important}
+.mip-ai-reference-page .chat-shell{
+  width:min(760px,100%)!important;height:min(820px,calc(100vh - 80px))!important;position:relative!important;
+  background:rgba(255,255,255,.96)!important;color:var(--mip-ink)!important;border:1px solid #CDD9E8!important;box-shadow:var(--mip-shadow-float)!important;
+}
+.mip-ai-reference-page .chat-shell,.mip-ai-reference-page .chat-shell *{color:var(--mip-ink)!important}
+.mip-ai-reference-page .chat-title p,.mip-ai-reference-page .chat-state,.mip-ai-reference-page .hint,.mip-ai-reference-page .day-note,.mip-ai-reference-page .axis-labels{color:var(--mip-slate)!important}
+.mip-ai-reference-page .msg.user .bubble{background:#EEF5FF!important;border-color:#C9DBF7!important;color:var(--mip-ink)!important}
+.mip-ai-reference-page .msg.ai .bubble{background:transparent!important;border:0!important;color:var(--mip-ink)!important;box-shadow:none!important}
+.mip-ai-reference-page .response-card{background:#fff!important;border:1px solid #D4DEEA!important;color:var(--mip-ink)!important;box-shadow:var(--mip-shadow-soft)!important}
+.mip-ai-reference-page .composer{background:#F7FAFE!important;border-top:1px solid #D4DEEA!important}
+.mip-ai-reference-page .composer .input{background:#fff!important;border-color:#C9D6E6!important;color:var(--mip-slate)!important}
+.mip-ai-reference-page .suggestions button{background:#fff!important;color:var(--mip-blue)!important;border-color:#C7D6EA!important}
+.mip-ai-reference-page .dark-btn{background:var(--mip-blue)!important;color:#fff!important;border-color:var(--mip-blue)!important}
+.mip-ai-reference-page .link-btn{background:transparent!important;color:var(--mip-blue)!important}
+.mip-ai-reference-page .risk-chip{color:var(--mip-danger)!important}
+.mip-ai-reference-page .metric.bad strong{color:var(--mip-danger)!important}
+.mip-ai-reference-page .typing b{background:var(--mip-blue)!important}
+
+/* V41 rail simplification: brand dock plus icons only. */
+.nav-shell::before,.nav-shell::after,.rail-thread,.active-lens,.nav-bottom,.mini-status{display:none!important}
+.nav-items{gap:7px!important}
+.nav-item.active,.nav-item.is-active{filter:none!important}
+.nav-item.active .icon,.nav-item.is-active .icon{transform:none!important}
+
+/* V42 type floor for active HTML sources. SVG labels and compact UI remain 14px. */
+.mip-runtime-page :is(span,a,label,button,input,select,textarea,td,th,p,li,strong,b){font-size:14px!important}
+.mip-runtime-page svg text{font-size:14px!important;font-family:var(--mip-font)!important}
+.mip-runtime-page :is(.field-help,.error-text,.validation-message){font-size:12px!important}
+.mip-runtime-page .code-note{font-size:14px!important}
+@media(max-width:680px){
+  .mip-runtime-page{overflow-x:hidden!important}
+  .mip-runtime-page .mip-tabs-showcase>.mip-grid,
+  .mip-runtime-page .mip-tabs-showcase .mip-card>.mip-grid{grid-template-columns:minmax(0,1fr)!important}
+  .mip-runtime-page .mip-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+  .mip-runtime-page .mip-tabs .mip-tab{flex:0 0 auto}
+  .mip-runtime-page .source-panel,.mip-runtime-page .soft-section,.mip-runtime-page .panel{max-width:100%!important;min-width:0!important}
+  .mip-runtime-page .table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
+}

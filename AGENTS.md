@@ -28,11 +28,17 @@ npm run dev             # open http://localhost:5173/  (e.g. /flow)
 
 ### Routes worth knowing (React Router)
 
-- `/` — home page (`src/pages/Home.tsx`). Visible content is the hero only: name, write-up, and My recent work. Sections below that are hidden; see `HIDDEN.md`.
-- `/work/manufacturing`, `/work/nile`, `/work/banking` — recent-work pages (`src/pages/WorkProjectPage.tsx`). Left 70% is the photo, right rail is the client and caption. One screen, no section scroll.
+- `/manufacturingv2` — manufacturing case in the credit-risk chapter layout (forest, sticky chapter rail, one idea per screen). Copy is stand-in, close to the supply-delay story. Other cases are not on this layout yet.
+- `/` — case index (`src/pages/CasesHomePage.tsx`). Manufacturing v2 palette (warm paper, amber, Inter Tight) and a featured-project switcher for three chapters: `/illuminev2`, `/ndlav2`, `/manufacturingv2`. The shader does not load on this route.
+- `/illuminev2/play` — the meal prototype full screen. On a phone, the case opens this instead of keeping the phone inside the chapter.
+- `/archive` — previous shader home (`src/pages/Home.tsx`, edition `archive`), lazy-loaded. Old `/work/...` menu.
+- `/work/mountfinder` — Trelleborg **MountFinder Pro** case, baked from `preview/mountfinder.html` (same editorial system as the manufacturing case). Opens on `/work/mountfinder/case`.
+- `/work/manufacturing` — QAD **Story · TL;DR**: cover (Play demo) first, then case-study sections via the rail dots. Rail = section title + copy; main stage = cards / map / notes. Design system + design-system iframe stay pinned in the rail. Old overview lives at `/work/manufacturing/archive`. Full case at `/work/manufacturing/case`.
+- `/work/illumine`, `/work/banking` — recent-work pages (`src/pages/WorkProjectPage.tsx`). Left 70% is the photo, right rail is the client and caption. One screen, no section scroll. `/work/nile` redirects to `/work/illumine`.
 - `/prototypes/:slug` — internal case study page; the only internal prototype is `ledgerline` (`/prototypes/ledgerline`). Other prototypes in `src/data/work.ts` are external (`href`) links. Hidden from the menu; see `HIDDEN.md`.
 - `/lab/glass` and `/lab/glass/v1` — "Glass Lab" experiment pages.
 - `/lab/loop` — full-viewport “human in the loop” study (`src/pages/LoopHeroPage.tsx`). One R3F canvas. Tuner lock/copy JSON is local only (`lab.loop.params.v2`).
+- `/lab/illumine-ds/plan` and `/lab/illumine-ds/type` — Illumine design system. The bar is light or dark only. Type combos are Close, Name, and Room. Rules: `src/design-systems/illumine/RULES.md`.
 - `/flow` — "Flow" workflows list; `/flow/:id` — free-flowing node canvas editor (drag cards, connect them, attach images). Built on `@xyflow/react` (React Flow), lazy-loaded. Workflows are saved to browser `localStorage` (key `flow.workflows.v1`) via `src/flow/storage.ts` — there is no backend, so data is per-browser and does not sync across devices.
 
 ### Working preferences
@@ -40,6 +46,7 @@ npm run dev             # open http://localhost:5173/  (e.g. /flow)
 - Do not create screen recordings unless they are genuinely necessary to prove a change (e.g. a tricky visual/interaction fix). Prefer skipping recordings otherwise.
 - Govinda is a designer. Before turning a one-off lab into a shared system, ask in plain English. See `.cursor/skills/keep-easy/SKILL.md`.
 - GPU / hero / jitter: `.cursor/skills/site-smooth/SKILL.md`.
+- **No content iframes** for work/case/preview pages — keep real DOM so design mode can select. Rule: `.cursor/rules/no-content-iframes.mdc`. Use `InlineHtmlDoc` or React instead. YouTube lightbox only.
 
 ### Deploy (keep this boring)
 

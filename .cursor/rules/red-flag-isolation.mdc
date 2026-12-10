@@ -1,0 +1,38 @@
+---
+description: RED FLAG — never iframe or naked-inline foreign HTML without asking bake vs frame
+alwaysApply: true
+---
+
+# RED FLAG — isolation / iframe / bake-or-frame (universal)
+
+**This is a red flag.** Surface it as **RED FLAG** in chat. Do not soft-pedal.
+
+## When it triggers
+
+Any time existing HTML/CSS (case study, `preview/**`, playbook, design-system board) must show inside another page or the React shell.
+
+## Stop. Ask. Wait.
+
+Do **not** decide. Do **not** iframe. Do **not** naked-inline into the host document. Do **not** rewrite the look.
+
+Ask Govinda, labeled **RED FLAG**, with exactly two options:
+
+1. **Bake** — reuse that file’s HTML + CSS as-is in **light DOM** via `InlineHtmlDoc` (or paste into the slot). Must stay selectable. Quarantine host CSS collisions. Do **not** use Shadow DOM for editable content.
+2. **Frame** — treat it as another full document; only if they say frame.
+
+One line on risk: design-mode select vs style collision.
+
+Wait for the pick.
+
+## Correct bake (this repo)
+
+- Source of truth = the preview HTML file (e.g. `preview/qad-manufacturing.html`) and its CSS/fonts.
+- Mount with `InlineHtmlDoc` in light DOM. Fonts come from that file (URL rewrite to `/fonts/` only).
+- Quarantine portfolio `.hero` / `.work-project-stage h1` in `work-project.css`.
+- Cross-check iframes (`case-iframe`, `system-iframe`) only when they ask to keep them.
+
+## Never
+
+- `<iframe>` for a piece being aligned
+- Temporary iframe for isolation
+- Regenerating tiles/CSS to dodge the question

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What the answer words mean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #161311;
+      --paper-2: #221c18;
+      --ink: #f6f1ea;
+      --ink-70: rgba(246, 241, 234, 0.74);
+      --ink-50: rgba(246, 241, 234, 0.54);
+      --rule: rgba(246, 241, 234, 0.13);
+      --accent-ink: #f0b56a;
+      --accent-fill: #e7a15a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter Tight", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    p, h1, h2, h3, ol { margin: 0; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 48px;
+      background: #161311;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .nav a { text-decoration: none; font-weight: 600; }
+    .nav-now { color: var(--ink-50); font-variant-numeric: tabular-nums; }
+    .nav-now b { color: var(--ink); font-weight: 500; }
+    .progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--accent-fill);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+    .hero, .chapter {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 96px 48px;
+    }
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 28px;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 72px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    h1 span { color: var(--accent-ink); }
+    .hero-lead {
+      max-width: 46ch;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--ink-70);
+    }
+    .index {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 28px;
+      margin-top: 12px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      list-style: none;
+      padding-left: 0;
+    }
+    .index a {
+      display: block;
+      padding: 8px 0;
+      text-decoration: none;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-70);
+    }
+    .index a:hover { color: var(--ink); }
+    .index span {
+      display: block;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--accent-ink);
+    }
+    .chapter {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      column-gap: 64px;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+    }
+    .marker b {
+      display: block;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .marker em {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-50);
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    .what {
+      margin-top: 24px;
+      max-width: 64ch;
+      color: var(--ink-70);
+      line-height: 1.6;
+    }
+    .what strong { color: var(--ink); font-weight: 600; }
+    .ex {
+      margin-top: 32px;
+      max-width: 68ch;
+      padding: 28px 28px 32px;
+      background: var(--paper-2);
+      border-radius: 10px;
+    }
+    .ex i {
+      display: block;
+      margin-bottom: 12px;
+      font-style: normal;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+    .ex p { line-height: 1.6; }
+    .family {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .family article {
+      padding: 24px;
+      background: var(--paper-2);
+      border-radius: 10px;
+    }
+    .family h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .family p { color: var(--ink-70); font-size: 16px; line-height: 1.55; }
+    @media (max-width: 800px) {
+      .nav, .hero, .chapter { padding-left: 20px; padding-right: 20px; }
+      .index, .family, .chapter { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+      h2 { font-size: 36px; }
+      .chapter { min-height: 0; row-gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Place">
+    <a href="/preview/qad/">QAD</a>
+    <div class="nav-now" id="now">00 · <b>The names</b></div>
+    <div class="progress" id="bar"></div>
+  </nav>
+
+  <header class="hero" data-name="The names">
+    <h1>Sixteen names for <span>how an answer behaves.</span></h1>
+    <p class="hero-lead">These are not extra features. They are the decisions already in the September assist, named so you can point at one and say what it is for. Each slide is one name, what it means, and the spot in the product that shows it.</p>
+    <ol class="index">
+      <li><a href="#observability"><span>01</span>Observability</a></li>
+      <li><a href="#governance"><span>02</span>Governance</a></li>
+      <li><a href="#human"><span>03</span>Human in the loop</a></li>
+      <li><a href="#decline"><span>04</span>Graceful decline</a></li>
+      <li><a href="#grounded"><span>05</span>Groundedness</a></li>
+      <li><a href="#provenance"><span>06</span>Provenance</a></li>
+      <li><a href="#freshness"><span>07</span>Freshness</a></li>
+      <li><a href="#scope"><span>08</span>Scope honesty</a></li>
+      <li><a href="#vocabulary"><span>09</span>Shared vocabulary</a></li>
+      <li><a href="#access"><span>10</span>Access boundary</a></li>
+      <li><a href="#readonly"><span>11</span>Read-only</a></li>
+      <li><a href="#feedback"><span>12</span>Judgment stays with the person</a></li>
+      <li><a href="#limit"><span>13</span>A visible limit</a></li>
+      <li><a href="#calibration"><span>14</span>Calibration</a></li>
+      <li><a href="#consistency"><span>15</span>Consistency</a></li>
+      <li><a href="#horizon"><span>16</span>A named horizon</a></li>
+    </ol>
+  </header>
+
+  <section class="chapter" id="observability" data-name="Observability">
+    <div class="marker"><b>01</b><em>See the work</em></div>
+    <div>
+      <h2>Observability</h2>
+      <p class="what"><strong>You can see how the answer was made.</strong> Which records, how many, how they were ordered, and when the data was last true. Observability is the whole view. If you have to ask where the five came from, it is missing.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>Priya asks which 23 orders are at risk. The card says “Showing top 5 of 23 · ranked by value” and “Updated on Jul 5, 4:00 PM.” The cut and the clock are on the answer. She does not have to open a second tool to learn either one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="governance" data-name="Governance">
+    <div class="marker"><b>02</b><em>Own the rules</em></div>
+    <div>
+      <h2>Governance</h2>
+      <p class="what"><strong>A person owns the rules the assistant speaks with.</strong> Which words are official, who may see a number, and which questions this release is allowed to answer. The model does not invent those rules while it types. Governance is the ownership. The glossary, the role, and the refusal are how that ownership shows up.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>OTIF opens Metric glossary. The definition and the bands are published there: Critical under 90, Watch 90–94, Good at 95 and above. Promise date opens a different drawer, Business glossary. A field and a KPI are owned separately, so they do not share one improvised definition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="human" data-name="Human in the loop">
+    <div class="marker"><b>03</b><em>The person decides</em></div>
+    <div>
+      <h2>Human in the loop</h2>
+      <p class="what"><strong>The person chooses the next move.</strong> The assistant can offer a next question. It does not take the next action, and it does not continue the investigation on its own. In the loop means Priya is still the one working. The assistant is the thing she asks.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>Under the at-risk table sit two chips: “Map suppliers to the 23 at-risk orders” and “Which customers are hit hardest?” Nothing runs until she picks one. The thumbs under the answer are her judgment. The composer shows 4 of 20, so the remaining asks are visible to her.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="decline" data-name="Graceful decline">
+    <div class="marker"><b>04</b><em>When it cannot</em></div>
+    <div>
+      <h2>Graceful decline</h2>
+      <p class="what"><strong>A question outside this release still gets a clear answer about the limit.</strong> The assistant names what it cannot do, in the same voice as a normal reply, and offers the nearest thing it can show. A blank, an error, or a guessed cause would drop the person. A decline keeps them on the floor.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>Ask why OTIF dropped. The reply is a pill, “Diagnostic query · root-cause analysis not yet available,” then the sentence “I cannot identify the cause. I can show what changed.” Two chips offer the OTD views she can still open. Why and root cause were planned for February 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="grounded" data-name="Groundedness">
+    <div class="marker"><b>05</b><em>See the work</em></div>
+    <div>
+      <h2>Groundedness</h2>
+      <p class="what"><strong>A claim is a reading of records the company already keeps.</strong> An order number, a supplier, a dollar amount, a date. Groundedness is about the content. If the sentence could not be checked against a row, it is not grounded, however confident it sounds.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>“23 customer orders trace back to late Steel supply from Precision Components, $1.2M in commitments against their promise dates. The top 5 by value.” Then the rows: SO-10412, Vertex, $182K, promise Jul 14, blocked by PO-88231. The sentence is the table, said once.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="provenance" data-name="Provenance">
+    <div class="marker"><b>06</b><em>See the work</em></div>
+    <div>
+      <h2>Provenance</h2>
+      <p class="what"><strong>One phrase has a source you can open.</strong> Provenance is the pointer on a single word or figure. Observability is the wider view of the whole answer: the cut, the rank, the time. You can have a fresh table and still want to know what “promise date” means.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>“Promise dates” in the sentence is a term. Open it and the drawer is labeled Business glossary. The definition is the delivery date committed to the customer on the sales order line. The source of that phrase is named.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="freshness" data-name="Freshness">
+    <div class="marker"><b>07</b><em>See the work</em></div>
+    <div>
+      <h2>Freshness</h2>
+      <p class="what"><strong>The answer carries the time the data was true.</strong> A number with no time pretends to be now. Freshness is that clock, written where the number is. It is one part of observability. A stale “today” is a different failure from a hidden source.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>The at-risk table says “Updated on Jul 5, 4:00 PM.” If Priya is asking on a later day, she can see the gap before she treats the $182K as this afternoon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="scope" data-name="Scope honesty">
+    <div class="marker"><b>08</b><em>See the work</em></div>
+    <div>
+      <h2>Scope honesty</h2>
+      <p class="what"><strong>The assistant says what is in the frame and what was left out.</strong> A sample is labeled as a sample. Scope honesty is the count and the rank. Five rows that look like the whole month are a different product from five rows that say they are the top of twenty-three.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>“Showing top 5 of 23 · ranked by value,” and a way to view all 23. The five on screen are the largest commitments. The other eighteen are acknowledged.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="vocabulary" data-name="Shared vocabulary">
+    <div class="marker"><b>09</b><em>Own the rules</em></div>
+    <div>
+      <h2>Shared vocabulary</h2>
+      <p class="what"><strong>A word has one published meaning, and the same control opens it wherever it appears.</strong> A metric and a business term are different kinds of words, so they live in different glossaries. This is the vocabulary half of governance. The other half is who may see a number, and which questions are in this release.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>OTIF is a metric: on-time in full, order lines delivered complete, on or before promise date, divided by total lines due. Promise date is a business term. Clicking one opens its own drawer. Contributing KPIs sit under OTIF: Supplier OTD, Supplier lead time, Order fill rate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="access" data-name="Access boundary">
+    <div class="marker"><b>10</b><em>Own the rules</em></div>
+    <div>
+      <h2>Access boundary</h2>
+      <p class="what"><strong>The assistant answers inside the role of the person signed in.</strong> A figure that role cannot see is not fetched and then blurred. It is not fetched. The boundary is a governance rule about people. The glossary is a governance rule about words.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>Margins and payroll sit behind the role that owns them. A buyer who asks for those gets the boundary, not the number. The refusal is the rule, said in the thread.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="readonly" data-name="Read-only">
+    <div class="marker"><b>11</b><em>Own the rules</em></div>
+    <div>
+      <h2>Read-only</h2>
+      <p class="what"><strong>This release reports. It does not write back into QAD.</strong> Changing a date, sending a supplier a note, or closing a PO stays with the person in the system of record. Read-only is a governance choice about actions. Human in the loop is the matching choice about who decides.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>A request to act is declined the same way a why is declined. The assistant can show the order and the PO that blocks it. Priya still edits that PO in QAD.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="feedback" data-name="Judgment stays with the person">
+    <div class="marker"><b>12</b><em>The person decides</em></div>
+    <div>
+      <h2>Judgment stays with the person</h2>
+      <p class="what"><strong>The assistant does not grade its own answer.</strong> A confidence badge is the model telling you how sure it feels. That number is easy to trust and hard to check. The person marks whether the answer helped. Their mark is the judgment.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>Under the answer is a thumbs control. There is no score such as “92% confident.” Priya says whether it was useful. The product does not announce its own certainty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="limit" data-name="A visible limit">
+    <div class="marker"><b>13</b><em>The person decides</em></div>
+    <div>
+      <h2>A visible limit</h2>
+      <p class="what"><strong>The person can see how much of this tool they have left.</strong> A cap that appears only when it is hit feels like a failure. A cap that is always on the composer is a boundary they can plan around. The budget of asks belongs to them.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>The composer reads 4 of 20, then 5 of 20 after the next question. The remaining asks sit next to the field, in the same place every time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="calibration" data-name="Calibration">
+    <div class="marker"><b>14</b><em>When it cannot</em></div>
+    <div>
+      <h2>Calibration</h2>
+      <p class="what"><strong>The tone matches the evidence.</strong> A partial table does not sound like a diagnosis. A missing cause is not filled with a likely one. Calibration is how a decline stays honest. The words are only as strong as the rows behind them.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>The why-answer does not guess that Precision Components caused the drop. It says it cannot identify the cause, then offers what changed: which suppliers contributed to the OTD drop, and OTD by supplier for the last 90 days. The evidence it has is movement. The evidence it lacks is a cause.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="consistency" data-name="Consistency">
+    <div class="marker"><b>15</b><em>The same shape</em></div>
+    <div>
+      <h2>Consistency</h2>
+      <p class="what"><strong>The same kind of answer has the same shape, wherever the question is asked.</strong> A table is a sentence, a count, rows, a time, and a next question. A refusal is a pill, a plain limit, and a nearest offer. Consistency is what lets the other ideas be learned once.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>The at-risk answer and the why-answer use one column. The first fills it with a table. The second fills it with a decline. Chips, thumbs, and the composer stay in the same places. Priya does not learn a new layout to learn a new limit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="horizon" data-name="A named horizon">
+    <div class="marker"><b>16</b><em>When it cannot</em></div>
+    <div>
+      <h2>A named horizon</h2>
+      <p class="what"><strong>When a capability is later, the assistant names the release.</strong> The gap is dated. Decline says what this release cannot do. The horizon says when that work is planned.</p>
+      <div class="ex">
+        <i>In the September assist</i>
+        <p>The why-answer offers “Register for early access to the March 2027 roadmap.” Root cause stayed off the September release. The date is on the answer, so the absence has a place on the calendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="together" data-name="How they sit">
+    <div class="marker"><b>17</b><em>One picture</em></div>
+    <div>
+      <h2>How they sit together</h2>
+      <p class="what">Four of these are the ones you already named. The other twelve are the pieces inside them, or the ones standing next to them. Observability is the view. Governance is the ownership. Human in the loop is the person. Graceful decline is the honest stop.</p>
+      <div class="family">
+        <article>
+          <h3>See the work</h3>
+          <p>Observability, and inside it: groundedness, provenance, freshness, scope honesty.</p>
+        </article>
+        <article>
+          <h3>Own the rules</h3>
+          <p>Governance, and inside it: shared vocabulary, the access boundary, and read-only.</p>
+        </article>
+        <article>
+          <h3>The person decides</h3>
+          <p>Human in the loop, and beside it: their judgment, and a limit they can see.</p>
+        </article>
+        <article>
+          <h3>When it cannot</h3>
+          <p>Graceful decline, said at the strength of the evidence, with the later release named.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const bar = document.getElementById('bar');
+    const now = document.getElementById('now');
+    const sections = [...document.querySelectorAll('[data-name]')];
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    };
+    const io = new IntersectionObserver((entries) => {
+      const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!hit) return;
+      const i = sections.indexOf(hit.target);
+      now.innerHTML = String(i).padStart(2, '0') + ' · <b>' + hit.target.dataset.name + '</b>';
+    }, { rootMargin: '-40% 0px -45% 0px', threshold: [0.15, 0.4] });
+    sections.forEach((s) => io.observe(s));
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+description: Do not open the browser to verify changes. Govinda checks the screen.
+alwaysApply: true
+---
+
+# No browser check
+
+Govinda is looking at the screen. Do not open the browser, click through the page, or take a screenshot to verify a change.
+
+## Do
+
+- Make the change and stop.
+- Open the browser only when Govinda asks for a check.
+
+## Scope
+
+Every case, prototype, and project.

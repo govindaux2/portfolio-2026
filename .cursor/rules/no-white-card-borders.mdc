@@ -1,0 +1,28 @@
+---
+description: Brown and forest cards never get a white, cream, or light border.
+alwaysApply: true
+---
+
+# No white borders on brown cards
+
+Forest case cards sit as a darker fill on the page (`--card` on `--paper`, the brown-green boxes). The edge is the fill. A light stroke makes a white ring on the brown.
+
+## Never
+
+- A border in white, `#fff`, `#F2F5EA`, `#F6F1EA`, or `rgb(242 245 234 / …)` on those cards, chips, pills, or the buttons that select them
+- A light ring, a dashed gold stroke, or a second border color to show which card is selected
+- “Make the box visible” by stroking it in the text color
+
+## Do
+
+- No border, or a stroke darker than the fill and in the same brown family
+- Selected state by type color, weight, or a fill shift in that same brown
+
+```css
+/* Bad: cream hairline on a brown card */
+border: 1px solid rgb(242 245 234 / 16%);
+
+/* Good */
+border: 0;
+background: var(--card);
+```

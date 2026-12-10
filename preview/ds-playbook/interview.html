@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview prep</title>
+  <style>
+    body { font-size: 17px; line-height: 1.55; }
+    h1 { font-size: 48px; line-height: 1.08; }
+    h2 { font-size: 36px; line-height: 1.15; }
+    h3 { font-size: 26px; line-height: 1.25; }
+  </style>
+  <link rel="stylesheet" href="playbook.css">
+</head>
+<body>
+  <header class="playbook-top">
+    <a class="playbook-icon" href="index.html" aria-label="Back" title="Back" data-tip="Back">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Playbook<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Interview prep</span>
+    </nav>
+    <div class="nav">
+      <nav class="nav-dock" aria-label="Playbook">
+        <a class="nav-home" href="index.html" aria-label="Home" title="Home" data-tip="Home">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.8 7.1 8 2.8l5.2 4.3V13a.7.7 0 0 1-.7.7H9.4V9.2H6.6v4.5H3.5a.7.7 0 0 1-.7-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-menu">
+          <button type="button" class="nav-burger is-here" aria-label="Menu" title="Menu" data-tip="Menu" aria-expanded="false" aria-haspopup="true" aria-current="page">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 4.8h9.6M3.2 8h9.6M3.2 11.2h9.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="nav-pop" role="group" aria-label="Sections">
+            <a class="nav-pop-link is-here" href="interview.html" aria-current="page">Interview prep</a>
+            <a class="nav-pop-link" href="guide.html">Design system guide</a>
+            <a class="nav-pop-link" href="handoff.html">Dev handoff</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <h1>What was your contribution on variable tokens, or the design system, at QAD?</h1>
+    <p class="lede">Answer the work you did. Then name the mechanism, so they hear that you understand variables and you are not padding a two-day system into a platform rewrite.</p>
+
+    <section class="say" aria-label="Thirty second answer">
+      <h2>Thirty seconds. Lead with the job, then the file.</h2>
+      <p>I led design on an ERP-agnostic platform for the plant floor. Discovery opened in mid-June 2026, and the live demo had to be ready by September 2026. The system was part of that, not a side research track.</p>
+      <p>In Mumbai we had about three days to put a prototype in front of engineering. I stood up a small design system in about two days so the team drew in one language. Color, type, spacing, icons, and the components the supply-delay case actually used. That file is QAD Design System V3.</p>
+      <p>We proved the flow in React, then moved to Angular, because that is what QAD already runs. I kept the system thin through Champions of Manufacturing in Chicago and Munich, so critique could stay fast. Engineering took the handoff in the first week of August 2026.</p>
+    </section>
+
+    <section class="say" aria-label="Three minute answer">
+      <h2>Three minutes. Who, what locked, and what a variable is for.</h2>
+      <p>I was design lead, with two UX designers, one visual designer, and one design-system designer. We partnered with product and engineering onshore and offshore. My contribution on the system was the cutoff. What we needed so Mumbai could argue about the dock, the PO, and the supplier, instead of arguing about a new button.</p>
+      <p>A variable is a named decision that can take more than one value. A style in Figma stores a value. A variable can point at another variable, and it can change by mode. Light and dark. A second brand. A denser layout. That alias is the whole trick. The screen uses color.bg.action. The primitive blue.600 can move without a hunt through frames.</p>
+      <p>We did not need every mode on day two. We needed one set of decisions the room would reuse. German was in scope for the event build. A semantic name is how you keep one component and swap a theme or a string later, instead of forking the file per city.</p>
+      <p>From mid-July 2026 we raised the fidelity of the supply-delay concept for Chicago and Munich. The system stayed thin on purpose. A thick library would have slowed the critique. The design-system designer held the file with me. I set what was in, and what could wait until after the September 2026 demo.</p>
+      <p>If they ask how you would make that reliable for the long run, walk the <a class="text-link" href="guide.html">Design system guide<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>, then the <a class="text-link" href="handoff.html">Dev handoff<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>. Primitives, then semantic tokens, then the same names in Angular. Storybook is the place you review states before a second product consumes the library.</p>
+    </section>
+
+    <h2>What you do not claim</h2>
+    <ul class="fold">
+      <li><strong>A finished token pipeline.</strong> The case records a small system and the V3 file. It does not record Style Dictionary, a published package, or a token build.</li>
+      <li><strong>Storybook as something you already shipped.</strong> Talk about it as the contract you would put in front of the second product. That lives in Dev handoff.</li>
+      <li><strong>Metrics.</strong> No adoption rate, no count of components, no time-saved number. You do not have those in the case.</li>
+    </ul>
+
+    <h2>If they interrupt</h2>
+    <div class="two">
+      <article>
+        <h3>Styles or variables?</h3>
+        <p>Styles were enough to stop one-off colors in a two-day system. Variables are what you add when a value must change by mode, or when code has to share the name. You would not rebuild Mumbai in variables. You would promote the decisions that already repeated.</p>
+      </article>
+      <article>
+        <h3>Figma and code in sync?</h3>
+        <p>Same names, one owner for primitives, and a rule that a screen may not invent a hex. Sync is a habit plus a diff. It is not a plugin. The order is in Dev handoff.</p>
+      </article>
+      <article>
+        <h3>Another product?</h3>
+        <p>Core stays boring. Color, type, space, button, field. The PO line and the dock status stay in the manufacturing product until a second product asks for them. That split is in the Design system guide.</p>
+      </article>
+      <article>
+        <h3>Your personal part?</h3>
+        <p>Scope, the two-day cutoff, and the handoff into the stack QAD runs. The design-system designer worked the file. You do not take their craft and call it a solo study.</p>
+      </article>
+    </div>
+    <p class="note">Spoken in the first person, from the manufacturing case. Phase timing is mid-June 2026 through the September 2026 demo.</p>
+  </div>
+  <script src="playbook.js"></script>
+</body>
+</html>

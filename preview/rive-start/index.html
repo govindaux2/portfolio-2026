@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rive start</title>
+  <link rel="stylesheet" href="artifact-nav.css" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0b0c;
+      color: #f0f0ec;
+      font: 400 16px/1.5 "DM Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 8px 24px 64px; }
+    h1 { margin: 8px 0 8px; font-size: 36px; line-height: 1.1; font-weight: 560; letter-spacing: -.03em; }
+    .lede { margin: 0 0 24px; color: #96968f; }
+    .card {
+      display: grid; gap: 4px;
+      padding: 16px 18px;
+      border: 1px solid #2a2d34;
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+      background: #141416;
+    }
+    .card:hover { border-color: #c6f24e; }
+    .card strong { font-size: 17px; }
+    .card span { color: #96968f; font-size: 14px; }
+    .mark { color: #c6f24e; font-size: 12px; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="artifact-nav" aria-label="Artifact">
+      <a href="/">Back</a>
+      <span class="here">Rive start</span>
+      <a href="choice.html">Next</a>
+    </nav>
+    <h1>How you start in Rive.</h1>
+    <p class="lede">The choice screen from the Rive editor signup. Two ways in: the coding agent, or the editor.</p>
+    <a class="card" href="choice.html">
+      <span class="mark">1 of 1</span>
+      <strong>How do you want to start building?</strong>
+      <span>Rive CLI and Rive Editor, side by side.</span>
+    </a>
+  </div>
+</body>
+</html>

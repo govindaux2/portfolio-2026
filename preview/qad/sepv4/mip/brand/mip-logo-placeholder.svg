@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" role="img" aria-labelledby="title desc">
+<title id="title">MIP temporary wordmark</title><desc id="desc">Temporary MIP wordmark placeholder. Replace with approved brand mark without changing the component slot.</desc>
+<rect width="320" height="96" rx="4" fill="none"/>
+<path d="M24 70V26h10l18 25 18-25h10v44H68V45L52 66 36 45v25H24Z" fill="#0B1424"/>
+<path d="M98 26h12v44H98V26Zm30 0h23c15 0 25 8 25 22s-10 22-25 22h-11v-12h10c9 0 14-3 14-10s-5-10-14-10h-10v32h-12V26Z" fill="#1457D9"/>
+</svg>

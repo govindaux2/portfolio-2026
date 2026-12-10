@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How do you want to start building?</title>
+  <link rel="stylesheet" href="artifact-nav.css" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #1a1a1a;
+      color: #f4f4f4;
+      font: 400 16px/1.45 "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 8px 28px 72px; }
+    .stage { padding-top: 28px; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .sub {
+      margin: 0 0 28px;
+      color: #c8c8c8;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #2b2b2b;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .art {
+      margin: 10px 10px 0;
+      height: 196px;
+      border-radius: 12px;
+      background: #101010;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: center;
+      padding: 22px 18px 16px;
+    }
+    .win {
+      position: relative;
+      height: 148px;
+      border-radius: 10px;
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .code { padding: 16px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bars { display: grid; gap: 8px; }
+    .bars span, .prompt b {
+      display: block;
+      height: 7px;
+      border-radius: 99px;
+      background: #5a5a5a;
+    }
+    .bars span:nth-child(1) { width: 78%; }
+    .bars span:nth-child(2) { width: 52%; }
+    .bars span:nth-child(3) { width: 64%; }
+    .prompt { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .prompt i {
+      font-style: normal;
+      color: #bdbdbd;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px;
+    }
+    .prompt b { width: 46%; }
+    .file {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: #3a3a3a;
+      color: #f0f0f0;
+      font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    .chrome {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: #6a6a6a;
+    }
+    .floor {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 42px;
+      height: 1px;
+      background: #6a6a6a;
+    }
+    .ball {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      border-radius: 50%;
+      background: #f2f2f2;
+      transform: translateY(50%);
+    }
+    .graph { width: 100%; height: 148px; display: block; }
+    .body { padding: 22px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #e4e4e4;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .best {
+      margin: 0 0 18px;
+      color: #d0d0d0;
+      font-size: 14.5px;
+    }
+    ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 11px; }
+    li {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #f2f2f2;
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+    li svg { margin-top: 2px; }
+    .actions { margin-top: auto; display: grid; gap: 10px; }
+    .split { grid-template-columns: 1fr 1fr; }
+    button {
+      appearance: none;
+      border: 0;
+      height: 44px;
+      border-radius: 8px;
+      font: 600 14.5px/1 "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .primary { background: #5aa7f5; color: #fff; }
+    .primary:hover { background: #6bb2f7; }
+    .ghost { background: #4a4a4a; color: #f7f7f7; }
+    .ghost:hover { background: #555; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="artifact-nav" aria-label="Artifact">
+      <a href="index.html">Back</a>
+      <span class="here">1 of 1 · Start building</span>
+      <span class="disabled">Next</span>
+    </nav>
+
+    <main class="stage">
+      <h1>How do you want to start building?</h1>
+      <p class="sub">Either way, your work runs on the web, iOS, Android, consoles, vehicles, smart TVs, and any hardware with a GPU.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="art" aria-hidden="true">
+            <div class="win code">
+              <div class="bars"><span></span><span></span><span></span></div>
+              <div class="prompt"><i>&gt;</i><b></b></div>
+              <div class="file">motion.riv</div>
+            </div>
+            <div class="win">
+              <div class="chrome"></div>
+              <div class="floor"></div>
+              <div class="ball"></div>
+            </div>
+          </div>
+          <div class="body">
+            <p class="eyebrow">RIVE CLI</p>
+            <h2>Build with Rive in your coding agent</h2>
+            <p class="best">Best if you already use an agent like Claude Code or Codex</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited local builds on the agent plan you already have</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Writes Rive as text files you can diff and keep in version control</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Deploy straight to a device or website</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Push to the Rive Editor to refine by hand, then pull it back</li>
+            </ul>
+            <div class="actions">
+              <button class="primary" type="button" id="copy">Copy Prompt for Your Agent</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art" aria-hidden="true">
+            <svg class="graph" viewBox="0 0 220 148" fill="none">
+              <path d="M8 132 C 28 132, 36 28, 70 24 S 120 70, 150 62 S 190 78, 212 70" stroke="#f2f2f2" stroke-width="1.6"/>
+              <circle cx="18" cy="128" r="4.5" fill="#f4f4f4"/>
+              <circle cx="78" cy="30" r="4.5" fill="#f4f4f4"/>
+              <circle cx="148" cy="64" r="4.5" fill="#f4f4f4"/>
+              <circle cx="206" cy="72" r="4.5" fill="#f4f4f4"/>
+              <path d="M108 52 l10 16 h-7 l4 14 -16 -18 h7 z" fill="#f7f7f7"/>
+            </svg>
+            <div class="win">
+              <div class="chrome"></div>
+              <div class="floor"></div>
+              <div class="ball"></div>
+            </div>
+          </div>
+          <div class="body">
+            <p class="eyebrow">RIVE EDITOR</p>
+            <h2>Design and animate in the Rive Editor</h2>
+            <p class="best">Best if you want design tools or Rive's built-in AI Agent</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Interactive design and motion graphics tools</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>State Machines react to touch, keys, gamepad, text, and data</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Built-in AI Agent with free prompts each month</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.3 11.3 12.8 4.6" stroke="#f2f2f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time collaboration with your team</li>
+            </ul>
+            <div class="actions split">
+              <button class="primary" type="button">Get the Desktop App</button>
+              <button class="ghost" type="button">Open the Web Editor</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.getElementById("copy").addEventListener("click", async function (event) {
+      var button = event.currentTarget;
+      var prompt = "Build this motion in Rive as text files I can diff. Deploy it, then push to the Rive Editor when it needs a hand refine.";
+      try {
+        await navigator.clipboard.writeText(prompt);
+        button.textContent = "Copied";
+      } catch (error) {
+        button.textContent = "Copy blocked";
+      }
+      setTimeout(function () { button.textContent = "Copy Prompt for Your Agent"; }, 1600);
+    });
+  </script>
+</body>
+</html>

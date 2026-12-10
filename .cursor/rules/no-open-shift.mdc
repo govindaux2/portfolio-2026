@@ -1,0 +1,28 @@
+---
+description: Opening a menu must not move the control or the page around it
+alwaysApply: true
+---
+
+# No shift when something opens
+
+Opening a menu, calendar, dropdown, sheet, or popover must leave the trigger and the rest of the screen where they were.
+
+## Why it moves
+
+- Open styles that add padding, width, height, or margin grow the trigger and shove the row.
+- A popover inside a clipped header (`overflow: hidden`, a max-height fold) gets cut off. Lifting that clip by removing the height cap drops the header back open and pushes everything below it.
+
+## Do
+
+- Keep the trigger’s box the same in the closed and open states. A background or a `transform` on the icon is enough.
+- Paint the open panel above the filters, cards, and tab bar. Take it out of the clipped parent (portal it to the phone) instead of turning clipping off.
+- Measure the trigger before and after open. Its position stays put.
+
+## Never
+
+- `padding` or size changes on `.is-open` / `.is-on` for the control that was clicked
+- `max-height: none` or `overflow: visible` on a collapsing header just so a menu can escape
+
+# Collapse must not double or slice
+
+While a bar folds on scroll, a control exists once. The small All (or the selected child) in the header appears only after the face row has faded out. The face row fades away before its height closes, so avatars are never cut in half. Do not mask the end of the row in a way that slices a face.

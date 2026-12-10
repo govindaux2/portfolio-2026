@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/preview/qad/app/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERA — Procurement Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/preview/qad/artifact-nav.css" />
+    <script type="module" crossorigin src="/preview/qad/app/assets/index-BxD5hLKY.js"></script>
+    <link rel="stylesheet" crossorigin href="/preview/qad/app/assets/index-C0iZZiqr.css">
+  </head>
+  <body>
+    <nav class="artifact-nav is-floating" aria-label="Artifact">
+      <a id="qad-back" href="/preview/qad/">Back</a>
+      <span class="here" id="qad-here">1 of 9 · Home</span>
+      <a id="qad-next" href="/preview/qad/app/copilot">Next</a>
+    </nav>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/$/, "");
+        var copilot = path.endsWith("/copilot") || path.indexOf("/copilot/") !== -1;
+        var here = document.getElementById("qad-here");
+        var back = document.getElementById("qad-back");
+        var next = document.getElementById("qad-next");
+        if (copilot) {
+          here.textContent = "2 of 9 · Copilot";
+          back.href = "/preview/qad/app/";
+          next.href = "/preview/qad/copilot-response-types.html";
+        }
+      })();
+    </script>
+  </body>
+</html>

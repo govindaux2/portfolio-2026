@@ -21,7 +21,7 @@ The floating “Layout / Home” bar is not rendered. The component is still `sr
 
 ## Menu pages
 
-The side menu now lists only Manufacturing Intelligence, Nile AI Assistant, and Small Business Banking. These used to be in the menu and still open if you type the address:
+The side menu now lists only Manufacturing Intelligence, Illumine AI Assistant, and Small Business Banking. These used to be in the menu and still open if you type the address:
 
 | Label | Address |
 | --- | --- |

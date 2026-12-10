@@ -1,0 +1,37 @@
+---
+description: Components page is one shared component, like Figma. Invoke when building or editing a components page.
+alwaysApply: true
+---
+
+# Components page (one component)
+
+Invoke this whenever Govinda asks to build or extend a components page.
+
+The components page is the main component. Pages reuse that same component. A change to the main component shows up everywhere it is used. Do not draw a second copy on the components page and a different one on the screen.
+
+## Do
+
+- One component, one markup path. States are props on that component (empty, focus, filled, error, disabled, required), not a parallel `Sample` with its own tags.
+- The components page renders that same component. Offer, personal info, and any later screen render it too.
+- Buttons, fields, radios, and icons follow the same rule. An icon color, asterisk, or border lives on the component, so every page that uses it updates together.
+- Page-level layout can differ (a row of two buttons, a disabled See more, a question above a radio group). The control itself stays the component.
+- It is fine to update a page that is already built so it uses the shared component.
+
+## Red flag — stop and ask
+
+**RED FLAG** in chat. Do not overwrite. Wait for the pick.
+
+Raise it when the shared component would replace something that already exists on a built page:
+
+- A different control is already there (the ownership radios are still the original icons, the Components radio is another control).
+- The page was given a behavior on purpose (offer See more stays disabled and does not open the menu).
+- Class names collide with an existing page (`.ndla-radio` is already the case-study dot).
+
+Ask with the conflict in one line, and what would change on the page if we switch it. Do not switch it until Govinda says so.
+
+## Never
+
+- A catalog specimen that reimplements the component with its own markup
+- Fixing a state on the components page by editing only that specimen, leaving the real component behind
+- Rewriting the components page to match a one-off on a screen
+- Silently replacing an existing page control with the shared one

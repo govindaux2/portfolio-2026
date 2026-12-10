@@ -14,7 +14,6 @@ const employers = [
   { name: 'EntLogics', src: '/logos/entlogics.svg', light: '/logos/entlogics-light.svg' },
   { name: 'QAD', src: '/logos/qad.svg' },
   { name: 'SSP Worldwide', src: '/logos/ssp.svg', light: '/logos/ssp-light.svg' },
-  { name: 'Nile', src: '/logos/nile.png' },
 ] as const;
 
 function EmployerMarks({ hidden = false, light = false }: { hidden?: boolean; light?: boolean }) {
@@ -34,7 +33,7 @@ function EmployerMarks({ hidden = false, light = false }: { hidden?: boolean; li
   );
 }
 
-const projects = [
+const archiveProjects = [
   {
     name: 'Manufacturing Intelligence',
     lines: ['Manufacturing', 'Intelligence'],
@@ -44,17 +43,18 @@ const projects = [
     logoAlt: 'QAD',
     to: '/work/manufacturing',
     video: 'https://www.youtube-nocookie.com/embed/1OZxW5licUI',
+    ai: true,
   },
   {
-    name: 'Nile AI Assistant',
-    lines: ['Nile AI', 'Assistant'],
-    image: '/work/nile.jpg?v=14',
-    alt: 'A smiling engineer looking at a tablet between server racks',
-    logo: '/logos/nile.png',
-    logoAlt: 'Nile',
-    compact: true,
+    name: 'Illumine AI Assistant',
+    lines: ['Illumine AI', 'Assistant'],
+    image: '/work/illumine.jpg?v=15',
+    alt: 'A teacher with a phone, sitting with young children in a preschool',
+    logo: '/logos/illumine.svg',
+    logoAlt: 'Illumine',
     flip: true,
-    to: '/work/nile',
+    to: '/work/illumine',
+    ai: true,
   },
   {
     name: 'Small Business Banking on Mobile.',
@@ -69,16 +69,68 @@ const projects = [
   },
 ] as const;
 
-export function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const logosRef = useRef<HTMLDivElement>(null);
-  const playRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const mouse = useRef({ x: 0, y: 0 });
-  const [videoOpen, setVideoOpen] = useState(false);
-  const [light, setLight] = useState(
-    () => document.documentElement.dataset.theme === 'light',
+const setProjects = [
+  { ...archiveProjects[0], to: '/manufacturing' },
+  { ...archiveProjects[2], to: '/banking' },
+  {
+    name: 'MountFinder Pro',
+    lines: ['MountFinder', 'Pro'] as const,
+    image: '/preview/mountfinder/cover.png',
+    alt: 'MountFinder Pro on a phone and a laptop, showing anti-vibration mounts',
+    logo: '/logos/trelleborg.svg',
+    logoAlt: 'Trelleborg',
+    to: '/mountfinder',
+  },
+  { ...archiveProjects[1], to: '/illumine' },
+];
+
+export function CoverActions({ className }: { className?: string }) {
+  return (
+    <div className={className ?? 'hero-actions'}>
+      <a
+        className="is-resume"
+        href="/resume/samavedam-govinda-resume.pdf"
+        download="Samavedam-Govinda-resume.pdf"
+        aria-label="Download Resume"
+        title="Download Resume"
+        data-tip="Download Resume"
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            d="M8 2.5v8M5 8.5 8 11.5 11 8.5M3.5 13.5h9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Download Resume
+      </a>
+      <a
+        className="is-chat"
+        href="https://www.linkedin.com/in/sgovinda/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Let’s chat"
+        title="Let’s chat"
+        data-tip="Let’s chat"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"
+          />
+        </svg>
+        Let’s chat
+      </a>
+    </div>
   );
+}
+
+export function HeroIdentity({ connect = false }: { connect?: boolean } = {}) {
+  const logosRef = useRef<HTMLDivElement>(null);
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
 
   useEffect(() => {
     const el = document.documentElement;
@@ -88,18 +140,6 @@ export function Hero() {
     observer.observe(el, { attributes: true, attributeFilter: ['data-theme'] });
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!videoOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setVideoOpen(false);
-      playRef.current?.focus();
-    };
-    window.addEventListener('keydown', onKey);
-    closeRef.current?.focus();
-    return () => window.removeEventListener('keydown', onKey);
-  }, [videoOpen]);
 
   useEffect(() => {
     const box = logosRef.current;
@@ -152,6 +192,89 @@ export function Hero() {
       cancelAnimationFrame(frame);
     };
 
+    let manual: number | null = null;
+    let duration = 36;
+    let dragX = 0;
+    let dragging = false;
+    let pending = false;
+
+    const halfWidth = () => track.scrollWidth / 2 || 1;
+
+    const wrapShift = (value: number) => {
+      const half = halfWidth();
+      let next = value % half;
+      if (next > 0) next -= half;
+      return next;
+    };
+
+    const hold = () => {
+      if (manual !== null || reduce.matches) return;
+      duration = parseFloat(getComputedStyle(track).animationDuration) || 36;
+      manual = new DOMMatrix(getComputedStyle(track).transform).m41 || 0;
+      track.style.animation = 'none';
+      track.style.transform = `translate3d(${manual}px, 0, 0)`;
+    };
+
+    const nudge = (delta: number) => {
+      if (reduce.matches) return;
+      hold();
+      if (manual === null) return;
+      manual = wrapShift(manual + delta);
+      track.style.transform = `translate3d(${manual}px, 0, 0)`;
+    };
+
+    const release = () => {
+      if (manual === null) return;
+      const half = halfWidth();
+      const progress = ((-manual % half) + half) % half / half;
+      manual = null;
+      dragging = false;
+      box.classList.remove('is-dragging');
+      track.style.transform = '';
+      track.style.animation = '';
+      track.style.animationDelay = `${-progress * duration}s`;
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (reduce.matches) return;
+      event.preventDefault();
+      let delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (event.deltaMode === 1) delta *= 16;
+      if (event.deltaMode === 2) delta *= width || box.clientWidth;
+      nudge(-delta);
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (reduce.matches || event.button !== 0) return;
+      pending = true;
+      dragX = event.clientX;
+      box.setPointerCapture(event.pointerId);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging && !pending) return;
+      const dx = event.clientX - dragX;
+      if (!dragging) {
+        if (Math.abs(dx) < 4) return;
+        dragging = true;
+        box.classList.add('is-dragging');
+      }
+      dragX = event.clientX;
+      nudge(dx);
+    };
+
+    const onPointerUp = () => {
+      pending = false;
+      dragging = false;
+      box.classList.remove('is-dragging');
+      if (!box.matches(':hover')) release();
+    };
+
+    const onLeave = () => {
+      if (dragging) return;
+      release();
+    };
+
     measure();
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) start();
@@ -163,15 +286,104 @@ export function Hero() {
       if (document.hidden) stop();
       else start();
     };
+    box.addEventListener('wheel', onWheel, { passive: false });
+    box.addEventListener('pointerdown', onPointerDown);
+    box.addEventListener('pointermove', onPointerMove);
+    box.addEventListener('pointerup', onPointerUp);
+    box.addEventListener('pointercancel', onPointerUp);
+    box.addEventListener('pointerleave', onLeave);
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onHide);
     return () => {
       stop();
       observer.disconnect();
+      box.removeEventListener('wheel', onWheel);
+      box.removeEventListener('pointerdown', onPointerDown);
+      box.removeEventListener('pointermove', onPointerMove);
+      box.removeEventListener('pointerup', onPointerUp);
+      box.removeEventListener('pointercancel', onPointerUp);
+      box.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onHide);
     };
   }, []);
+
+  const logos = (
+    <div className="hero-logos" ref={logosRef}>
+      <div className="hero-logos-track">
+        <EmployerMarks light={light} />
+        <EmployerMarks hidden light={light} />
+      </div>
+    </div>
+  );
+
+  if (connect) {
+    return (
+      <div className="hero-id cases-cover">
+        <h1>
+          <span className="line">
+            <span>Govinda</span>
+          </span>
+        </h1>
+        <dl className="cases-cover-meta">
+          <div>
+            <dd>
+              <span className="hit">Product Design Lead (6 yrs exp)</span>
+              <span>At Divami Design Labs, Hyderabad.</span>
+            </dd>
+          </div>
+        </dl>
+        {logos}
+        <div className="cases-cover-aside">
+          <CoverActions />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="hero-id">
+      <div className="hero-id-copy">
+        <h1>
+          <span className="line">
+            <span>Govinda</span>
+          </span>
+        </h1>
+        <p className="hero-bio">
+          <span className="hero-years">AI-first | 6 years exp</span>
+          <span className="hit">Product Design Lead</span>
+          <span className="hero-domains">At Divami Design Labs, Hyderabad.</span>
+          <span className="hero-domains hero-domains--quiet">
+            Banking, Fintech, Manufacturing, Ed‑tech, and Enterprise platforms.
+          </span>
+        </p>
+        {logos}
+      </div>
+    </div>
+  );
+}
+
+export function Hero({ edition = 'set' }: { edition?: 'set' | 'archive' }) {
+  const projects = edition === 'archive' ? archiveProjects : setProjects;
+  const videoProject = projects.find((project) => 'video' in project && project.video);
+  const root = useRef<HTMLElement>(null);
+  const playRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const mouse = useRef({ x: 0, y: 0 });
+  const [videoOpen, setVideoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!videoOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setVideoOpen(false);
+      playRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => window.removeEventListener('keydown', onKey);
+  }, [videoOpen]);
+
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -189,38 +401,18 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} className="hero" id="top">
+    <section ref={root} className={edition === 'set' ? 'hero is-set' : 'hero'} id="top">
+      {edition === 'archive' && (
       <div className="hero-veil" aria-hidden="true">
         <Suspense fallback={null}>
           <ShaderPlane frag={heroFrag} className="hero-gl" mouse={mouse} dpr={[1, 1.25]} />
         </Suspense>
         <div className="hero-fade" />
       </div>
+      )}
 
       <div className="hero-split">
-        <div className="hero-id">
-          <div className="hero-id-copy">
-            <h1>
-              <span className="line">
-                <span>Govinda</span>
-              </span>
-            </h1>
-            <p className="hero-bio">
-              <span className="hero-years">AI-first | 6 years exp</span>
-              <span className="hit">Product Design Lead</span>
-              <span className="hero-domains">At Divami Design Labs, Hyderabad.</span>
-              <span className="hero-domains hero-domains--quiet">
-                Banking, Fintech, Manufacturing, Ed‑tech, and Enterprise platforms.
-              </span>
-            </p>
-            <div className="hero-logos" ref={logosRef}>
-              <div className="hero-logos-track">
-                <EmployerMarks light={light} />
-                <EmployerMarks hidden light={light} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <HeroIdentity />
 
         <div className="hero-learn">
           <div className="hero-learn-inner">
@@ -276,7 +468,7 @@ export function Hero() {
         <div className="hero-work-in">
         <h3 id="recent-work">My Recent Work</h3>
           <ul className="hero-cards">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <li key={project.name}>
                 <Link to={project.to} className="hero-card">
                   <img
@@ -309,7 +501,7 @@ export function Hero() {
                       </span>
                     </h4>
                   </div>
-                  {index < projects.length - 1 && (
+                  {'ai' in project && project.ai && (
                     <span className="hero-card-ai" aria-hidden="true">
                       <svg viewBox="0 0 16 16" aria-hidden="true">
                         <path
@@ -390,7 +582,7 @@ export function Hero() {
             </button>
             <div className="work-project-player-frame" onClick={(event) => event.stopPropagation()}>
               <iframe
-                src={`${projects[0].video}?autoplay=1&rel=0&playsinline=1`}
+                src={`${videoProject && 'video' in videoProject ? videoProject.video : ''}?autoplay=1&rel=0&playsinline=1`}
                 title="Manufacturing Intelligence video"
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
                 allowFullScreen

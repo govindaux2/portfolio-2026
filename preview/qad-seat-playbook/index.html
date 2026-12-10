@@ -4,11 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>QAD · Seat plant playbook</title>
-  <link rel="stylesheet" href="playbook.css" />
+  <link rel="stylesheet" href="playbook.css?v=oneflow-8" />
   <script>
-    if (new URLSearchParams(location.search).get('embed') === '1') {
-      document.documentElement.dataset.embed = '1';
-    }
+    (function () {
+      var embed = new URLSearchParams(location.search).get('embed');
+      if (embed === '1' || embed === 'map') {
+        document.documentElement.dataset.embed = embed;
+      }
+    })();
   </script>
 </head>
 <body>
@@ -22,7 +25,7 @@
     <section class="hero">
       <p class="kicker">Plant floor · Tier-1 seat plant</p>
       <h1>A seat plant, mapped for supply delay.</h1>
-      <p class="lede">Hover a bay for what happens, who is involved, investment, and margin erosion. One flow: suppliers → plant → customers.</p>
+      <p class="lede">Hover a bay for phase, what happens, and who is involved. Click a plant bay for margin detail. One flow: suppliers → plant → customers.</p>
       <p class="note">Scale reference: Tier-1 class of <strong>Reyes Automotive Group</strong> (Champions of Manufacturing, Chicago 2026). Dollars are <strong>illustrative estimates</strong>, not reported metrics.</p>
       <div class="artifact-row">
         <a class="artifact" href="/work/manufacturing">
@@ -44,272 +47,279 @@
       </div>
     </section>
 
-    <section>
+    <section class="one-flow" data-one-flow>
       <h2>One flow. Top to bottom.</h2>
-      <p class="copy">This map shows <strong>one single flow</strong> — suppliers in, through the seat plant, out to customers. Hover a bay for people, investment, and margin erosion. Click a plant bay for the department page.</p>
-      <div class="seg-legend" aria-label="Legend">
-        <span class="path-in"><i></i> Suppliers in</span>
-        <span class="path-make"><i></i> Make line</span>
-        <span class="path-out"><i></i> Customers out</span>
-        <span class="stp"><i></i> Source to pay</span>
-        <span class="ptp"><i></i> Plan to produce</span>
-        <span class="otc"><i></i> Order to cash</span>
+      <p class="copy">This map shows <strong>one single flow</strong> — suppliers in, through the seat plant, out to customers. Hover a bay for phase, what happens, and who is involved. Click a plant bay for margin and the full page.</p>
+
+      <div class="flow-callout" role="note">
+        <h2 class="flow-callout-title">Where a late part hits the plant</h2>
+        <p class="flow-callout-lead">One seat flow at the scale of <strong>Reyes Automotive Group</strong> — parts in, make line, seats out.</p>
+        <p>When a supplier runs late, the trouble doesn’t stay at the dock. It moves bay to bay. Open a plant bay to see who feels it, what breaks on the floor, and how margin thins over the year.</p>
       </div>
 
-      <div class="plant-stage is-islands" id="plant">
-        <div class="flow-callout" role="note">
-          <span class="flow-callout-kicker">Single scenario</span>
-          <strong>Suppliers → plant → customers</strong>
-          <p>One critical path for supply delay. Other routes exist; this is the flow we map.</p>
-        </div>
-
-        <div class="island-stack" data-plant-map>
-
-        <figure class="island island-in" data-band="in">
-          <figcaption class="island-cap"><span class="band-kicker path-in">Suppliers in</span><strong>Supply 1 · 2 · 3</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-suppliers.jpg" width="1280" height="720" alt="Three supplier stores: steel frames, foam chem, and cover fabric." />
-            <div class="island-hots">
-          <button type="button" class="hot" data-seg="stp" data-zone="supply-1" style="--l:10%;--t:28%;--w:26%;--h:48%" aria-label="Supply 1 · Frame steel.">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Supply 1 · Frame steel</strong>
-              <em>Source to pay</em>
-              <span class="hot-desc">Ships stamped frames and brackets into receiving.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Buyer</li><li>Commodity manager</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">—</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">—</b></span>
-              </span>
-            </span>
-          </button>
-          <button type="button" class="hot" data-seg="stp" data-zone="supply-2" style="--l:38%;--t:28%;--w:24%;--h:48%" aria-label="Supply 2 · Foam chem.">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Supply 2 · Foam chem</strong>
-              <em>Source to pay</em>
-              <span class="hot-desc">Ships foam chemicals and pad blanks for pour &amp; cure.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Buyer</li><li>Foam process engineer</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">—</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">—</b></span>
-              </span>
-            </span>
-          </button>
-          <button type="button" class="hot" data-seg="stp" data-zone="supply-3" style="--l:64%;--t:28%;--w:26%;--h:48%" aria-label="Supply 3 · Cover fabric.">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Supply 3 · Cover fabric</strong>
-              <em>Source to pay</em>
-              <span class="hot-desc">Ships leather and fabric rolls for cut &amp; sew.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Buyer</li><li>Cutting room lead</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">—</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">—</b></span>
-              </span>
-            </span>
-          </button>
-            </div>
-          </div>
-          <p class="island-note">What they supply: frames · foam chem · cover fabric</p>
-        </figure>
-        <div class="flow-spine" aria-hidden="true"><span></span></div>
-
-        <figure class="island" data-band="plant">
-          <figcaption class="island-cap"><span class="band-kicker path-make">Make line</span><strong>Receiving</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-receiving.jpg" width="1280" height="720" alt="Receiving dock with inbound truck and staged crates." />
-            <div class="island-hots">
-          <a class="hot" data-seg="stp" data-zone="receiving" href="receiving.html" style="--l:14%;--t:18%;--w:72%;--h:64%" aria-label="Receiving / warehouse. Margin erosion $380K/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Receiving / warehouse</strong>
-              <em>Source to pay</em>
-              <span class="hot-desc">Dock, ASN, put-away — parts enter the plant and stage for kitting.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Warehouse lead</li><li>Logistics coordinator</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$2.4M plant · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$380K/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-            </div>
-          </div>
-        </figure>
-        <div class="flow-spine" aria-hidden="true"><span></span></div>
-
-        <figure class="island" data-band="plant">
-          <figcaption class="island-cap"><span class="band-kicker path-make">Make line</span><strong>Purchasing · Planning</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-offices.jpg" width="1280" height="720" alt="Glass office for purchasing and planning beside staging." />
-            <div class="island-hots">
-          <a class="hot is-risk" data-seg="stp" data-zone="purchasing" href="purchasing.html" style="--l:8%;--t:16%;--w:40%;--h:68%" aria-label="Purchasing. Margin erosion $1.2M/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Purchasing</strong>
-              <em>Source to pay</em>
-              <span class="hot-desc">POs, supplier releases, expedites, and alternate-source calls.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Buyer</li><li>Commodity manager</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$1.1M ops · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$1.2M/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-          <a class="hot" data-seg="ptp" data-zone="planning" href="planning.html" style="--l:52%;--t:16%;--w:40%;--h:68%" aria-label="Planning. Margin erosion $1.1M/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Planning</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Work orders, frozen-zone schedule, substitution calls when parts slip.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Production planner</li><li>Scheduler</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$900K ops · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$1.1M/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-            </div>
-          </div>
-        </figure>
-        <div class="flow-spine" aria-hidden="true"><span></span></div>
-
-        <figure class="island" data-band="plant">
-          <figcaption class="island-cap"><span class="band-kicker path-make">Make line</span><strong>Metal · Foam · Cut &amp; sew</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-fabricate.jpg" width="1280" height="720" alt="Metal press, foam station, and cut-and-sew table with open spacing." />
-            <div class="island-hots">
-          <a class="hot" data-seg="ptp" data-zone="metal" href="metal.html" style="--l:6%;--t:18%;--w:28%;--h:66%" aria-label="Metal. Margin erosion $560K/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Metal</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Frames, stampings, weld cells for the seat structure.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Press supervisor</li><li>Weld tech lead</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$4.8M cells · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$560K/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-          <a class="hot" data-seg="ptp" data-zone="foam" href="foam.html" style="--l:36%;--t:18%;--w:28%;--h:66%" aria-label="Foam. Margin erosion $760K/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Foam</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Pour, cure, and trim pads for cushions and backs.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Foam process engineer</li><li>Mold tech</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$3.2M molds · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$760K/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-          <a class="hot" data-seg="ptp" data-zone="cut-sew" href="cut-sew.html" style="--l:66%;--t:18%;--w:28%;--h:66%" aria-label="Cut &amp; sew. Margin erosion $640K/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Cut &amp; sew</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Covers cut, sewn, and sequenced to the make line.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Cutting room lead</li><li>Sewing line lead</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$2.1M room · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$640K/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-            </div>
-          </div>
-        </figure>
-        <div class="flow-spine" aria-hidden="true"><span></span></div>
-
-        <figure class="island" data-band="plant">
-          <figcaption class="island-cap"><span class="band-kicker path-make">Make line</span><strong>Final assembly · Quality</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-assembly.jpg" width="1280" height="720" alt="Oval assembly line with purple seats and a quality carousel." />
-            <div class="island-hots">
-          <a class="hot is-risk" data-seg="ptp" data-zone="assembly" href="assembly.html" style="--l:10%;--t:14%;--w:58%;--h:72%" aria-label="Final assembly. Margin erosion $1.9M/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Final assembly</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Build complete seats on the make line — highest idle cost on delay.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Assembly supervisor</li><li>Team lead</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$6.5M line · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$1.9M/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-          <a class="hot" data-seg="ptp" data-zone="quality" href="quality.html" style="--l:70%;--t:18%;--w:24%;--h:64%" aria-label="Quality. Margin erosion $300K/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Quality</strong>
-              <em>Plan to produce</em>
-              <span class="hot-desc">Inspect, contain, release — evidence before the seat ships.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Quality engineer</li><li>Incoming inspector</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$1.4M lab · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$300K/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-            </div>
-          </div>
-        </figure>
-        <div class="flow-spine" aria-hidden="true"><span></span></div>
-
-        <figure class="island island-out" data-band="out">
-          <figcaption class="island-cap"><span class="band-kicker path-out">Customers out</span><strong>Shipping · OEM · Service</strong></figcaption>
-          <div class="island-frame">
-            <img src="islands/island-customers.jpg" width="1280" height="720" alt="Shipping dock loading finished seats to OEM plants and a service shop." />
-            <div class="island-hots">
-          <a class="hot is-risk" data-seg="otc" data-zone="shipping" href="shipping.html" style="--l:6%;--t:16%;--w:42%;--h:68%" aria-label="Shipping / JIS. Margin erosion $1.5M/mo · est..">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>Shipping / JIS</strong>
-              <em>Order to cash</em>
-              <span class="hot-desc">Sequence racks, ASN, dock windows — keep the customer promise.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Shipping lead</li><li>Customer service</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">$2.8M dock · est.</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">$1.5M/mo · est.</b></span>
-              </span>
-            </span>
-          </a>
-          <button type="button" class="hot" data-seg="otc" data-zone="oem-a" style="--l:50%;--t:18%;--w:22%;--h:58%" aria-label="OEM North.">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>OEM North</strong>
-              <em>Order to cash</em>
-              <span class="hot-desc">Assembly plant takes sequenced seat sets — ~24 seats / truck · est.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Customer service</li><li>Plant liaison</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">—</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">—</b></span>
-              </span>
-            </span>
-          </button>
-          <button type="button" class="hot" data-seg="otc" data-zone="oem-b" style="--l:74%;--t:18%;--w:20%;--h:58%" aria-label="OEM South · Service.">
-            <span class="hot-pad" aria-hidden="true"></span>
-            <span class="hot-dialog">
-              <strong>OEM South · Service</strong>
-              <em>Order to cash</em>
-              <span class="hot-desc">Second plant plus service parts — finished purple seats leave the dock.</span>
-              <span class="hot-meta">
-                <span><i>People</i><ul><li>Customer service</li></ul></span>
-                <span><i>Investment · est.</i><b class="inv">—</b></span>
-                <span><i>Margin erosion · est.</i><b class="ero">—</b></span>
-              </span>
-            </span>
-          </button>
-            </div>
-          </div>
-          <p class="island-note">What leaves: finished seat sets · ~24 / truck · est. · OEM + service</p>
-        </figure>
+      <div class="phase-block">
+        <p class="phase-rail-label">Three process cycles</p>
+        <p class="phase-rail-note">Every bay on the map sits in one of these — buy the part, make the seat, or ship the promise.</p>
+        <div class="phase-rail" aria-label="Three process cycles">
+          <article>
+            <h3>Source to pay</h3>
+            <p>Suppliers, POs, receiving — get the part to the dock before the schedule breaks.</p>
+          </article>
+          <article>
+            <h3>Plan to produce</h3>
+            <p>Planning, metal, foam, cut &amp; sew, assembly, quality — keep the seat moving on the make line.</p>
+          </article>
+          <article>
+            <h3>Order to cash</h3>
+            <p>Shipping and JIS windows — protect the customer date once the seat is ready to leave.</p>
+          </article>
         </div>
       </div>
-      <p class="plant-hint">Order on this flow: suppliers → receiving → purchasing → planning → metal → foam → cut &amp; sew → assembly → quality → shipping → customers.</p>
+
+      <div class="plant-map-box" data-plant-map-box>
+      <div class="plant-stage is-cutout-flow" id="plant">
+        <div class="plant-map-main" data-plant-map-main>
+        <div class="flow-stage" data-flow-stage>
+          <svg class="flow-line" aria-hidden="true">
+            <path class="aura" d=""></path>
+            <path class="glow" d=""></path>
+            <path class="core" d=""></path>
+            <path class="sheen" d=""></path>
+          </svg>
+
+          <div class="flow-band" data-callout="suppliers">
+            <div class="flow-band-cap">
+              <span class="band-callout path-in">Suppliers</span>
+              <strong>Outside the plant — parts coming in</strong>
+            </div>
+            <div class="flow-row">
+            <button type="button" class="node" data-seg="stp" data-id="supply-steel" aria-label="Frame steel">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/supply-steel.png?v=oneflow-1" alt="" />
+              <span class="pill">Frame steel</span>
+              <span class="hot-dialog">
+                <strong>Supply 1 · Frame steel</strong>
+                <span class="phase-tag stp">Source to pay</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Ships stamped frames and brackets into receiving.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Plant’s buyer</li></ul></span>
+              </span>
+            </button>
+            <button type="button" class="node" data-seg="stp" data-id="supply-foam" aria-label="Foam chem">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/supply-foam.png?v=oneflow-1" alt="" />
+              <span class="pill">Foam chem</span>
+              <span class="hot-dialog">
+                <strong>Supply 2 · Foam chem</strong>
+                <span class="phase-tag stp">Source to pay</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Ships foam chemicals and pad blanks for pour &amp; cure.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Plant’s buyer</li></ul></span>
+              </span>
+            </button>
+            <button type="button" class="node" data-seg="stp" data-id="supply-fabric" aria-label="Cover fabric">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/supply-fabric.png?v=oneflow-1" alt="" />
+              <span class="pill">Cover fabric</span>
+              <span class="hot-dialog">
+                <strong>Supply 3 · Cover fabric</strong>
+                <span class="phase-tag stp">Source to pay</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Ships leather and fabric rolls for cut &amp; sew.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Plant’s buyer</li></ul></span>
+              </span>
+            </button>
+            </div>
+          </div>
+
+          <div class="flow-band" data-callout="start">
+            <div class="flow-band-cap is-process-start">
+              <span class="band-callout path-make">Process starts here</span>
+              <strong>Receiving — first bay inside the plant</strong>
+            </div>
+            <div class="flow-row">
+            <a class="node" data-seg="stp" data-id="receiving" href="receiving.html" aria-label="Receiving / warehouse">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/receiving.png?v=oneflow-1" alt="" />
+              <span class="pill">Receiving</span>
+              <span class="hot-dialog">
+                <strong>Receiving / warehouse</strong>
+                <span class="phase-tag stp">Source to pay</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Dock, ASN, put-away — parts enter the plant and stage for kitting. This is where the plant process starts.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Warehouse lead</li><li>Logistics coordinator</li></ul></span>
+              </span>
+            </a>
+            </div>
+          </div>
+
+          <div class="flow-band">
+            <div class="flow-band-cap"><span class="path-make">Make line</span><strong>Purchasing · Planning</strong><span class="phase-cap mixed">Source to pay · Plan to produce</span></div>
+            <div class="flow-row">
+            <a class="node is-risk" data-seg="stp" data-id="purchasing" href="purchasing.html" aria-label="Purchasing">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/purchasing.png?v=oneflow-1" alt="" />
+              <span class="pill">Purchasing</span>
+              <span class="hot-dialog">
+                <strong>Purchasing</strong>
+                <span class="phase-tag stp">Source to pay</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">POs, supplier releases, expedites, and alternate-source calls.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Buyer</li><li>Commodity manager</li></ul></span>
+              </span>
+            </a>
+            <a class="node" data-seg="ptp" data-id="planning" href="planning.html" aria-label="Planning">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/planning.png?v=oneflow-1" alt="" />
+              <span class="pill">Planning</span>
+              <span class="hot-dialog">
+                <strong>Planning</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Work orders, frozen-zone schedule, substitution calls when parts slip.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Production planner</li><li>Scheduler</li></ul></span>
+              </span>
+            </a>
+            </div>
+          </div>
+
+          <div class="flow-band">
+            <div class="flow-band-cap"><span class="path-make">Make line</span><strong>Metal · Foam · Cut &amp; sew</strong><span class="phase-cap ptp">Plan to produce</span></div>
+            <div class="flow-row">
+            <a class="node" data-seg="ptp" data-id="metal" href="metal.html" aria-label="Metal">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/metal.png?v=oneflow-1" alt="" />
+              <span class="pill">Metal</span>
+              <span class="hot-dialog">
+                <strong>Metal</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Frames, stampings, weld cells for the seat structure.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Press supervisor</li><li>Weld tech lead</li></ul></span>
+              </span>
+            </a>
+            <a class="node" data-seg="ptp" data-id="foam" href="foam.html" aria-label="Foam">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/foam.png?v=oneflow-1" alt="" />
+              <span class="pill">Foam</span>
+              <span class="hot-dialog">
+                <strong>Foam</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Pour, cure, and trim pads for cushions and backs.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Foam process engineer</li><li>Mold tech</li></ul></span>
+              </span>
+            </a>
+            <a class="node" data-seg="ptp" data-id="cut-sew" href="cut-sew.html" aria-label="Cut and sew">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/cut-sew.png?v=oneflow-1" alt="" />
+              <span class="pill">Cut &amp; sew</span>
+              <span class="hot-dialog">
+                <strong>Cut &amp; sew</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Covers cut, sewn, and sequenced to the make line.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Cutting room lead</li><li>Sewing line lead</li></ul></span>
+              </span>
+            </a>
+            </div>
+          </div>
+
+          <div class="flow-band">
+            <div class="flow-band-cap"><span class="path-make">Make line</span><strong>Final assembly · Quality</strong><span class="phase-cap ptp">Plan to produce</span></div>
+            <div class="flow-row">
+            <a class="node is-risk" data-seg="ptp" data-id="assembly" href="assembly.html" aria-label="Final assembly">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/assembly.png?v=oneflow-1" alt="" />
+              <span class="pill">Final assembly</span>
+              <span class="hot-dialog">
+                <strong>Final assembly</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Build complete seats on the make line — highest idle cost on delay.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Assembly supervisor</li><li>Team lead</li></ul></span>
+              </span>
+            </a>
+            <a class="node" data-seg="ptp" data-id="quality" href="quality.html" aria-label="Quality">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/quality.png?v=oneflow-1" alt="" />
+              <span class="pill">Quality</span>
+              <span class="hot-dialog">
+                <strong>Quality</strong>
+                <span class="phase-tag ptp">Plan to produce</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Inspect, contain, release — evidence before the seat ships.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Quality engineer</li><li>Incoming inspector</li></ul></span>
+              </span>
+            </a>
+            </div>
+          </div>
+
+          <div class="flow-band">
+            <div class="flow-band-cap"><span class="path-out">Customers out</span><strong>Shipping</strong><span class="phase-cap otc">Order to cash</span></div>
+            <div class="flow-row">
+            <a class="node is-risk" data-seg="otc" data-id="shipping" href="shipping.html" aria-label="Shipping / JIS">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/shipping.png?v=oneflow-1" alt="" />
+              <span class="pill">Shipping / JIS</span>
+              <span class="hot-dialog">
+                <strong>Shipping / JIS</strong>
+                <span class="phase-tag otc">Order to cash</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Sequence racks, ASN, dock windows — keep the customer promise.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>Shipping lead</li><li>Customer service</li></ul></span>
+              </span>
+            </a>
+            </div>
+          </div>
+
+          <div class="flow-band">
+            <div class="flow-band-cap"><span class="path-out">Customers out</span><strong>OEM customer</strong><span class="phase-cap otc">Order to cash</span></div>
+            <div class="flow-row">
+            <button type="button" class="node is-risk is-most-impact" data-seg="otc" data-id="customer" aria-label="OEM customer · most impacted area">
+              <span class="plate" aria-hidden="true"></span>
+              <img src="flow-cutouts/oem-south.png?v=oneflow-1" alt="" />
+              <span class="impact-flag" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3 1.5v13h1.5V9.2l.4.15C6.2 9.9 7.6 10 9.2 9.7c1.4-.3 2.7-.2 3.8.4V3.2c-1.2-.7-2.6-.8-4.1-.5C7.4 3 6 2.9 4.9 2.4L4.5 2.2V1.5H3z"/></svg>
+                Most impacted
+              </span>
+              <span class="pill">OEM customer</span>
+              <span class="hot-dialog">
+                <strong>OEM customer</strong>
+                <span class="phase-tag otc">Order to cash</span>
+                <span class="hot-block"><i>What happens</i><span class="hot-desc">Seats hit the vehicle line in sequence. A miss here stops their bay.</span></span>
+                <span class="hot-block"><i>Personas</i><ul><li>OEM material planner</li><li>OEM line lead</li></ul></span>
+              </span>
+            </button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+
+      <section class="plant-challenges" data-plant-challenges aria-labelledby="plant-challenges-title">
+          <h2 class="plant-challenges-title" id="plant-challenges-title">Challenges at scale</h2>
+          <p class="plant-challenges-lede">One seat plant is the story above. At QAD scale the hard part is making the same intelligence work across plants, industries, countries, and ERPs — without forcing every customer into one process.</p>
+
+          <ol class="plant-challenges-list">
+            <li>
+              <h3>Force majeure is not a normal late truck</h3>
+              <p>Force majeure is when the miss sits outside ordinary supplier delay — flood, port strike, fire, lockdown, a plant that cannot run. The PO is still open; the part is not coming on the old date. Buyers and planners still have to answer the same question the map asks: which seats, which windows, which customer promise dies. The contract may excuse the supplier. It does not excuse the plant from choosing who gets hurt.</p>
+            </li>
+            <li>
+              <h3>Every customer plant runs its own way</h3>
+              <p>QAD serves manufacturers across roughly 80+ countries. Germany and China are heavy manufacturing hubs — and even there, two plants in the same industry will not share the same bay names, the same systems, or the same handoffs. Terms differ. Processes differ. Screens differ. When the product must be ERP-agnostic and process-agnostic, you cannot hard-code one seat flow and ship it as truth. The disconnect is the product problem: one AI layer, many local ways of working.</p>
+            </li>
+            <li>
+              <h3>Impact is still found late</h3>
+              <p>A late signal arrives by EDI, email, or a phone call. The frozen zone is already tight. People hunt impact across the ERP, spreadsheets, and whoever still remembers the BOM. By the time the map is clear, the only levers left are overtime, premium freight, and a customer call. An assistant that only restates the shortage without the plant picture does not help the decision.</p>
+            </li>
+            <li>
+              <h3>ERP-agnostic still needs a living map</h3>
+              <p>Some customers stay on older QAD. Some are not on QAD at all. The glossary and the assistant have to expand to their system — KPIs they already trust, not metrics we invent. The path we took: start from their language, keep the seat plant as one example of process, and treat bay names and phase tags as configurable — so the AI does not assume every factory builds seats the Reyes way.</p>
+            </li>
+          </ol>
+      </section>
+
+      <div class="artifact-row" style="margin-top:20px">
+        <a class="artifact" href="sources/">
+          <span>
+            <span class="mark">Insights</span>
+            <strong>Functional PM interviews</strong>
+            <p>What we heard about supply delay — used to frame each bay rail. Plant $ stay illustrative.</p>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </div>
     </section>
 
     <section>
@@ -366,7 +376,7 @@
 
     <section style="padding-bottom:96px">
       <h2>How to read this playbook.</h2>
-      <div class="rail">
+      <div class="phase-rail">
         <article><h3>Function first</h3><p>Each page starts with what the bay does and what it ships next.</p></article>
         <article><h3>People, then dollars</h3><p>Personas carry the friction. Estimates show why it is expensive.</p></article>
         <article><h3>One use case</h3><p>Every page ties back to supply delay.</p></article>
@@ -374,5 +384,6 @@
     </section>
   </div>
   <script src="plant-map.js" defer></script>
+  <script src="bay-rail.js" defer></script>
 </body>
 </html>

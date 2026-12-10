@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emily's Mood Based on a Typical Day's Routine</title>
+<link rel="stylesheet" href="artifact-nav.css" />
+<style>
+  .artifact-nav { color: #4b5563; border-bottom-color: #e5e7eb; margin: 0 0 16px; }
+  .artifact-nav a { color: #be185d; }
+  .artifact-nav .here { color: #111827; }
+  :root {
+    --bg-page: #f3f4f8;
+    --bg-card: #ffffff;
+    --surface-subtle: #f8f9fc;
+    --border-light: #e5e7eb;
+    --grid-line: #eceef4;
+
+    --pink-pill-bg: #fdf0f7;
+    --pink-pill-border: #f8d4e8;
+    --pink-accent: #e558a5;
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --c-green: #14b8a6;
+    --c-orange: #f59e0b;
+    --c-pink: #ec4899;
+    --c-blue: #3b82f6;
+    --c-cyan: #06b6d4;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .presentation-wrapper {
+    width: 100%;
+    max-width: 1360px;
+    background: var(--bg-card);
+    border-radius: 24px;
+    box-shadow:
+      0 4px 6px -1px rgba(17, 24, 39, 0.04),
+      0 22px 48px -12px rgba(17, 24, 39, 0.09);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  /* Clean Header */
+  .top-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px 44px;
+    border-bottom: 1px solid var(--border-light);
+    background: #ffffff;
+  }
+
+  .synthesis-badge {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pink-accent);
+    background: var(--pink-pill-bg);
+    border: 1px solid var(--pink-pill-border);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .synthesis-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink-accent);
+  }
+
+  .main-title {
+    justify-self: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    background: var(--pink-pill-bg);
+    border: 1px solid var(--pink-pill-border);
+    padding: 10px 30px;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  /* Main Stage (Fixed 1358 x 680 coordinate space) */
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    background: #ffffff;
+    user-select: none;
+  }
+
+  /* Minimal Borderless Legend */
+  .legend-panel {
+    position: absolute;
+    top: 30px;
+    left: 112px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: default;
+    padding: 5px 12px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    width: fit-content;
+  }
+
+  .legend-item.is-active {
+    background: #111827;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.22);
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Static Editorial Annotations (Pure hover-only highlighting; no click/edit/selection behavior) */
+  .callout-note {
+    position: absolute;
+    z-index: 25;
+    padding: 10px 14px;
+    border-radius: 12px;
+    transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, opacity 0.22s ease;
+    background: transparent;
+    cursor: default;
+  }
+
+  .callout-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    transition: color 0.22s ease;
+  }
+
+  .callout-right {
+    text-align: right;
+  }
+
+  .callout-right .callout-head {
+    justify-content: flex-end;
+  }
+
+  .callout-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .callout-body {
+    font-size: 11.5px;
+    line-height: 1.44;
+    color: var(--text-secondary);
+    transition: color 0.22s ease;
+  }
+
+  /* High-Contrast Dark Background Highlight */
+  .callout-note.is-active {
+    background: #111827 !important;
+    box-shadow: 0 14px 30px -6px rgba(17, 24, 39, 0.38);
+    transform: translateY(-2px);
+    z-index: 35;
+  }
+
+  .callout-note.is-active .callout-head {
+    color: #ffffff;
+  }
+
+  .callout-note.is-active .callout-body {
+    color: #e5e7eb;
+  }
+
+  /* Clean Non-Overlapping Callout Positions */
+  .note-parent-eng {
+    top: 256px;
+    left: 445px;
+    width: 245px;
+  }
+
+  .note-parent-comm {
+    top: 20px;
+    left: 625px;
+    width: 245px;
+  }
+
+  .note-cleaning {
+    top: 136px;
+    left: 615px;
+    width: 255px;
+  }
+
+  .note-tracking {
+    top: 14px;
+    left: 995px;
+    width: 295px;
+  }
+
+  .note-making {
+    top: 156px;
+    left: 1020px;
+    width: 265px;
+  }
+
+  .note-organizing {
+    top: 254px;
+    left: 1075px;
+    width: 245px;
+  }
+
+  /* SVG Chart Layer */
+  .chart-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .curve-stroke {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: opacity 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease;
+  }
+
+  .pointer-line {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-dasharray: 3, 3;
+    pointer-events: none;
+    transition: opacity 0.22s ease, stroke-width 0.22s ease;
+  }
+
+  .pointer-anchor {
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  #hoverTrackerDot {
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  /* Dim non-active elements when hovering any curve, legend item, or editorial annotation */
+  .stage.has-active .curve-stroke,
+  .stage.has-active .callout-note,
+  .stage.has-active .legend-item,
+  .stage.has-active .pointer-line,
+  .stage.has-active .pointer-anchor {
+    opacity: 0.16;
+  }
+
+  .stage.has-active .curve-stroke.is-active,
+  .stage.has-active .callout-note.is-active,
+  .stage.has-active .legend-item.is-active,
+  .stage.has-active .pointer-line.is-active,
+  .stage.has-active .pointer-anchor.is-active {
+    opacity: 1;
+  }
+
+  .stage.has-active .curve-stroke.is-active {
+    stroke-width: 3.8px;
+    filter: drop-shadow(0 3px 8px rgba(17, 24, 39, 0.18));
+  }
+
+  .stage.has-active .pointer-line.is-active {
+    stroke-width: 2px;
+  }
+
+  /* Fun, Expressive 3D Glossy Emotional Badges */
+  .mood-3d {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    z-index: 22;
+    cursor: default;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    filter: drop-shadow(0 8px 14px rgba(17, 24, 39, 0.22));
+  }
+
+  .mood-3d:hover {
+    transform: translate(-50%, -50%) scale(1.22) rotate(-4deg);
+    filter: drop-shadow(0 12px 20px rgba(17, 24, 39, 0.3));
+    z-index: 40;
+  }
+
+  .mood-tooltip {
+    position: absolute;
+    bottom: 52px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: #111827;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  }
+
+  .mood-3d:hover .mood-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom Timeline Strip — Exactly aligned to SVG vertical grid lines (x=84, 330, 576, 822, 1068, 1314) */
+  .timeline-footer {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--surface-subtle);
+    border-top: 1px solid var(--border-light);
+    padding-left: calc(84 / 1358 * 100%);
+    padding-right: calc(44 / 1358 * 100%);
+  }
+
+  .time-slot {
+    padding: 16px 12px;
+    text-align: center;
+    border-right: 1px solid var(--border-light);
+    transition: background 0.2s ease;
+  }
+
+  .time-slot:first-child {
+    border-left: 1px solid var(--border-light);
+  }
+
+  .time-slot:hover {
+    background: #f1f4f9;
+  }
+
+  .time-slot-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .time-slot-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .bottom-meta {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 44px;
+    background: #ffffff;
+    border-top: 1px solid var(--border-light);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1240px) {
+    body {
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .presentation-wrapper {
+      min-width: 1280px;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="artifact-nav" aria-label="Artifact">
+  <a href="case.html">Back</a>
+  <span class="here">Emily’s mood</span>
+  <span class="disabled">Next</span>
+</nav>
+
+<div class="presentation-wrapper">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="synthesis-badge">Synthesis</div>
+    <h1 class="main-title">Emily's mood based on a typical day's routine</h1>
+    <div></div>
+  </header>
+
+  <!-- Main Stage (1358 x 680 coordinate grid) -->
+  <div class="stage" id="chartStage">
+
+    <!-- Simple Borderless Legend -->
+    <aside class="legend-panel">
+      <div class="legend-item" data-series="tracking">
+        <span class="legend-swatch" style="background: var(--c-green);"></span>
+        <span>Tracking child's development</span>
+      </div>
+      <div class="legend-item" data-series="making">
+        <span class="legend-swatch" style="background: var(--c-orange);"></span>
+        <span>Making &amp; sharing plans</span>
+      </div>
+      <div class="legend-item" data-series="cleaning">
+        <span class="legend-swatch" style="background: var(--c-pink);"></span>
+        <span>Clean-up and sanitization</span>
+      </div>
+      <div class="legend-item" data-series="organizing">
+        <span class="legend-swatch" style="background: var(--c-blue);"></span>
+        <span>Organizing records</span>
+      </div>
+      <div class="legend-item" data-series="parent">
+        <span class="legend-swatch" style="background: var(--c-cyan);"></span>
+        <span>Parent Engagement &amp; communication</span>
+      </div>
+    </aside>
+
+    <!-- Static Editorial Annotations (Hover-only highlight; clicking does nothing) -->
+    <div class="callout-note note-parent-eng" data-series="parent">
+      <div class="callout-head">
+        <span class="callout-dot" style="background: var(--c-cyan);"></span>
+        <span>Parent Engagement</span>
+      </div>
+      <div class="callout-body">
+        Connecting kids with parents on call to minimize separation anxiety and keeping them involved in child's learning
+      </div>
+    </div>
+
+    <div class="callout-note callout-right note-parent-comm" data-series="parent">
+      <div class="callout-head">
+        <span>Parent communication</span>
+        <span class="callout-dot" style="background: var(--c-cyan);"></span>
+      </div>
+      <div class="callout-body">
+        Giving day's updates to parents &amp; giving tips to come prepared for next day/ for better parenting
+      </div>
+    </div>
+
+    <div class="callout-note callout-right note-cleaning" data-series="cleaning">
+      <div class="callout-head">
+        <span>Cleaning up and sanitizing</span>
+        <span class="callout-dot" style="background: var(--c-pink);"></span>
+      </div>
+      <div class="callout-body">
+        Childminders prefer to clean up and organise early in the evening in order to successfully complete other tasks
+      </div>
+    </div>
+
+    <div class="callout-note note-tracking" data-series="tracking">
+      <div class="callout-head">
+        <span class="callout-dot" style="background: var(--c-green);"></span>
+        <span>Tracking child's development</span>
+      </div>
+      <div class="callout-body">
+        Sending reports, assessments &amp; Informing parents about kid's learning progress is crucial for retaining the customers. Usually performed once a week &amp; preferably informing parents in person.
+      </div>
+    </div>
+
+    <div class="callout-note note-making" data-series="making">
+      <div class="callout-head">
+        <span class="callout-dot" style="background: var(--c-orange);"></span>
+        <span>Making and sharing plans</span>
+      </div>
+      <div class="callout-body">
+        Planning next day's activities &amp; sending reminders to parents happens at the end of the day
+      </div>
+    </div>
+
+    <div class="callout-note note-organizing" data-series="organizing">
+      <div class="callout-head">
+        <span class="callout-dot" style="background: var(--c-blue);"></span>
+        <span>Organizing records</span>
+      </div>
+      <div class="callout-body">
+        Digitising, documenting &amp; organising records for inspection purposes
+      </div>
+    </div>
+
+    <!-- SVG Chart Layer -->
+    <svg class="chart-svg" id="chartSvg" viewBox="0 0 1358 680" preserveAspectRatio="none">
+      <!-- Y-AXIS SCALE & LABEL (0 to 105 in uniform 15-unit steps, with highlighted 45 benchmark) -->
+      <text x="24" y="452" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#6b7280" text-anchor="middle" transform="rotate(-90 24 452)">MINUTES OF ACTIVITY</text>
+
+      <!-- Y-Axis Vertical Spine -->
+      <line x1="84" y1="210" x2="84" y2="674" stroke="#cbd5e1" stroke-width="1.3"/>
+
+      <!-- Y-Axis Ticks & Labels (y = 210 to 674, step = 66.28px per 15 units) -->
+      <g font-size="11" font-weight="600" fill="#6b7280" text-anchor="end">
+        <line x1="78" y1="210" x2="84" y2="210" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="214">105</text>
+
+        <line x1="78" y1="276" x2="84" y2="276" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="280">90</text>
+
+        <line x1="78" y1="343" x2="84" y2="343" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="347">75</text>
+
+        <line x1="78" y1="409" x2="84" y2="409" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="413">60</text>
+
+        <!-- Highlighted 45 Benchmark Pill -->
+        <rect x="44" y="465" width="32" height="20" rx="6" fill="#fdf0f7" stroke="#f8d4e8" stroke-width="1"/>
+        <line x1="76" y1="475" x2="84" y2="475" stroke="#e558a5" stroke-width="1.5"/>
+        <text x="68" y="479" font-weight="800" fill="#e558a5">45</text>
+
+        <line x1="78" y1="541" x2="84" y2="541" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="545">30</text>
+
+        <line x1="78" y1="608" x2="84" y2="608" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="612">15</text>
+
+        <line x1="78" y1="674" x2="84" y2="674" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="72" y="678">0</text>
+      </g>
+
+      <!-- Subtle Horizontal Scale Gridlines across chart area -->
+      <line x1="84" y1="210" x2="1314" y2="210" stroke="#f5f6fa" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="84" y1="276" x2="1314" y2="276" stroke="#f5f6fa" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="84" y1="343" x2="1314" y2="343" stroke="#f5f6fa" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="84" y1="409" x2="1314" y2="409" stroke="#f3f4f8" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- 45 Benchmark Line -->
+      <line x1="84" y1="475" x2="1314" y2="475" stroke="#f2cde1" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+      <!-- Lower Gridlines -->
+      <line x1="84" y1="541" x2="1314" y2="541" stroke="#eceef4" stroke-width="1"/>
+      <line x1="84" y1="608" x2="1314" y2="608" stroke="#eceef4" stroke-width="1"/>
+      <line x1="84" y1="674" x2="1314" y2="674" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Vertical Time Column Dividers (Aligned directly with X-axis timeline boxes below) -->
+      <line x1="330" y1="475" x2="330" y2="680" stroke="#eceef4" stroke-width="1"/>
+      <line x1="576" y1="475" x2="576" y2="680" stroke="#eceef4" stroke-width="1"/>
+      <line x1="822" y1="475" x2="822" y2="680" stroke="#eceef4" stroke-width="1"/>
+      <line x1="1068" y1="475" x2="1068" y2="680" stroke="#eceef4" stroke-width="1"/>
+      <line x1="1314" y1="475" x2="1314" y2="680" stroke="#eceef4" stroke-width="1"/>
+
+      <!-- Dotted Connector Lines -->
+      <polyline class="pointer-line" data-series="parent" points="455,274 445,274 445,536 535,536" stroke="#06b6d4"/>
+      <circle class="pointer-anchor" data-series="parent" cx="535" cy="536" r="4" fill="#06b6d4"/>
+
+      <polyline class="pointer-line" data-series="parent" points="862,38 888,38 888,424" stroke="#06b6d4"/>
+      <circle class="pointer-anchor" data-series="parent" cx="888" cy="424" r="4" fill="#06b6d4"/>
+
+      <polyline class="pointer-line" data-series="cleaning" points="862,154 905,154 905,444" stroke="#ec4899"/>
+      <circle class="pointer-anchor" data-series="cleaning" cx="905" cy="444" r="4" fill="#ec4899"/>
+
+      <polyline class="pointer-line" data-series="tracking" points="995,30 956,30 956,224" stroke="#14b8a6"/>
+      <circle class="pointer-anchor" data-series="tracking" cx="956" cy="224" r="4" fill="#14b8a6"/>
+
+      <polyline class="pointer-line" data-series="making" points="1020,172 982,172 982,308" stroke="#f59e0b"/>
+      <circle class="pointer-anchor" data-series="making" cx="982" cy="308" r="4" fill="#f59e0b"/>
+
+      <polyline class="pointer-line" data-series="organizing" points="1075,270 1000,270 1000,412" stroke="#3b82f6"/>
+      <circle class="pointer-anchor" data-series="organizing" cx="1000" cy="412" r="4" fill="#3b82f6"/>
+
+      <!-- Sleek, Clean Curve Strokes -->
+      <path id="curve-parent" class="curve-stroke" data-series="parent" stroke="#06b6d4" stroke-width="2.4"
+            d="M 84 673 C 230 673, 425 604, 535 536 C 600 495, 645 572, 718 572 C 795 572, 845 424, 888 424 C 948 424, 1065 673, 1295 673"/>
+
+      <path id="curve-cleaning" class="curve-stroke" data-series="cleaning" stroke="#ec4899" stroke-width="2.4"
+            d="M 84 673 C 340 673, 620 658, 760 590 C 835 552, 868 444, 905 444 C 955 444, 1055 673, 1295 673"/>
+
+      <path id="curve-tracking" class="curve-stroke" data-series="tracking" stroke="#14b8a6" stroke-width="2.4"
+            d="M 84 673 C 380 673, 650 664, 790 586 C 880 536, 910 224, 956 224 C 1008 224, 1095 673, 1295 673"/>
+
+      <path id="curve-making" class="curve-stroke" data-series="making" stroke="#f59e0b" stroke-width="2.4"
+            d="M 84 673 C 420 673, 690 666, 825 592 C 902 548, 940 308, 982 308 C 1030 308, 1115 673, 1295 673"/>
+
+      <path id="curve-organizing" class="curve-stroke" data-series="organizing" stroke="#3b82f6" stroke-width="2.4"
+            d="M 84 673 C 490 673, 760 668, 870 602 C 938 560, 965 412, 1000 412 C 1042 412, 1135 673, 1295 673"/>
+
+      <!-- Gliding Hover Tracker Halo Dot -->
+      <g id="hoverTrackerDot" opacity="0">
+        <circle id="trackerHalo" cx="0" cy="0" r="10" fill="#06b6d4" opacity="0.22"/>
+        <circle id="trackerCore" cx="0" cy="0" r="4.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <!-- FUN 3D GLOSSY EMOTIONAL ICONS IN EXACT POSITIONS -->
+
+    <!-- 1. Early Morning: 3D Sleepy / Groggy Yawning Face -->
+    <div class="mood-3d" style="left: 122px; top: 642px;">
+      <div class="mood-tooltip">Early Morning: Groggy &amp; Tired</div>
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <radialGradient id="face3d-tired-1" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ffe599"/>
+            <stop offset="55%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </radialGradient>
+          <radialGradient id="gloss-1" cx="50%" cy="20%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#face3d-tired-1)"/>
+        <ellipse cx="32" cy="17" rx="18" ry="10" fill="url(#gloss-1)"/>
+        <path d="M16 23 Q21 20 26 24" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M48 23 Q43 20 38 24" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 29 Q22 33 26 29" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M38 29 Q42 33 46 29" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 44 Q32 37 40 44" fill="none" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="46" y="16" font-size="11" font-weight="800" fill="#6366f1">z</text>
+        <text x="52" y="10" font-size="9" font-weight="800" fill="#818cf8">z</text>
+      </svg>
+    </div>
+
+    <!-- 2. Late Afternoon Peak: 3D Beaming Happy / Warm Smile Face -->
+    <div class="mood-3d" style="left: 582px; top: 504px;">
+      <div class="mood-tooltip">Late Afternoon: Happy &amp; Connected</div>
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <radialGradient id="face3d-happy-1" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="55%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </radialGradient>
+          <radialGradient id="gloss-2" cx="50%" cy="20%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#face3d-happy-1)"/>
+        <ellipse cx="32" cy="17" rx="18" ry="10" fill="url(#gloss-2)"/>
+        <circle cx="17" cy="36" r="5" fill="#fb7185" opacity="0.55"/>
+        <circle cx="47" cy="36" r="5" fill="#fb7185" opacity="0.55"/>
+        <path d="M18 28 Q22 21 26 28" fill="none" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M38 28 Q42 21 46 28" fill="none" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M20 36 Q32 51 44 36 Z" fill="#9a3412"/>
+        <path d="M25 42 Q32 47 39 42 Q32 45 25 42 Z" fill="#fb7185"/>
+      </svg>
+    </div>
+
+    <!-- 3. Late Afternoon Dip: 3D Worried / Anxious Face -->
+    <div class="mood-3d" style="left: 712px; top: 550px;">
+      <div class="mood-tooltip">Late Afternoon Dip: Concerned &amp; Busy</div>
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <radialGradient id="face3d-worried" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="55%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </radialGradient>
+          <radialGradient id="gloss-3" cx="50%" cy="20%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#face3d-worried)"/>
+        <ellipse cx="32" cy="17" rx="18" ry="10" fill="url(#gloss-3)"/>
+        <path d="M15 24 Q20 20 26 22" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M49 24 Q44 20 38 22" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="22" cy="30" r="3.8" fill="#451a03"/>
+        <circle cx="20.8" cy="28.8" r="1.3" fill="#ffffff"/>
+        <circle cx="42" cy="30" r="3.8" fill="#451a03"/>
+        <circle cx="40.8" cy="28.8" r="1.3" fill="#ffffff"/>
+        <path d="M22 45 Q32 37 42 45" fill="none" stroke="#451a03" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M52 24 C52 24 56 30 56 33 A4 4 0 0 1 48 33 C48 30 52 24 52 24 Z" fill="#38bdf8"/>
+      </svg>
+    </div>
+
+    <!-- 4. Evening Rise: 3D Grinning / Relieved Happy Face -->
+    <div class="mood-3d" style="left: 862px; top: 404px;">
+      <div class="mood-tooltip">Evening: Relieved &amp; Productive</div>
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <radialGradient id="face3d-happy-2" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="55%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </radialGradient>
+          <radialGradient id="gloss-4" cx="50%" cy="20%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#face3d-happy-2)"/>
+        <ellipse cx="32" cy="17" rx="18" ry="10" fill="url(#gloss-4)"/>
+        <circle cx="16" cy="35" r="4.8" fill="#fb7185" opacity="0.55"/>
+        <circle cx="48" cy="35" r="4.8" fill="#fb7185" opacity="0.55"/>
+        <circle cx="22" cy="27" r="3.8" fill="#7c2d12"/>
+        <circle cx="20.8" cy="25.8" r="1.4" fill="#ffffff"/>
+        <circle cx="42" cy="27" r="3.8" fill="#7c2d12"/>
+        <circle cx="40.8" cy="25.8" r="1.4" fill="#ffffff"/>
+        <path d="M20 36 Q32 49 44 36" fill="none" stroke="#7c2d12" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- 5. Late Evening Peak Arch: 3D Stressed / Overwhelmed Face -->
+    <div class="mood-3d" style="left: 1036px; top: 318px;">
+      <div class="mood-tooltip">Late Evening: Stressed &amp; Overwhelmed</div>
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <radialGradient id="face3d-stressed" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fecdd3"/>
+            <stop offset="50%" stop-color="#fb7185"/>
+            <stop offset="100%" stop-color="#be123c"/>
+          </radialGradient>
+          <radialGradient id="gloss-5" cx="50%" cy="20%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#face3d-stressed)"/>
+        <ellipse cx="32" cy="17" rx="18" ry="10" fill="url(#gloss-5)"/>
+        <path d="M17 24 L25 29 L17 34" fill="none" stroke="#4c0519" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M47 24 L39 29 L47 34" fill="none" stroke="#4c0519" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 45 Q26 40 32 43 Q38 40 43 45" fill="none" stroke="#4c0519" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Bottom Timeline Strip -->
+  <footer class="timeline-footer">
+    <div class="time-slot">
+      <div class="time-slot-label">Early morning</div>
+      <div class="time-slot-sub">Arrival &amp; Settling</div>
+    </div>
+    <div class="time-slot">
+      <div class="time-slot-label">Afternoon</div>
+      <div class="time-slot-sub">Core Activities</div>
+    </div>
+    <div class="time-slot">
+      <div class="time-slot-label">Late Afternoon</div>
+      <div class="time-slot-sub">Parent Check-ins</div>
+    </div>
+    <div class="time-slot">
+      <div class="time-slot-label">Evening</div>
+      <div class="time-slot-sub">Wrap-up &amp; Tidy</div>
+    </div>
+    <div class="time-slot">
+      <div class="time-slot-label">Late Evening</div>
+      <div class="time-slot-sub">Admin &amp; Planning</div>
+    </div>
+  </footer>
+
+  <div class="bottom-meta">
+    <span>Hover over any colored line, legend item, or annotation to highlight its matching activity • Hover mood faces for details</span>
+  </div>
+</div>
+
+<script>
+  const stage = document.getElementById('chartStage');
+  const seriesNodes = document.querySelectorAll('[data-series]');
+  const hoverTriggers = document.querySelectorAll('.legend-item, .callout-note');
+
+  const trackerDot = document.getElementById('hoverTrackerDot');
+  const trackerHalo = document.getElementById('trackerHalo');
+  const trackerCore = document.getElementById('trackerCore');
+
+  let currentHoverSeries = null;
+  let isTriggerHovered = false;
+
+  const seriesMeta = [
+    { id: 'tracking', color: '#14b8a6', el: document.getElementById('curve-tracking') },
+    { id: 'making', color: '#f59e0b', el: document.getElementById('curve-making') },
+    { id: 'cleaning', color: '#ec4899', el: document.getElementById('curve-cleaning') },
+    { id: 'organizing', color: '#3b82f6', el: document.getElementById('curve-organizing') },
+    { id: 'parent', color: '#06b6d4', el: document.getElementById('curve-parent') }
+  ];
+
+  // Pre-sample 250 points along each cubic Bezier curve for exact nearest-line hover detection
+  const sampledCurves = seriesMeta.map(s => {
+    const len = s.el.getTotalLength();
+    const pts = [];
+    const steps = 250;
+    for (let i = 0; i <= steps; i++) {
+      const pt = s.el.getPointAtLength((i / steps) * len);
+      pts.push({ x: pt.x, y: pt.y });
+    }
+    return { id: s.id, color: s.color, pts };
+  });
+
+  function highlightSeries(target) {
+    if (!target) {
+      stage.classList.remove('has-active');
+      seriesNodes.forEach(node => node.classList.remove('is-active'));
+      return;
+    }
+    stage.classList.add('has-active');
+    seriesNodes.forEach(node => {
+      if (node.getAttribute('data-series') === target) {
+        node.classList.add('is-active');
+      } else {
+        node.classList.remove('is-active');
+      }
+    });
+  }
+
+  function getSvgPoint(clientX, clientY) {
+    const svg = document.getElementById('chartSvg');
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const local = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return { x: local.x, y: local.y };
+  }
+
+  // Pure hover-only nearest-curve detection
+  stage.addEventListener('mousemove', (e) => {
+    if (isTriggerHovered || e.target.closest('.mood-3d')) {
+      trackerDot.setAttribute('opacity', '0');
+      stage.style.cursor = 'default';
+      return;
+    }
+
+    const pt = getSvgPoint(e.clientX, e.clientY);
+    let bestSeries = null;
+    let bestDist = 28;
+    let bestPoint = null;
+
+    for (const curve of sampledCurves) {
+      for (let i = 0; i < curve.pts.length; i++) {
+        const dx = pt.x - curve.pts[i].x;
+        const dy = pt.y - curve.pts[i].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestSeries = curve;
+          bestPoint = curve.pts[i];
+        }
+      }
+    }
+
+    if (bestSeries && bestPoint) {
+      trackerHalo.setAttribute('cx', bestPoint.x);
+      trackerHalo.setAttribute('cy', bestPoint.y);
+      trackerHalo.setAttribute('fill', bestSeries.color);
+      trackerCore.setAttribute('cx', bestPoint.x);
+      trackerCore.setAttribute('cy', bestPoint.y);
+      trackerCore.setAttribute('fill', bestSeries.color);
+      trackerDot.setAttribute('opacity', '1');
+
+      stage.style.cursor = 'pointer';
+      if (currentHoverSeries !== bestSeries.id) {
+        currentHoverSeries = bestSeries.id;
+        highlightSeries(bestSeries.id);
+      }
+    } else {
+      stage.style.cursor = 'default';
+      trackerDot.setAttribute('opacity', '0');
+      if (currentHoverSeries !== null) {
+        currentHoverSeries = null;
+        highlightSeries(null);
+      }
+    }
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    trackerDot.setAttribute('opacity', '0');
+    isTriggerHovered = false;
+    currentHoverSeries = null;
+    highlightSeries(null);
+  });
+
+  // Pure hover-only interactivity for both legend items and callout annotations
+  hoverTriggers.forEach(item => {
+    const series = item.getAttribute('data-series');
+    item.addEventListener('mouseenter', () => {
+      isTriggerHovered = true;
+      currentHoverSeries = series;
+      trackerDot.setAttribute('opacity', '0');
+      highlightSeries(series);
+    });
+    item.addEventListener('mouseleave', () => {
+      isTriggerHovered = false;
+      currentHoverSeries = null;
+      highlightSeries(null);
+    });
+  });
+</script>
+
+</body>
+</html>

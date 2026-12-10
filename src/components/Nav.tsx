@@ -9,10 +9,10 @@ type NavLink =
   | { to: string; label: string }
   | { hash: string; label: string };
 
-const links: NavLink[] = [
-  { to: '/work/manufacturing', label: 'Manufacturing Intelligence' },
-  { to: '/work/nile', label: 'Nile AI Assistant' },
-  { to: '/work/banking', label: 'Small Business Banking' },
+const setLinks: NavLink[] = [
+  { to: '/kc', label: 'KynderConnect' },
+  { to: '/ndla', label: 'NDLA' },
+  { to: '/mi', label: 'Manufacturing' },
 ];
 
 type Theme = 'dark' | 'light';
@@ -32,7 +32,9 @@ export function Nav({ variant = 'home' }: NavProps) {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const headerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  const onHome = pathname === '/';
+  const links = setLinks;
+  const homeTo = '/';
+  const onHome = pathname === homeTo;
   const onProject = links.some((item) => 'to' in item && item.to === pathname);
 
   const hrefFor = (item: NavLink) =>
@@ -78,7 +80,7 @@ export function Nav({ variant = 'home' }: NavProps) {
         }}
       >
         <Link
-          to="/"
+          to={homeTo}
           className={onHome ? 'nav-home is-here' : 'nav-home'}
           aria-label="Home"
           aria-current={onHome ? 'page' : undefined}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QAD · Old home and chatbot</title>
+  <link rel="stylesheet" href="artifact-nav.css" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0b0c;
+      color: #f0f0ec;
+      font: 400 16px/1.5 "DM Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 8px 24px 64px; }
+    .kicker { margin: 28px 0 8px; color: #c6f24e; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; font-weight: 560; letter-spacing: -.03em; }
+    .lede { margin: 0 0 28px; max-width: 42rem; color: #96968f; }
+    .cards { display: grid; gap: 14px; }
+    .card {
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      grid-template-rows: auto auto auto;
+      column-gap: 16px;
+      row-gap: 4px;
+      padding: 12px;
+      border: 1px solid #2a2d34;
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+      background: #141416;
+      align-items: center;
+    }
+    .card:hover { border-color: #c6f24e; }
+    .card img {
+      grid-row: 1 / span 3;
+      width: 176px;
+      height: 112px;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 8px;
+      background: #0b0b0c;
+    }
+    .card strong { font-size: 17px; }
+    .card span { color: #96968f; font-size: 14px; line-height: 1.45; }
+    .mark { color: #c6f24e; font-size: 12px; letter-spacing: .04em; }
+    @media (max-width: 640px) {
+      .card { grid-template-columns: 1fr; }
+      .card img { grid-row: auto; width: 100%; height: 168px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="artifact-nav" aria-label="Artifact">
+      <a href="/work/manufacturing">Back</a>
+      <span class="here">QAD explorations</span>
+      <a href="/preview/qad/sepv4/">Next</a>
+    </nav>
+    <p class="kicker">From the October 2026 QAD app</p>
+    <h1>Old home and the chatbot explorations.</h1>
+    <p class="lede">September v4 is the build frozen for the September 2026 event. The monitor home and Copilot are the later app. The other cards are the HTML chatbot studies that sat beside it.</p>
+    <div class="cards">
+      <a class="card" href="/preview/qad/sepv4/">
+        <img src="/work/manufacturing/resources/sepv4.jpg" alt="" />
+        <span class="mark">September v4</span>
+        <strong>Finalized September release</strong>
+        <span>Friday 25 September 2026. The event build, before the later monitor home.</span>
+      </a>
+      <a class="card" href="/preview/qad/answer-decisions.html">
+        <img src="/work/manufacturing/resources/decisions.jpg" alt="" />
+        <span class="mark">September v4</span>
+        <strong>How an answer earns trust</strong>
+        <span>The assist screens, with the decisions marked on the real UI.</span>
+      </a>
+      <a class="card" href="/preview/qad-manufacturing.html#flowbox">
+        <img src="/work/manufacturing/resources/tracks.jpg" alt="" />
+        <span class="mark">Case study</span>
+        <strong>Decisions in parallel tracks</strong>
+        <span>The workshop map. Each decision sits on its own track, from the signal to the call.</span>
+      </a>
+      <a class="card" href="/preview/qad/app/">
+        <img src="/work/manufacturing/resources/monitor.jpg" alt="" />
+        <span class="mark">1 · Home</span>
+        <strong>Monitor</strong>
+        <span>The old landing screen. Procurement intelligence, before the portfolio case.</span>
+      </a>
+      <a class="card" href="/preview/qad/app/copilot">
+        <img src="/work/manufacturing/resources/copilot.jpg" alt="" />
+        <span class="mark">2 · Chatbot</span>
+        <strong>Copilot</strong>
+        <span>The in-app assistant. Same shell as the home, route /copilot.</span>
+      </a>
+      <a class="card" href="copilot-response-types.html">
+        <img src="/work/manufacturing/resources/types.jpg" alt="" />
+        <span class="mark">3 · Chatbot</span>
+        <strong>Response types</strong>
+        <span>PRD showcase of the answer shapes Copilot could return.</span>
+      </a>
+      <a class="card" href="mip-assist/">
+        <img src="/work/manufacturing/resources/assist.jpg" alt="" />
+        <span class="mark">4 · Chatbot</span>
+        <strong>MIP Assist showcase</strong>
+        <span>Tokens, message patterns, composer, and the embedded live chat.</span>
+      </a>
+      <a class="card" href="mip-assist/live-chat.html">
+        <img src="/work/manufacturing/resources/live.jpg" alt="" />
+        <span class="mark">5 · Chatbot</span>
+        <strong>Live chat template</strong>
+        <span>One operational conversation built from the Assist components.</span>
+      </a>
+      <a class="card" href="ai-chat.html">
+        <img src="/work/manufacturing/resources/aichat.jpg" alt="" />
+        <span class="mark">6 · Chatbot</span>
+        <strong>AI chat, header, navigation</strong>
+        <span>Design-system source for the header, rail, and chat panel.</span>
+      </a>
+      <a class="card" href="mip-assist/qa-light.html">
+        <img src="/work/manufacturing/resources/light.jpg" alt="" />
+        <span class="mark">7 · Chatbot</span>
+        <strong>MIP Assist · light</strong>
+        <span>The same showcase locked to light, from the QA pass.</span>
+      </a>
+      <a class="card" href="mip-assist/qa-dark.html">
+        <img src="/work/manufacturing/resources/dark.jpg" alt="" />
+        <span class="mark">8 · Chatbot</span>
+        <strong>MIP Assist · dark</strong>
+        <span>The same showcase locked to dark.</span>
+      </a>
+      <a class="card" href="ds/html/header-nav-ai-chat.html">
+        <img src="/work/manufacturing/resources/header.jpg" alt="" />
+        <span class="mark">9 · Chatbot</span>
+        <strong>Header source slice</strong>
+        <span>The smaller design-system extract of the header, rail, and chat.</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

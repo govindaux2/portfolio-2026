@@ -1,0 +1,160 @@
+/* ============================================================
+   MIP Assist — Animation Keyframes
+   Source of truth: tokens.json → animations
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   dotWave  (TypingIndicator — 3 dots, 150 ms stagger)
+   duration: 900ms  easing: ease-in-out
+   ---------------------------------------------------------- */
+@keyframes dotWave {
+  0%, 60%, 100% { transform: translateY(0);   opacity: 0.38; }
+  30%            { transform: translateY(-5px); opacity: 1;    }
+}
+
+/* ----------------------------------------------------------
+   aiPulse  (AiPulse ring — scale + opacity)
+   duration: 3.4s  easing: cubic-bezier(.16,1,.3,1)
+   ---------------------------------------------------------- */
+@keyframes aiPulse {
+  0%   { transform: scale(1);    opacity: 0.55; }
+  50%  { transform: scale(1.18); opacity: 0.18; }
+  100% { transform: scale(1);    opacity: 0.55; }
+}
+
+@keyframes aiCorePulse {
+  0%, 100% { opacity: 1;    transform: scale(1);    }
+  50%       { opacity: 0.8; transform: scale(0.96); }
+}
+
+/* ----------------------------------------------------------
+   msgUser  (user message entrance)
+   duration: var(--mip-motion-standard)  easing: ease
+   from: translateX(14px) opacity:0
+   ---------------------------------------------------------- */
+@keyframes msgUser {
+  from { transform: translateX(14px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   msgAi  (AI message entrance)
+   duration: var(--mip-motion-standard)  easing: ease
+   from: translateY(8px) scale(.99) opacity:0
+   ---------------------------------------------------------- */
+@keyframes msgAi {
+  from { transform: translateY(8px) scale(0.99); opacity: 0; }
+  to   { transform: translateY(0)   scale(1);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   glossaryIn  (sidebar panel entrance)
+   duration: var(--mip-motion-standard)  easing: ease
+   from: translateX(16px) scale(.98) opacity:0
+   ---------------------------------------------------------- */
+@keyframes glossaryIn {
+  from { transform: translateX(16px) scale(0.98); opacity: 0; }
+  to   { transform: translateX(0)    scale(1);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   modalIn  (modal/overlay entrance)
+   duration: var(--mip-motion-fast)  easing: ease
+   from: scale(.96) translateY(10px) opacity:0
+   ---------------------------------------------------------- */
+@keyframes modalIn {
+  from { transform: scale(0.96) translateY(10px); opacity: 0; }
+  to   { transform: scale(1)    translateY(0);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   cpShimmer  (computing / streaming shimmer on text)
+   duration: 2.4s  easing: linear
+   200% background-position sweep
+   ---------------------------------------------------------- */
+@keyframes cpShimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ----------------------------------------------------------
+   panelIn  (sidebar deep-dive panel — slides in from right)
+   ---------------------------------------------------------- */
+@keyframes panelIn {
+  from { transform: translateX(24px) scale(0.98); opacity: 0; }
+  to   { transform: translateX(0)    scale(1);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   kpiPulse  (KPI card selected state ring)
+   ---------------------------------------------------------- */
+@keyframes kpiPulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(95, 199, 154, 0.28); }
+  50%       { box-shadow: 0 0 0 6px rgba(95, 199, 154, 0);   }
+}
+
+/* ----------------------------------------------------------
+   pulse  (generic skeleton / loading placeholder)
+   ---------------------------------------------------------- */
+@keyframes pulse {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+
+/* ----------------------------------------------------------
+   cardSkeletonShimmer  (CardSkeleton sweep)
+   ---------------------------------------------------------- */
+@keyframes cardSkeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+/* ----------------------------------------------------------
+   trendDraw  (TrendLine path stroke-dashoffset draw-on)
+   ---------------------------------------------------------- */
+@keyframes trendDraw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ----------------------------------------------------------
+   trendFill  (TrendLine area fill fade-in)
+   ---------------------------------------------------------- */
+@keyframes trendFill {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   fadeIn  (generic fade for overlays, scrim)
+   ---------------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   scaleIn  (chip / badge appearance)
+   ---------------------------------------------------------- */
+@keyframes scaleIn {
+  from { transform: scale(0.88); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   Reduced-motion overrides
+   All transforms collapse to instant state change;
+   opacity transitions remain (< 200ms, non-spatial).
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

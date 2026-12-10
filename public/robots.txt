@@ -1,2 +1,3 @@
+# Crawlers may look, so they can read the noindex sign. Do not change this to Disallow.
 User-agent: *
 Allow: /

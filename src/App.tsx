@@ -1,56 +1,76 @@
-import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, type ReactNode, useLayoutEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { RouteFallback } from './components/RouteFallback';
-import { Home } from './pages/Home';
+import { CasesHomePage } from './pages/CasesHomePage';
 
-const PrototypePage = lazy(() =>
-  import('./pages/PrototypePage').then((m) => ({ default: m.PrototypePage }))
-);
-const GlassLabPage = lazy(() =>
-  import('./pages/GlassLabPage').then((m) => ({ default: m.GlassLabPage }))
-);
-const GlassLabV1Page = lazy(() =>
-  import('./pages/GlassLabV1Page').then((m) => ({ default: m.GlassLabV1Page }))
-);
-const FlowListPage = lazy(() =>
-  import('./pages/FlowListPage').then((m) => ({ default: m.FlowListPage }))
-);
-const FlowCanvasPage = lazy(() =>
-  import('./pages/FlowCanvasPage').then((m) => ({ default: m.FlowCanvasPage }))
-);
-const NdlaCasePage = lazy(() =>
-  import('./pages/NdlaCasePage').then((m) => ({ default: m.NdlaCasePage }))
-);
-const NdlaB2Page = lazy(() =>
-  import('./pages/NdlaB2Page').then((m) => ({ default: m.NdlaB2Page }))
-);
-const LoopHeroPage = lazy(() =>
-  import('./pages/LoopHeroPage').then((m) => ({ default: m.LoopHeroPage }))
-);
-const TypeLabPage = lazy(() =>
-  import('./pages/TypeLabPage').then((m) => ({ default: m.TypeLabPage }))
-);
-const WorkProjectPage = lazy(() =>
-  import('./pages/WorkProjectPage').then((m) => ({ default: m.WorkProjectPage }))
-);
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useLayoutEffect(() => {
+    if (hash) return;
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      html.style.scrollBehavior = prev;
+    });
+  }, [pathname, hash]);
+  return null;
+}
+
+const loadNdla = () => import('./pages/NdlaV2Page').then((m) => ({ default: m.NdlaV2Page }));
+const loadManufacturing = () =>
+  import('./pages/ManufacturingV2Page').then((m) => ({ default: m.ManufacturingV2Page }));
+const loadIllumine = () => import('./pages/IllumineV2Page').then((m) => ({ default: m.IllumineV2Page }));
+
+const NdlaV2Page = lazy(loadNdla);
+const ManufacturingV2Page = lazy(loadManufacturing);
+const IllumineV2Page = lazy(loadIllumine);
+
+function Page({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<RouteFallback />}>{children}</Suspense>;
+}
 
 export default function App() {
   return (
-    <Suspense fallback={<RouteFallback />}>
+    <>
+      <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/work/ndla" element={<NdlaCasePage />} />
-        <Route path="/work/ndla-b2" element={<NdlaB2Page />} />
-        <Route path="/work/:slug/:doc" element={<WorkProjectPage />} />
-        <Route path="/work/:slug" element={<WorkProjectPage />} />
-        <Route path="/prototypes/:slug" element={<PrototypePage />} />
-        <Route path="/lab/glass" element={<GlassLabPage />} />
-        <Route path="/lab/glass/v1" element={<GlassLabV1Page />} />
-        <Route path="/lab/loop" element={<LoopHeroPage />} />
-        <Route path="/lab/type" element={<TypeLabPage />} />
-        <Route path="/flow" element={<FlowListPage />} />
-        <Route path="/flow/:id" element={<FlowCanvasPage />} />
+        <Route path="/" element={<CasesHomePage />} />
+        <Route
+          path="/kc"
+          element={
+            <Page>
+              <IllumineV2Page />
+            </Page>
+          }
+        />
+        <Route
+          path="/ndla"
+          element={
+            <Page>
+              <NdlaV2Page />
+            </Page>
+          }
+        />
+        <Route
+          path="/mi"
+          element={
+            <Page>
+              <ManufacturingV2Page />
+            </Page>
+          }
+        />
+        <Route path="/illuminev2" element={<Navigate to="/kc" replace />} />
+        <Route path="/illuminev2/*" element={<Navigate to="/kc" replace />} />
+        <Route path="/ndlav2" element={<Navigate to="/ndla" replace />} />
+        <Route path="/ndlav2/*" element={<Navigate to="/ndla" replace />} />
+        <Route path="/manufacturingv2" element={<Navigate to="/mi" replace />} />
+        <Route path="/manufacturingv2/*" element={<Navigate to="/mi" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </Suspense>
+    </>
   );
 }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/preview/qad/sepv4/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERA — September v4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/preview/qad/artifact-nav.css" />
+    <link rel="stylesheet" href="/preview/qad/sepv4/mip/css/mip-runtime.css">
+    <script type="module" crossorigin src="/preview/qad/sepv4/assets/index-BPTp6OQY.js"></script>
+    <link rel="stylesheet" crossorigin href="/preview/qad/sepv4/assets/index-Djcy7_ka.css">
+    <style>
+      [data-demonav] > button,
+      [data-app-demonav] [data-demonav] > button,
+      [data-demonav-hide] {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        opacity: 0 !important;
+      }
+      .rail p,
+      .rail__mark,
+      .qad-header__title,
+      .qad-header__title span {
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      try { localStorage.setItem('mip.onboarding.done', '1') } catch (e) {}
+      function mfgDemoButton(root) {
+        if (!root) return null
+        return [...root.querySelectorAll('button')].find((b) => b.textContent.includes('Demo controls')) || null
+      }
+      function mfgPlaceMenu(anchor, direction) {
+        const menus = [...document.body.children].filter((el) => el.style && el.style.zIndex === '99999')
+        const menu = menus[menus.length - 1]
+        if (!menu || !anchor) return
+        const r = anchor.getBoundingClientRect()
+        const h = menu.offsetHeight
+        const w = Math.max(menu.offsetWidth, 240)
+        let left = r.left
+        if (left + w > window.innerWidth - 12) left = window.innerWidth - w - 12
+        menu.style.left = Math.max(12, left) + 'px'
+        const above = r.top - h - 8
+        menu.style.top = (direction === 'down' || above < 8 ? r.bottom + 8 : above) + 'px'
+      }
+      function mfgOpenDemo(root, anchor, direction) {
+        const btn = mfgDemoButton(root)
+        if (!btn) return
+        btn.click()
+        requestAnimationFrame(() => requestAnimationFrame(() => mfgPlaceMenu(anchor, direction)))
+      }
+      function mfgHideDemoChrome() {
+        document.querySelectorAll('button').forEach((button) => {
+          const label = button.textContent || ''
+          if (label.includes('Demo controls') || label.includes('Need Help')) button.setAttribute('data-demonav-hide', '')
+        })
+      }
+      new MutationObserver(mfgHideDemoChrome).observe(document.body, { childList: true, subtree: true })
+      document.addEventListener('click', (event) => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        const line = target.closest('p')
+        if (line && line.textContent.trim().startsWith('Operations intelligence')) {
+          mfgOpenDemo(line.closest('.rail'), line, 'up')
+          return
+        }
+        const mark = target.closest('.rail__mark')
+        if (mark) {
+          const rail = mark.closest('.rail')
+          const hasLine = rail && [...rail.querySelectorAll('p')].some((p) => p.textContent.includes('Operations intelligence'))
+          if (!hasLine) mfgOpenDemo(rail, mark, 'up')
+          return
+        }
+        if (target.closest('.qad-header__title')) {
+          mfgOpenDemo(document.querySelector('[data-app-demonav]'), target.closest('.qad-header__title'), 'down')
+        }
+      })
+    </script>
+    <nav class="artifact-nav is-floating" aria-label="Artifact">
+      <a href="/preview/qad/">Back</a>
+      <span class="here">September v4 · 25 Sep 2026</span>
+      <a href="/preview/qad/app/">Next</a>
+    </nav>
+    <div id="root"></div>
+    <script defer src="/preview/qad/sepv4/mip/js/mip-runtime.js"></script>
+    <script defer src="/preview/qad/sepv4/mip/js/mip-chart-interactions.js"></script>
+  </body>
+</html>

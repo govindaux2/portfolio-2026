@@ -1,0 +1,13 @@
+@import url("./mip-design-system.css");
+
+.mip-kpi{min-height:116px}.mip-kpi__value{font-size:24px;font-weight:500;letter-spacing:-.04em}.mip-kpi__label{font-size:14px;color:var(--mip-slate)}
+.mip-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mip-control-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mip-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mip-field{display:grid;gap:8px}.mip-field__label{font-size:14px;font-weight:500;color:var(--mip-graphite)}
+.mip-field__help{font-size:12px;color:var(--mip-slate)}.mip-field__help.is-error{color:var(--mip-danger)}
+.mip-empty-state{min-height:260px;display:grid;place-items:center;text-align:center;padding:32px}
+.mip-modal,.mip-drawer{background:rgba(255,255,255,.94);border:1px solid transparent;background-clip:padding-box;box-shadow:var(--mip-shadow-float);backdrop-filter:blur(24px)}
+.mip-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 10px;border:1px solid var(--mip-line);border-radius:4px;background:#fff;color:var(--mip-slate);font-size:14px}
+.mip-chip.is-selected{border-color:rgba(20,87,217,.22);background:var(--mip-blue-soft);color:var(--mip-blue)}
+@media(max-width:680px){.mip-form-grid{grid-template-columns:1fr}}

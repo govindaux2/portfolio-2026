@@ -1,0 +1,32 @@
+/* QAD v34 pattern-intelligence-bound tokens. Import before all component CSS. */
+:root{
+  --qad-font:"IBM Plex Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --qad-red:#f82408; --qad-orange:#ff8661;
+  --qad-ink:#111418; --qad-muted:#657180; --qad-slate:#758295; --qad-steel:#4d5c6a;
+  --qad-line:#dfe6ef; --qad-line-soft:#edf2f7; --qad-mist:#eef3f8; --qad-paper:#fff;
+  --qad-carbon:#050607; --qad-graphite:#111418; --qad-blue:#7fa4d8; --qad-green:#86c9a8; --qad-violet:#8f83c6; --qad-taupe:#8a7560;
+  --qad-radius:4px; --qad-circle:999px;
+  --qad-glass:rgba(255,255,255,.74); --qad-glass-strong:rgba(255,255,255,.88);
+  --qad-dark-glass:rgba(5,6,7,.96);
+  --qad-shadow-card:0 24px 64px rgba(33,44,58,.12), inset 0 1px 0 rgba(255,255,255,.86);
+  --qad-shadow-soft:0 12px 34px rgba(33,44,58,.085), inset 0 1px 0 rgba(255,255,255,.82);
+  --qad-shadow-button:0 12px 30px rgba(16,22,30,.22), inset 0 1px 0 rgba(255,255,255,.18);
+  --qad-ease:cubic-bezier(.18,.82,.2,1); --qad-soft:cubic-bezier(.2,0,0,1);
+  --qad-fast:160ms; --qad-base:260ms; --qad-slow:720ms;
+  --qad-header-h:58px; --qad-nav-w:58px;
+}
+
+/* v34 pattern tokens */
+:root{
+  --qad-pattern-page-desktop:url('../patterns/png/qad-page-bg-desktop.png');
+  --qad-pattern-page-tablet:url('../patterns/png/qad-page-bg-tablet.png');
+  --qad-pattern-page-mobile:url('../patterns/png/qad-page-bg-mobile.png');
+  --qad-pattern-ai-chat-desktop:url('../patterns/png/qad-ai-chat-bg-desktop.png');
+  --qad-pattern-ai-chat-mobile:url('../patterns/png/qad-ai-chat-bg-mobile.png');
+  --qad-pattern-header:url('../patterns/png/qad-header-brand-ribbon.png');
+  --qad-pattern-nav:url('../patterns/png/qad-left-nav-rail-pattern.png');
+  --qad-pattern-card:url('../patterns/png/qad-card-glass-texture.png');
+  --qad-pattern-chart:url('../patterns/png/qad-chart-grid-overlay.png');
+  --qad-pattern-command:url('../patterns/png/qad-command-bar-bg.png');
+  --qad-pattern-dot-mesh:url('../patterns/png/qad-dot-mesh-soft.png');
+}

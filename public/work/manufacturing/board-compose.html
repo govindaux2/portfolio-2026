@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Case board</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: #6d452b; }
+      .board {
+        position: relative;
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+        background: #c4894f url('/work/manufacturing/cork-board.jpg') center / cover;
+        font-family: 'Inter Tight', system-ui, sans-serif;
+        color: #1a120c;
+      }
+      .frame {
+        width: 1644px;
+        padding: 22px;
+        background: #6d452b;
+        box-shadow: inset 0 0 0 3px #3a2416;
+      }
+      .yarn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+      .yarn path { fill: none; stroke: #9a3030; stroke-width: 2.4; stroke-linecap: round; }
+      .item { position: absolute; z-index: 2; margin: 0; }
+      .pin {
+        position: absolute;
+        z-index: 5;
+        top: -8px;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, #f7f4ee, #9a948c 42%, #2c2926 72%);
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+      }
+      .env {
+        left: 48px; top: 70px; width: 210px; height: 132px;
+        background: #f3ead7;
+        transform: rotate(-7deg);
+        box-shadow: 0 10px 16px -12px rgba(30, 12, 4, 0.8);
+      }
+      .env:before {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; top: 0; height: 72px;
+        background: #e7dcc6;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      .env p {
+        position: absolute; left: 16px; right: 14px; bottom: 12px;
+        margin: 0; font-size: 14px; font-weight: 600; line-height: 1.25;
+      }
+      .sticky {
+        width: 148px; padding: 22px 12px 12px;
+        background: #f6e15a;
+        box-shadow: 0 8px 14px -10px rgba(30, 12, 4, 0.8);
+        font-size: 14px; font-weight: 600; line-height: 1.25;
+      }
+      .sticky p { margin: 0; }
+      .phone { left: 56px; top: 390px; transform: rotate(4deg); }
+      .phone svg { width: 28px; height: 28px; display: block; margin-bottom: 8px; }
+      .line { left: 1040px; top: 48px; transform: rotate(-5deg); }
+      .rush { left: 1180px; top: 250px; width: 160px; transform: rotate(3deg); }
+      .print {
+        background: #f4efe6; padding: 8px 8px 10px;
+        box-shadow: 0 12px 18px -14px rgba(20, 10, 4, 0.85);
+      }
+      .print img { display: block; width: 100%; object-fit: cover; }
+      .print p { margin: 6px 2px 0; font-size: 13px; font-weight: 600; }
+      .plant { left: 340px; top: 46px; width: 300px; transform: rotate(2deg); }
+      .plant img { height: 168px; }
+      .floor { left: 300px; top: 500px; width: 280px; transform: rotate(-3deg); }
+      .floor img { height: 150px; }
+      .lined, .index, .scrap {
+        padding: 18px 12px 12px;
+        font-size: 14px; font-weight: 600; line-height: 1.25;
+        box-shadow: 0 8px 14px -10px rgba(30, 12, 4, 0.8);
+      }
+      .lined, .index, .scrap p { margin: 0; }
+      .lined {
+        left: 700px; top: 210px; width: 176px;
+        background:
+          repeating-linear-gradient(#f7f1e4, #f7f1e4 20px, rgba(80, 100, 140, 0.2) 21px),
+          #f7f1e4;
+        transform: rotate(-2deg);
+        clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
+      }
+      .index {
+        left: 690px; top: 430px; width: 168px;
+        background: #f7f4ee;
+        transform: rotate(2deg);
+      }
+      .scrap {
+        left: 980px; top: 620px; width: 150px;
+        background: #f3efe4;
+        transform: rotate(6deg);
+        clip-path: polygon(0 4%, 100% 0, 100% 100%, 8% 100%);
+      }
+      .decision {
+        left: 1360px; top: 340px; width: 168px; height: 190px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: #1c140e; color: #fffaf3; text-align: center;
+        border-radius: 12px; transform: rotate(2deg);
+        box-shadow: 0 12px 18px -12px rgba(0, 0, 0, 0.7);
+      }
+      .decision .mark { font-size: 68px; font-weight: 600; line-height: 0.8; }
+      .decision p { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="board" id="board">
+        <svg class="yarn" id="yarn"></svg>
+
+        <div class="item env">
+          <span class="pin" data-pin="mail"></span>
+          <p>From the buyer. Still no ship date.</p>
+        </div>
+
+        <div class="item sticky phone">
+          <span class="pin" data-pin="phone"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a120c" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+          <p>Night call. Explaining the slip.</p>
+        </div>
+
+        <div class="item print plant">
+          <span class="pin" data-pin="plant"></span>
+          <img src="/work/manufacturing/board/plant-hooks.jpg" alt="" />
+        </div>
+
+        <div class="item print floor">
+          <span class="pin" data-pin="floor"></span>
+          <img src="/work/manufacturing/board/plant-hands.jpg" alt="" />
+          <p>Shop floor. The line cannot start.</p>
+        </div>
+
+        <div class="item lined">
+          <span class="pin" data-pin="erp"></span>
+          <p>ERP shows the part is late.</p>
+        </div>
+
+        <div class="item index">
+          <span class="pin" data-pin="bracket"></span>
+          <p>The bracket is already late.</p>
+        </div>
+
+        <div class="item sticky line">
+          <span class="pin" data-pin="line"></span>
+          <p>Line cannot start.</p>
+        </div>
+
+        <div class="item sticky rush">
+          <span class="pin" data-pin="rush"></span>
+          <p>Rush costs extra. The date breaks.</p>
+        </div>
+
+        <div class="item scrap">
+          <span class="pin" data-pin="paid"></span>
+          <p>People still paid.</p>
+        </div>
+
+        <div class="item decision">
+          <span class="pin" data-pin="decision"></span>
+          <span class="mark">?</span>
+          <p>Still open</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const pairs = [
+        ['mail', 'erp'],
+        ['erp', 'bracket'],
+        ['bracket', 'floor'],
+        ['phone', 'floor'],
+        ['floor', 'line'],
+        ['plant', 'line'],
+        ['line', 'rush'],
+        ['rush', 'paid'],
+        ['paid', 'decision'],
+      ]
+      const board = document.getElementById('board')
+      const svg = document.getElementById('yarn')
+      const at = (id) => {
+        const el = document.querySelector('[data-pin="' + id + '"]')
+        const b = board.getBoundingClientRect()
+        const r = el.getBoundingClientRect()
+        return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }
+      }
+      svg.setAttribute('viewBox', '0 0 ' + board.clientWidth + ' ' + board.clientHeight)
+      pairs.forEach(([a, b], i) => {
+        const p = at(a)
+        const q = at(b)
+        const dx = q.x - p.x
+        const dy = q.y - p.y
+        const len = Math.hypot(dx, dy) || 1
+        const sag = (i % 2 ? 1 : -1) * Math.min(22, len * 0.06)
+        const cx = (p.x + q.x) / 2 + (-dy / len) * sag
+        const cy = (p.y + q.y) / 2 + (dx / len) * sag
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        path.setAttribute('d', 'M ' + p.x + ' ' + p.y + ' Q ' + cx + ' ' + cy + ' ' + q.x + ' ' + q.y)
+        svg.appendChild(path)
+      })
+      document.documentElement.dataset.ready = '1'
+    </script>
+  </body>
+</html>

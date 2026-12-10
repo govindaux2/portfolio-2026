@@ -1,0 +1,4 @@
+@import url("./mip-design-system.css");
+.mip-grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--mip-grid-gap)}
+.mip-col-12{grid-column:span 12}.mip-col-8{grid-column:span 8}.mip-col-6{grid-column:span 6}.mip-col-4{grid-column:span 4}.mip-col-3{grid-column:span 3}
+@media(max-width:1060px){.mip-col-8,.mip-col-6,.mip-col-4,.mip-col-3{grid-column:span 12}}

@@ -1,0 +1,71 @@
+/* ============================================================
+   MIP Assist Composer parity layer
+   Live Chat reuses the same AssistComposer contract as the catalogue:
+   46px shell, 4px radius, usage pill, 30px send action and the same
+   14px / 1.5px paper-plane glyph. Suggestions remain contextual UI
+   above the component and are not part of the Composer anatomy.
+   ============================================================ */
+
+.mip-live-composer-wrap {
+  --mip-live-composer-height: 46px;
+}
+
+.mip-live-composer {
+  height: var(--mip-live-composer-height);
+  padding: 0 var(--sp-12, 12px);
+  gap: var(--sp-8, 8px);
+  border-radius: var(--mip-radius-component, 4px);
+}
+
+.mip-live-send {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: var(--mip-radius-component, 4px) !important;
+}
+
+.mip-live-send svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.mip-live-send:focus-visible {
+  outline: var(--mip-control-stroke-focus, 2px) solid var(--mip-action-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Standalone Live Chat uses the same anatomy and state styling. */
+.live-composer-parity {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:46px;
+  padding:0 12px;
+  border-radius:4px;
+  background:var(--mip-ai-surface);
+  border:var(--mip-control-stroke-default,1px) solid var(--mip-field-border);
+  transition:border-color var(--mip-motion-fast,160ms) var(--mip-motion-ease,ease),box-shadow var(--mip-motion-fast,160ms) var(--mip-motion-ease,ease);
+}
+.live-composer-parity:focus-within,.live-composer-parity.focused {
+  border:var(--mip-control-stroke-focus,2px) solid var(--mip-field-border-focus);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mip-action-focus-ring) 16%,transparent);
+}
+.live-composer-parity input {
+  flex:1;min-width:0;height:100%;padding:0;border:0!important;outline:0!important;background:transparent!important;color:var(--mip-field-text);font:400 14px/20px var(--mip-font-family);
+}
+.live-composer-parity .composer-usage {
+  display:flex;align-items:center;padding:3px 9px;border-radius:999px;font:500 12px/16px var(--mip-font-family);flex-shrink:0;color:var(--mip-text-secondary);background:var(--mip-ai-surface-raised);border:1px solid var(--mip-border-soft);
+}
+.live-composer-parity .send {
+  width:30px!important;height:30px!important;min-width:30px;min-height:30px;padding:0;display:grid;place-items:center;border-radius:4px!important;
+  background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--mip-text-muted)!important;
+}
+[data-mip-theme="light"] .live-composer-parity .send {background:color-mix(in srgb,var(--mip-text-primary) 4%,transparent)!important;border-color:var(--mip-border-soft)!important;color:var(--mip-text-muted)!important}
+.live-composer-parity.has-text .send {background:color-mix(in srgb,var(--mip-signal-accent) 18%,transparent)!important;border-color:color-mix(in srgb,var(--mip-signal-accent) 40%,transparent)!important;color:var(--mip-signal-accent)!important}
+.live-composer-parity .send svg {width:14px;height:14px;display:block}
+
+@media (prefers-reduced-motion: reduce) {
+  .mip-live-composer,.live-composer-parity { transition:none; }
+}

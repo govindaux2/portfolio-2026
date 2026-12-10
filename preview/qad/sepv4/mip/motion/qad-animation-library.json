@@ -1,0 +1,60 @@
+{
+  "version": "42.0.0",
+  "easing": "cubic-bezier(.18,.82,.2,1)",
+  "reducedMotion": "Disable decorative transforms, retain state changes and remove infinite loading effects.",
+  "motions": {
+    "pageLoading": {
+      "duration": 1100,
+      "class": "mip-page-loader",
+      "implementation": "mip-runtime.js injects and completes the loader."
+    },
+    "screenTransition": {
+      "duration": 420,
+      "class": "mip-route-enter",
+      "implementation": "MIP.transitionTo(callback) uses View Transitions when available."
+    },
+    "cardLoading": {
+      "duration": 480,
+      "class": "mip-card-loading",
+      "implementation": "IntersectionObserver with a capped stagger."
+    },
+    "buttonDataDash": {
+      "duration": 760,
+      "class": "is-running",
+      "rule": "Preserve the approved silver-blue data dash over the solid blue button."
+    },
+    "navIconSettle": {
+      "duration": 340,
+      "class": "is-settling",
+      "rule": "Animate the icon only; active selection is a solid blue dot below the icon."
+    },
+    "navDotReveal": {
+      "duration": 280,
+      "class": "is-active"
+    },
+    "chartLineLoad": {
+      "duration": 1050,
+      "class": "mip-chart-loading"
+    },
+    "chartBarLoad": {
+      "duration": 720,
+      "class": "mip-chart-loading"
+    },
+    "chartPointLoad": {
+      "duration": 420,
+      "class": "mip-chart-loading"
+    },
+    "donutLoad": {
+      "duration": 1000,
+      "class": "mip-donut-loading"
+    },
+    "progressFill": {
+      "duration": 720,
+      "class": "mip-progress-loading"
+    },
+    "aiMessageReveal": {
+      "duration": 340,
+      "class": "mip-message-enter"
+    }
+  }
+}

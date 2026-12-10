@@ -1,0 +1,36 @@
+---
+description: Plain, handwritten storytelling for manufacturing / playbook / case artifacts — no AI prose.
+alwaysApply: true
+globs:
+  - preview/qad-*/**
+  - preview/qad-*.html
+  - src/pages/work-project.css
+---
+
+# Plain story tone (manufacturing / playbook)
+
+For case heroes, phases, and project body copy, use `case-narrative-tone.mdc` (fun + dashing). This rule stays for plant/playbook bay rails.
+
+Write like a person on the floor talking, not a model summarizing.
+
+## Do
+
+- Short bullets and reasons.
+- Concrete nouns: dock, PO, bracket, JIS window, buyer, night shift.
+- One idea per line. Friction first, then dollars if we already have them.
+- Keep illustrative $ figures labeled as estimates — never invent new metrics.
+
+## Don’t
+
+- AI callout cards, ledes, or “journey” paragraphs.
+- Vague polish: “seamless,” “holistic,” “unlock value,” “empower,” “leverage.”
+- Storytelling that explains the UI instead of the plant (“Hover to explore…”).
+- Long prose blocks when a bullet list would do.
+
+## Pattern
+
+1. What happens here
+2. What goes wrong
+3. Who feels it
+4. What it costs (only if already sourced)
+5. What a supply delay does here

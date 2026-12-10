@@ -1,0 +1,35 @@
+---
+description: Collapsed Story rail keeps dots + circular Expand; expanded uses bottom-right Collapse
+alwaysApply: true
+---
+
+# Panel collapse → edge expand / collapse (strict)
+
+When collapsing the Story / work side rail:
+
+## Collapsed state
+
+1. **Hide the whole panel** — no thin leftover strip, no orphan chrome, no mystery hamburger that looks like global nav.
+2. **Keep the slide dots** on the **right edge**, vertically centered (`.work-project-edge-nav.is-collapsed`).
+3. **One way back in:** a **circular** chevron button under the dots (`.work-project-rail-expand`).
+4. Tip / `aria-label` / `title` / `data-tip`: **Expand to read more** (same string). Hover shows that tip chip.
+5. When the rail is **open**, dots return to the **rail left seam** (previous absolute position inside `.work-project-rail`) — do not leave them on the floating edge-nav.
+
+## Expand control
+
+- Icon-only circle (chevron toward the rail — left for a right rail). No “Expand” text pill.
+- One click restores the full panel. Do not require hunting through the global menu dock.
+
+## Collapse control (while open)
+
+- **Bottom-right** circular icon (`.work-project-rail-collapse`), tip **Collapse**.
+- Do not put collapse only in the rail head — bottom-right is the clear exit.
+- Collapse must never leave the UI without a visible Expand path (dots + circle).
+
+## Never
+
+- Collapsed `40px` / `48px` rail stubs with vertical “TLDR” chips and no clear Expand
+- Relying on Home / Theme / Menu dock to uncollapse a page panel
+- Bottom-right Expand text pill (replaced by dots + circle)
+
+Reference: `/work/manufacturing` → `.work-project-edge-nav` / `.work-project-rail-expand` / `.work-project-rail-collapse`.

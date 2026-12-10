@@ -64,3 +64,4 @@ When we learn a constraint the hard way, add a **short** bullet here and in `.cu
 - Silhouette on a bright well looked crunchy with `antialias: false`. MSAA on, DPR still 1.25.
 - The `shaders` package (a second graphics engine) cost ~709 KB gzip on Home. Small 3D uses the hero’s existing WebGL stack.
 - Project pages share one section control: drag a row to reorder, eye icon to hide. No up/down text buttons.
+- Case-study slots (2026-11): an iframe hides alignment, and redrawing the tile to remove it throws away the CSS. Ask bake vs frame. Bake means copy the existing HTML into the slot. A whole other design system may stay a frame.

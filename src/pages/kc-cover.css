@@ -1,0 +1,317 @@
+/* Figma 548:74 auto layout. 1 unit = 1 design px at a 1918-wide frame. */
+
+.kc-fit {
+  --kc: calc(100cqw / 1918px);
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  container-type: inline-size;
+  background: transparent;
+  font-family: var(--display);
+  color: var(--ink);
+}
+
+.kc-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(97px * var(--kc));
+  padding: calc(174.703px * var(--kc)) calc(134px * var(--kc)) calc(368.297px * var(--kc));
+}
+
+.kc-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(338px * var(--kc));
+  padding-left: calc(184px * var(--kc));
+  padding-right: calc(203px * var(--kc));
+}
+
+.kc-pill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(1650px * var(--kc));
+  height: calc(338px * var(--kc));
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: calc(311.313px * var(--kc));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kc-pill-wash {
+  position: absolute;
+  inset: 0;
+}
+
+.kc-pill-wash canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kc-pill-inset {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 220, 0.16);
+}
+
+.kc-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: calc(19px * var(--kc));
+}
+
+.kc-cats {
+  display: flex;
+  gap: calc(14px * var(--kc));
+}
+
+.kc-cats span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(10px * var(--kc)) calc(20px * var(--kc));
+  border: 2px solid #ffd6e2;
+  border-radius: calc(21px * var(--kc));
+  color: #fff;
+  font-size: calc(25.084px * var(--kc));
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.kc-word {
+  margin: 0;
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(94px * var(--kc));
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.kc-illu {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: calc(371px * var(--kc));
+  height: calc(338px * var(--kc));
+}
+
+.kc-illu img {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 21px * var(--kc));
+  width: calc(371px * var(--kc));
+  height: calc(490px * var(--kc));
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: drop-shadow(0 calc(-24px * var(--kc)) calc(92px * var(--kc)) rgba(119, 27, 54, 0.08));
+}
+
+.kc-row {
+  display: flex;
+  align-items: center;
+  gap: calc(184px * var(--kc));
+  width: 100%;
+  padding-left: calc(133px * var(--kc));
+  padding-right: calc(153.343px * var(--kc));
+}
+
+.kc-overview {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  min-width: 0;
+  max-width: 38rem;
+}
+
+.kc-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  width: 100%;
+}
+
+.kc-head h1 {
+  margin: 0;
+  width: 100%;
+  max-width: 12ch;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4cqw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.kc-head h1 .soft {
+  display: block;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.kc-head p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--ink-70);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.kc-goal {
+  margin: 4px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: var(--t-lead);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.kc-goal span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-50);
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.kc-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(16px * var(--kc));
+  width: calc(400px * var(--kc));
+}
+
+.kc-tile {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 26%;
+  color: #f6f1ea;
+  background: color-mix(in srgb, #161311 78%, transparent);
+  border: 1px solid rgba(246, 241, 234, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(246, 241, 234, 0.08);
+}
+
+.kc-tile svg {
+  width: calc(58% * var(--s, 1));
+  height: calc(58% * var(--s, 1));
+}
+
+.kc-tile span {
+  color: #f6f1ea;
+  font-family: var(--display);
+  font-size: calc(26px * var(--kc));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* The frame is drawn at 1918px. Below that, the scale shrinks the pill and the
+   icons while the case type stays large, so the row has to stack. */
+@container (max-width: 760px) {
+  .kc-frame {
+    gap: 36px;
+    padding: 32px 20px 40px;
+  }
+
+  .kc-frame,
+  .kc-hero {
+    overflow: visible;
+  }
+
+  .kc-hero {
+    height: 108px;
+    align-items: center;
+    margin: 16px 0 20px;
+    padding: 0 4px 0 22px;
+  }
+
+  .kc-pill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .kc-title {
+    padding-top: 0;
+    gap: 8px;
+  }
+
+  .kc-cats {
+    gap: 8px;
+  }
+
+  .kc-cats span {
+    padding: 4px 10px;
+    border-width: 1.5px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  .kc-word {
+    font-size: 26px;
+    line-height: 1.05;
+  }
+
+  .kc-illu {
+    width: 108px;
+    height: 108px;
+  }
+
+  .kc-illu img {
+    top: calc(50% - 14px);
+    width: 118px;
+    height: 156px;
+  }
+
+  .kc-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 0;
+  }
+
+  .kc-overview {
+    max-width: 34rem;
+  }
+
+  .kc-icons {
+    width: min(100%, 220px);
+    gap: 8px;
+  }
+
+  .kc-tile span {
+    font-size: 15px;
+  }
+}

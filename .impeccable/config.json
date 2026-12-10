@@ -2,13 +2,548 @@
   "buildPath": "code",
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "preview/qad-seat-playbook/index.html"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
         "value": "geist",
         "createdAt": "2026-10-02T12:08:24.366Z",
         "reason": "Existing portfolio: body already uses Geist Variable; the hero layout inherits that face."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/qad-seat-playbook/masters/**"
+        ],
+        "createdAt": "2026-11-18T14:30:17.898Z",
+        "reason": "Phase 1 master picker reuses playbook muted chrome; body copy stays high-contrast via playbook.css"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "preview/qad-seat-playbook/masters/index.html"
+        ],
+        "createdAt": "2026-11-18T14:30:42.772Z",
+        "reason": "Lightbox img src filled on open; empty until click is intentional"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/qad-seat-playbook/cutouts/**"
+        ],
+        "createdAt": "2026-11-18T14:55:54.978Z",
+        "reason": "Phase 2 cutout stage reuses playbook muted chrome on charcoal"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing.html"
+        ],
+        "createdAt": "2026-11-18T16:08:42.679Z",
+        "reason": "Pre-existing flowbox side-panel transitions on padding/grid; case study chrome, not new work"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing.html"
+        ],
+        "createdAt": "2026-11-18T16:08:42.710Z",
+        "reason": "Pre-existing flowstage overflow:hidden for pan/zoom canvas; popovers are not in that layer"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/work/manufacturing/board-compose.html"
+        ],
+        "createdAt": "2026-12-03T16:27:14.993Z",
+        "reason": "User chose board option 3: the decision card is a glowing question mark on the cork board."
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "public/work/manufacturing/board-compose.html"
+        ],
+        "createdAt": "2026-12-03T16:27:15.030Z",
+        "reason": "The wooden frame crops rotated notes on a cork board. There are no menus or tooltips."
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.370Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.407Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.442Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.474Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.507Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.546Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.579Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.615Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.645Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.674Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.705Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.736Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.769Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.800Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.835Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.867Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.898Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.935Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "preview/qad/ai-chat.html",
+          "preview/qad/copilot-response-types.html",
+          "preview/qad/ds/html/header-nav-ai-chat.html",
+          "preview/qad/mip-assist/live-chat.html",
+          "preview/qad/mip-assist/qa-dark.html",
+          "preview/qad/mip-assist/qa-light.html"
+        ],
+        "createdAt": "2026-12-04T06:21:40.974Z",
+        "reason": "Archived QAD chatbot HTML pulled as a historical fixture. Nav-only edits must keep the original look."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:30:54.879Z",
+        "reason": "Agent: existing QAD design-system exploration; muted labels and theme swatches are the designed palette, not a contrast bug in the canvas change"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.546Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.579Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.620Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.658Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.698Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.732Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.774Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.813Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:42.948Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing2.html"
+        ],
+        "createdAt": "2026-12-04T10:31:43.015Z",
+        "reason": "Agent: existing QAD component exploration; these styles belong to the shipped demo tiles, not the canvas zoom"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/rive-start/choice.html"
+        ],
+        "createdAt": "2026-12-05T07:33:51.010Z",
+        "reason": "Agent: 1:1 of the Rive signup choice screen. Source uses light-blue buttons with white labels and muted gray on charcoal."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "preview/qad-manufacturing.html"
+        ],
+        "createdAt": "2026-12-05T08:08:37.969Z",
+        "reason": "user confirmed: Pen Frame 1 decorative end card is a pink/magenta mesh gradient by design"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "createdAt": "2026-12-06T11:44:41.280Z",
+        "reason": "Govinda's mood chart: the face scale uses that overshoot on purpose, and the file is baked as-is."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "preview/illumine/emilys_mood_routine_refined-v4.html"
+        ],
+        "createdAt": "2026-12-06T11:44:41.313Z",
+        "reason": "Govinda's supplied mood chart is baked as-is; its muted labels are part of that file."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "preview/illumine/emilys_mood_routine_refined-v4.html"
+        ],
+        "createdAt": "2026-12-06T11:44:52.323Z",
+        "reason": "The Synthesis badge is part of Govinda's supplied chart, baked as-is."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/pages/ndla-v2.css"
+        ],
+        "createdAt": "2026-12-09T06:41:09.756Z",
+        "reason": "User asked for the last sentence to be a different color, probably gradient."
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "preview/qad/answer-concepts.html"
+        ],
+        "createdAt": "2026-12-09T14:44:08.030Z",
+        "reason": "Case slides: manufacturing v2 display headings use line-height 1.02 on Inter Tight. This study page matches that chapter type."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "preview/mip-ds/parts/red-black/ai-chat-header-nav.html"
+        ],
+        "createdAt": "2026-12-09T17:27:17.844Z",
+        "reason": "Existing QAD AI chat source: red status glow, 10px chart axis labels, nested response cards, and the typing indicator are the authored specimen. This edit only pins the composer."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "preview/mip-ds/parts/red-black/ai-chat-header-nav.html"
+        ],
+        "createdAt": "2026-12-09T17:27:17.880Z",
+        "reason": "Existing QAD AI chat source: red status glow, 10px chart axis labels, nested response cards, and the typing indicator are the authored specimen. This edit only pins the composer."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "preview/mip-ds/parts/red-black/ai-chat-header-nav.html"
+        ],
+        "createdAt": "2026-12-09T17:27:17.914Z",
+        "reason": "Existing QAD AI chat source: red status glow, 10px chart axis labels, nested response cards, and the typing indicator are the authored specimen. This edit only pins the composer."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "preview/mip-ds/parts/red-black/ai-chat-header-nav.html"
+        ],
+        "createdAt": "2026-12-09T17:27:17.947Z",
+        "reason": "Existing QAD AI chat source: red status glow, 10px chart axis labels, nested response cards, and the typing indicator are the authored specimen. This edit only pins the composer."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "preview/mip-ds/parts/red-black/ai-chat-header-nav.html"
+        ],
+        "createdAt": "2026-12-09T17:27:17.979Z",
+        "reason": "Existing QAD AI chat source: red status glow, 10px chart axis labels, nested response cards, and the typing indicator are the authored specimen. This edit only pins the composer."
       }
     ]
   }

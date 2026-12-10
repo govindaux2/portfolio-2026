@@ -1,0 +1,14 @@
+@import url("./mip-design-system.css");
+
+.mip-screen-enter,.mip-route-enter{animation:mipRouteEnter .42s var(--mip-ease) both}
+.mip-card-enter,.mip-card-loading{animation:mipCardReveal .48s var(--mip-ease) both}
+.mip-message-enter{animation:mipMessageReveal .34s var(--mip-ease) both}
+.mip-chart-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:mipChartLineLoad 1.05s var(--mip-ease) forwards}
+.mip-progress-loading>i{animation:mipProgressFill .72s var(--mip-ease) both}
+.mip-button-running{animation:mipButtonPulse .36s var(--mip-ease)}
+
+@keyframes mipMessageReveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mipButtonPulse{50%{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){
+  .mip-screen-enter,.mip-route-enter,.mip-card-enter,.mip-card-loading,.mip-message-enter,.mip-chart-draw,.mip-progress-loading>i,.mip-button-running{animation:none!important}
+}

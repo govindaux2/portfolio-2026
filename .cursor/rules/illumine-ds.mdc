@@ -1,0 +1,21 @@
+---
+description: Illumine is a phone and iPad design system. Color, type, components, definitions, then themes. Does not style the portfolio.
+globs:
+  - src/design-systems/illumine/**
+  - src/pages/IllumineDesignSystemPage.tsx
+  - src/pages/illumine-design-system.module.css
+alwaysApply: false
+---
+
+# Illumine design system
+
+Read `src/design-systems/illumine/RULES.md` before editing this system.
+
+- Phone and iPad frames only. Do not design a desktop screen and shrink it.
+- Order is fixed: color, type, components (a list), define those pieces, then themes.
+- Do not invent a palette, a typeface, a component, or a theme. Wait for the mood board or FigJam, then for Govinda to pick.
+- The old blue, yellow, orange, and red boards are not themes.
+- The review bar is Home, Back, breadcrumbs, light or dark, and rules. Do not put hue options on the bar until a title and body combo is chosen.
+- Do not draw the system inside a phone or iPad frame unless a screen is being designed.
+- Styles stay inside `.illumine-ds`. Do not change the portfolio from here.
+- A confirmed step changes only after Govinda confirms the change. Motion changes with the piece definition.

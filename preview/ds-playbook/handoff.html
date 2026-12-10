@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev handoff</title>
+  <style>
+    body { font-size: 17px; line-height: 1.55; }
+    h1 { font-size: 48px; line-height: 1.08; }
+    h2 { font-size: 36px; line-height: 1.15; }
+    h3 { font-size: 26px; line-height: 1.25; }
+  </style>
+  <link rel="stylesheet" href="playbook.css">
+</head>
+<body>
+  <header class="playbook-top">
+    <a class="playbook-icon" href="guide.html" aria-label="Back" title="Back" data-tip="Back">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Playbook<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Dev handoff</span>
+    </nav>
+    <div class="nav">
+      <nav class="nav-dock" aria-label="Playbook">
+        <a class="nav-home" href="index.html" aria-label="Home" title="Home" data-tip="Home">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.8 7.1 8 2.8l5.2 4.3V13a.7.7 0 0 1-.7.7H9.4V9.2H6.6v4.5H3.5a.7.7 0 0 1-.7-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-menu">
+          <button type="button" class="nav-burger is-here" aria-label="Menu" title="Menu" data-tip="Menu" aria-expanded="false" aria-haspopup="true" aria-current="page">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 4.8h9.6M3.2 8h9.6M3.2 11.2h9.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="nav-pop" role="group" aria-label="Sections">
+            <a class="nav-pop-link" href="interview.html">Interview prep</a>
+            <a class="nav-pop-link" href="guide.html">Design system guide</a>
+            <a class="nav-pop-link is-here" href="handoff.html" aria-current="page">Dev handoff</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <h1>Same names in the repo. Storybook is the contract.</h1>
+    <p class="lede">Mumbai needed a prototype, so the first build was React. QAD runs Angular, so the product moved there. The handoff is one set of names, then a story for every state before a second product is allowed to consume the library.</p>
+    <ul class="jump">
+      <li><a class="text-link" href="#refactor">Refactor the code<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a></li>
+      <li><a class="text-link" href="#storybook">Storybook<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a></li>
+    </ul>
+
+    <h2 id="refactor">Refactor toward the names. Do not rewrite the app.</h2>
+    <figure class="fig">
+      <div class="diff">
+        <pre class="before"><span class="tag">Before, a screen that owns the color</span>.delay-cta {
+  background: #1f6b4a;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+}</pre>
+        <pre class="after"><span class="tag">After, the screen reads a decision</span>.delay-cta {
+  background: var(--color-bg-action);
+  color: var(--color-fg-on-action);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+}</pre>
+      </div>
+      <figcaption>Diagram of the leaf change. The component can stay. The hex goes in the same edit that introduces the name.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>
+        <h2>Put the decisions in one module</h2>
+        <p>One file both apps can read. CSS custom properties on the root are enough to start. The names match Figma: color-bg-action in CSS, color.bg.action in the file. The naming lives in the <a class="text-link" href="guide.html#tokens">Design system guide<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4H4.5A2.5 2.5 0 0 0 4.5 9H6M10 12h1.5a2.5 2.5 0 0 0 0-5H10M6.5 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>.</p>
+        <p class="done"><strong>Done when.</strong> Changing the action color in one file can feed both a React story and an Angular screen.</p>
+      </li>
+      <li>
+        <h2>Search for the old values</h2>
+        <p>Search for hex, rgb, and the numbers that are really spacing or type. Sort them into token candidates, one-off moments you will leave, and bugs.</p>
+        <p class="done"><strong>Done when.</strong> The candidate list is finite. You are not tokenizing the whole ERP.</p>
+      </li>
+      <li>
+        <h2>Replace the leaf, not the screen</h2>
+        <p>Do color, space, type, and radius before you rename components or move folders. A button may look the same. The hex is gone.</p>
+        <p class="done"><strong>Done when.</strong> The shared components no longer contain a raw color or a raw padding.</p>
+      </li>
+      <li>
+        <h2>React and Angular share names</h2>
+        <p>The React prototype can stay while it is the thing people click. Angular is the product QAD runs. Both read the same token names.</p>
+        <p class="done"><strong>Done when.</strong> A reviewer can hold the Figma variable and the CSS variable side by side and see the same words.</p>
+      </li>
+      <li>
+        <h2>Refactor by touch, then delete the old name</h2>
+        <p>When a screen is already open for Chicago or Munich, move it onto the tokens. A quiet screen waits. Remove the old constant in the same change. A second source of blue is how the system dies.</p>
+        <p class="done"><strong>Done when.</strong> Searching for the old name returns nothing you still mean to keep.</p>
+      </li>
+    </ol>
+    <p>Style Dictionary, and the Design Tokens format, come after the names are stable. Do not start there. Add a build when a third output would otherwise be typed by hand.</p>
+
+    <h2 id="storybook">Storybook is the contract between the file and the repo.</h2>
+    <figure class="fig">
+      <div class="sb">
+        <nav aria-hidden="true">
+          <b>Core</b>
+          <span class="on">Button</span>
+          <span>Text field</span>
+          <span>Banner</span>
+          <b>Product</b>
+          <span>Delay row</span>
+        </nav>
+        <div class="canvas">
+          <div class="pills" aria-hidden="true"><span>Default</span><span>Focus</span><span>Disabled</span><span>Loading</span><span>Long label</span></div>
+          <span class="fake-btn">Update PO</span>
+          <p>Docs name the Figma component and the tokens: color.bg.action, space.inset.control.</p>
+        </div>
+      </div>
+      <figcaption>Diagram of a story. One component, the states that change meaning, and the token names in the docs.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>
+        <h2>Install it where the product will live</h2>
+        <p>The standing Storybook belongs in the Angular codebase QAD will run. A React Storybook is useful while the Mumbai prototype is what people click. One of them is the contract.</p>
+        <p class="done"><strong>Done when.</strong> The team can open one URL and see the components that are allowed to be shared.</p>
+      </li>
+      <li>
+        <h2>One story file per component, with the states that change meaning</h2>
+        <p>Default. Focus, if the treatment changes. Disabled. Loading. Error. A long label. An empty value. The file name matches the Figma component.</p>
+        <p class="done"><strong>Done when.</strong> Searching the component name in Figma and in Storybook lands on the same thing.</p>
+      </li>
+      <li>
+        <h2>The story uses tokens, and the docs say the names</h2>
+        <p>A story with a hex in it is not done. The docs name the Figma component and the tokens, and what not to override.</p>
+        <p class="done"><strong>Done when.</strong> A new person can implement the button without asking which green.</p>
+      </li>
+      <li>
+        <h2>A second product waits for these stories</h2>
+        <p>The manufacturing product may use a local part. The shared library may not, until the story exists. Review the story when a visual change lands, not only the app.</p>
+        <p class="done"><strong>Done when.</strong> The pull request links the story, and the Figma component is the version you reviewed.</p>
+      </li>
+    </ol>
+
+    <h2>Watch and read</h2>
+    <div class="shelf">
+      <button class="watch" type="button" data-yt="qSkHRVLcj6U" data-title="Create a design system with Storybook">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/qSkHRVLcj6U/hqdefault.jpg" alt="Thumbnail for the Storybook design system course"><span class="play">Play</span></span>
+        <span class="watch-body"><h3>Build the library in Storybook</h3><p class="meta">Marius Espejo. Stories, controls, docs, and a package.</p></span>
+      </button>
+      <button class="watch" type="button" data-yt="O3afqyCS2-o" data-title="How to integrate Figma design systems with Storybook">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/O3afqyCS2-o/hqdefault.jpg" alt="Thumbnail for integrating Figma with Storybook"><span class="play">Play</span></span>
+        <span class="watch-body"><h3>Pair Figma with Storybook</h3><p class="meta">newline. Keep the file and the story paired.</p></span>
+      </button>
+      <a class="card" href="https://storybook.js.org/blog/how-to-document-your-design-system-best-practices-tools/" target="_blank" rel="noopener">
+        <span class="thumb"><span class="cover c"><small>Storybook</small><b>Document the system from the components that ship.</b></span></span>
+        <span class="card-body"><h3>Document the system</h3><p class="meta">Storybook. Docs that stay tied to the code.</p></span>
+      </a>
+      <a class="card" href="https://styledictionary.com/" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://styledictionary.com/meta-img.png" alt="Style Dictionary site image"></span>
+        <span class="card-body"><h3>Style Dictionary</h3><p class="meta">One token file, many outputs. Use it after the names are stable.</p></span>
+      </a>
+    </div>
+    <p class="note">This is the method. The case records the React prototype and the later move to Angular. It does not record a finished Storybook or a token build.</p>
+  </div>
+  <script src="playbook.js"></script>
+</body>
+</html>

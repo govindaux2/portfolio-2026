@@ -8,8 +8,9 @@ alwaysApply: true
 **Before** shipping or iterating any `preview/**/*.html` demo:
 
 1. Hub `index.html` = only primary chat URL.
-2. **Every** page starts with `<nav class="artifact-nav">` — Back · Here · Next (or disabled Next).
-3. No orphan pages. Hub cards link to every child.
-4. Skill: `~/.cursor/skills/linked-artifacts/SKILL.md` (+ `templates/artifact-nav.css`).
+2. **Playbooks** use the portfolio dock: icon Back, breadcrumbs, icon Home, and a menu of the playbook’s sections. Not the text Back · Here · Next bar.
+3. **Other HTML demos** start with `<nav class="artifact-nav">` — Back · Here · Next (or disabled Next).
+4. No orphan pages. Hub cards link to every child. A playbook’s menu lists the same pages, in the same order.
+5. Skill: `~/.cursor/skills/linked-artifacts/SKILL.md` (+ `templates/artifact-nav.css`). The playbook section of that skill is the standard for every project.
 
 If a page is missing nav and the user notices: **stop the visual task, add nav, then continue.**

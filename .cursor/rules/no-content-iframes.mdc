@@ -1,0 +1,22 @@
+---
+description: Never iframe aligned content — bake HTML in light DOM; ask RED FLAG first
+alwaysApply: true
+---
+
+# No content iframes + bake rules
+
+See also: `red-flag-isolation.mdc` (ask before deciding).
+
+## Default for case / preview HTML in the work shell
+
+1. **Bake in light DOM** via `InlineHtmlDoc` — selectable in design mode.
+2. **Source of truth** = the preview HTML file (e.g. `preview/qad-manufacturing.html`) and its CSS/fonts.
+3. **No Shadow DOM** for pieces being aligned (blocks/complicates design mode).
+4. Quarantine portfolio collisions (`.hero` 100dvh, `.work-project-stage h1`) in `work-project.css`.
+5. Keep `/work/*/case-iframe` and `/work/*/system-iframe` only as cross-check — not the default.
+
+## Never
+
+- Default `<iframe>` for case study / playbook / design-system docs
+- Shadow DOM for editable case content
+- Naked inline without quarantining host `.hero` / stage `h1` rules
