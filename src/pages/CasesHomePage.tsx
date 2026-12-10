@@ -174,6 +174,7 @@ export function CasesHomePage() {
   const [phone, setPhone] = useState(false);
   const [warmed, setWarmed] = useState(() => new Set<(typeof cases)[number]['id']>([cases[0].id]));
   const reelRef = useRef<HTMLDivElement>(null);
+  const stickRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
   const drag = useRef<{
     x: number;
@@ -273,6 +274,7 @@ export function CasesHomePage() {
   }, []);
 
   const show = (index: number) => {
+    const changed = index !== activeRef.current;
     const reel = reelRef.current;
     if (reel) {
       reel.classList.remove('is-drag');
@@ -281,6 +283,25 @@ export function CasesHomePage() {
       reel.style.setProperty('--drag', '0px');
     }
     setActive(index);
+    if (changed && window.matchMedia('(max-width: 760px)').matches) {
+      const stick = stickRef.current;
+      const cover = reel?.parentElement;
+      if (stick && cover) {
+        const top = cover.getBoundingClientRect().top;
+        const edge = stick.getBoundingClientRect().bottom;
+        if (top < edge - 1) {
+          const delta = top - edge;
+          let scroller: HTMLElement | null = cover.parentElement;
+          while (scroller) {
+            const style = getComputedStyle(scroller);
+            if (/(auto|scroll)/.test(style.overflowY) && scroller.scrollHeight > scroller.clientHeight) break;
+            scroller = scroller.parentElement;
+          }
+          if (scroller) scroller.scrollTop += delta;
+          else window.scrollBy({ top: delta, behavior: 'instant' });
+        }
+      }
+    }
     const tab = tabs.current[index];
     const scroller = tab?.parentElement;
     if (tab && scroller) {
@@ -376,7 +397,7 @@ export function CasesHomePage() {
             </p>
           </section>
           <section className="fph" aria-label="My works">
-            <div className="fph-stick">
+            <div className="fph-stick" ref={stickRef}>
             <h2 className="fph-title">My works</h2>
             <div className="fph-tabs-row">
             <button
@@ -496,7 +517,7 @@ export function CasesHomePage() {
                           <li key={service}>{service}</li>
                         ))}
                       </ul>
-                      {phone ? (
+                      {phone && item.id === 'ndla' ? (
                         <p className="fph-go-block">
                           <button type="button" className="fph-go" disabled>
                             Explore case study

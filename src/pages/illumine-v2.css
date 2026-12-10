@@ -25,6 +25,11 @@
   padding: clamp(28px, 5vh, 56px) clamp(20px, 3vw, 48px);
 }
 
+.mfg-v2.is-home-thumb.is-illumine .kc-wash {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
 .kc-wash {
   position: absolute;
   inset: 0;

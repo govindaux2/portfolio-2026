@@ -436,6 +436,15 @@
   .fph-visual {
     aspect-ratio: 1.2;
   }
+
+  .fph-reel-clip {
+    overflow: clip;
+    clip-path: inset(0 1px);
+  }
+
+  .fph-panel {
+    overflow: clip;
+  }
 }
 
 /* Featured project hero. Structure from 21st.dev / ibrandify.
@@ -554,7 +563,7 @@
 
   .fph-tabs-back,
   .fph-tabs-next {
-    display: grid;
+    display: none;
     place-items: center;
     flex: none;
     width: 28px;
@@ -826,7 +835,9 @@
 
 .fph-go:disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 1;
+  background: #3a3836;
+  color: #a8a39c;
 }
 
 .fph-go-block {
