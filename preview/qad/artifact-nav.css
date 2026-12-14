@@ -16,3 +16,21 @@
   background:rgba(11,11,12,.9);
   backdrop-filter:blur(10px);
 }
+
+.case-back{
+  position:fixed;z-index:100000;left:16px;bottom:16px;
+  display:grid;place-items:center;width:40px;height:40px;
+  border-radius:50%;background:#16181d;color:#f4f1ea;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;
+}
+.case-back svg{display:block}
+.case-back[data-tip]{position:fixed}
+.case-back[data-tip]:hover::after,
+.case-back[data-tip]:focus-visible::after{
+  content:attr(data-tip);
+  position:absolute;left:48px;bottom:8px;
+  padding:6px 8px;border-radius:6px;
+  background:#16181d;color:#f4f1ea;
+  font:500 12px/1.2 "DM Sans","Segoe UI",system-ui,sans-serif;
+  white-space:nowrap;
+}

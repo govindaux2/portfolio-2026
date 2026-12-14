@@ -43,6 +43,21 @@ function withRobots(html: string) {
   return `<head>${ROBOTS}</head>\n${html}`
 }
 
+const CASE_BACK_CSS = '<link rel="stylesheet" href="/preview/qad/artifact-nav.css" />'
+const CASE_BACK =
+  '<a class="case-back" href="/mi" aria-label="Back to case" title="Back to case" data-tip="Back to case"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.2 5.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>'
+
+function withCaseBack(html: string) {
+  let next = html
+  if (!next.includes('artifact-nav.css') && /<head[^>]*>/i.test(next)) {
+    next = next.replace(/<head[^>]*>/i, (open) => `${open}\n${CASE_BACK_CSS}`)
+  }
+  if (!next.includes('class="case-back"') && /<body[^>]*>/i.test(next)) {
+    next = next.replace(/<body[^>]*>/i, (open) => `${open}\n${CASE_BACK}`)
+  }
+  return next
+}
+
 function withBase(html: string, base: string) {
   const marked = withRobots(html)
   if (/<base[\s>]/i.test(marked)) return marked
@@ -65,7 +80,9 @@ function readShortPage(slug: string) {
   if (!page) return null
   const file = path.join(previewDir, page.file)
   if (!fs.existsSync(file)) return null
-  return withBase(fs.readFileSync(file, 'utf8'), page.base)
+  const html = withBase(fs.readFileSync(file, 'utf8'), page.base)
+  if (slug === '/mi/plant') return html
+  return withCaseBack(html)
 }
 
 function publishLive(outDir: string) {
